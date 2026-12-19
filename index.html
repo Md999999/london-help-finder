@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>London Help Finder 2.0</title>
+<meta name="claude:search" content="A friendly London help finder. People describe their situation in their own words or language and get matched to free support for money, food, housing, health, safety, older people and carers. It adds a borough picker, a saved help plan with reminders, what-to-say call scripts, a money-you-might-be-missing checker, winter help, a jargon buster, free things for kids and ways to help others.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f8f7,#0b1819);--panel:light-dark(#ffffff,#122628);--ink:light-dark(#173230,#e9f3f1);--mute:light-dark(#506663,#a3b8b4);--teal:#1f7a74;--teal-d:#165c57;--hd:light-dark(#165c57,#9fe3da);--lk:light-dark(#1f7a74,#7fd3cb);--soft:light-dark(#e3f2ef,#183b3c);--sky:light-dark(#d9eef6,#10282f);--peach:light-dark(#ffe6d6,#3a2a22);--sun:#ffbf47;--line:light-dark(#d5e5e2,#27494b);--red:light-dark(#c0392b,#ff9a8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+html.big body{font-size:20px}html{scroll-padding-top:70px}
+h1,h2,h3{font-family:Nunito,system-ui,sans-serif;font-weight:900;line-height:1.1;text-wrap:balance;margin:0}
+a{color:inherit}button,input,textarea,select{font:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:820px;margin-inline:auto}
+.sec{margin:24px max(4vw,12px) 0;background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:22px 20px}
+@media(min-width:870px){.sec{margin:24px auto 0}}
+.sec h2{font-size:clamp(24px,4.4vw,32px);color:var(--hd)}.sec .lead{margin:6px 0 16px;color:var(--mute)}
+.btn{border:0;border-radius:18px;min-width:44px;min-height:44px;padding:0 16px;font-weight:700;cursor:pointer;background:var(--teal);color:#fff}
+.btn.alt{background:var(--soft);color:var(--ink)}.btn.sm{min-height:40px;font-size:15px;padding:0 12px}
+.btn.rec{background:var(--red);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#inp">Skip to the message box</a>
+<a class="qexit" id="qexit" href="https://www.bbc.co.uk/weather" target="_blank" rel="noopener" aria-label="Quick exit: clears this page and opens BBC Weather">Quick exit</a>
+
+<style>
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--panel);padding:10px 14px;border-radius:12px;border:2px solid var(--teal)}.skip:focus{left:8px}
+.qexit{position:fixed;top:10px;right:10px;z-index:30;background:#c0392b;color:#fff;font-weight:700;text-decoration:none;border-radius:99px;padding:8px 14px;font-size:15px;min-height:44px;display:inline-flex;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.top{background:linear-gradient(var(--sky),var(--bg));padding:22px max(5vw,16px) 64px}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:600px){.hero{grid-template-columns:1fr;gap:6px}.hero svg{max-height:120px}.top{padding-bottom:52px}}
+.top h1{font-size:clamp(32px,6vw,50px);color:var(--hd)}
+.top h1 small{display:inline-block;font-size:.42em;background:var(--sun);color:#3a2600;border-radius:99px;padding:3px 10px;vertical-align:middle;margin-left:6px}
+.top p{margin:10px 0 0;font-size:1.1em;max-width:30em}
+.hero svg{width:100%;height:auto;max-height:230px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:14px;background:var(--panel);border:1px solid var(--line);padding:5px 12px;border-radius:99px;margin-bottom:12px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--sun)}
+.boro{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;background:var(--panel);border:2px solid var(--teal);border-radius:20px;padding:10px 12px}
+.boro label{font-weight:700}
+.boro select{flex:1 1 180px;border:2px solid var(--line);border-radius:14px;padding:8px 10px;min-height:44px;background:var(--bg);color:var(--ink);font-size:16px}
+.aids{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.aid{border:2px solid var(--teal);background:var(--panel);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:44px;font-weight:700;cursor:pointer;font-size:15px}
+.aid[aria-pressed=true]{background:var(--teal);color:#fff}
+.demo{font-size:13px;color:var(--mute);margin-top:14px}
+@keyframes bob{50%{transform:translateY(-5px)}}.bob{animation:bob 4s ease-in-out infinite}
+@keyframes wave{to{transform:translateX(-60px)}}.wv{animation:wave 6s linear infinite}
+</style>
+<header class="top"><div class="wrap hero">
+  <div>
+    <div class="badge"><span class="dot" id="modeDot"></span><span id="modeText">Getting ready</span></div>
+    <h1>London Help Finder <small>2.0</small></h1>
+    <p>You're not on your own. Tell me what's worrying you, in your own words or language. We'll find free help, make a plan, and help you know what to say.</p>
+    <div class="boro">
+      <label for="boroSel">My borough</label>
+      <select id="boroSel"><option value="">Choose your borough (optional)</option></select>
+    </div>
+    <div class="aids">
+      <button class="aid" id="breatheBtn" type="button">Take a breath</button>
+      <button class="aid" id="simpleBtn" type="button" aria-pressed="false">Simple words</button>
+      <button class="aid" id="bigBtn" type="button" aria-pressed="false">Bigger text</button>
+      <button class="aid" id="hcBtn" type="button" aria-pressed="false">High contrast</button>
+      <button class="aid" id="readBtn" type="button" aria-pressed="false" hidden>Read replies aloud</button>
+    </div>
+  </div>
+  <svg viewBox="0 0 320 240" role="img" aria-label="A smiling little house with a heart, by the river under a warm sun">
+    <circle cx="262" cy="52" r="30" fill="#ffbf47"/><circle cx="262" cy="52" r="42" fill="#ffbf47" opacity=".25"/>
+    <g fill="#fff" opacity=".9"><ellipse cx="70" cy="48" rx="34" ry="14"/><ellipse cx="92" cy="40" rx="22" ry="14"/><ellipse cx="190" cy="30" rx="24" ry="9"/></g>
+    <path d="M0 176 Q80 150 160 172 T320 166 V240 H0Z" fill="#9fd8b8"/>
+    <g class="bob">
+      <ellipse cx="160" cy="182" rx="78" ry="8" fill="#000" opacity=".1"/>
+      <rect x="102" y="104" width="116" height="78" rx="12" fill="#fff8f2" stroke="#165c57" stroke-width="4"/>
+      <path d="M92 110 L160 56 L228 110" fill="#f27b5f" stroke="#165c57" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="144" y="136" width="32" height="46" rx="10" fill="#1f7a74"/><circle cx="170" cy="160" r="3" fill="#ffbf47"/>
+      <circle cx="124" cy="132" r="4" fill="#165c57"/><circle cx="196" cy="132" r="4" fill="#165c57"/>
+      <path d="M114 146 q10 7 20 0M186 146 q10 7 20 0" fill="none" stroke="#165c57" stroke-width="3" stroke-linecap="round"/>
+      <path d="M160 96 c-6-9-20-4-14 7 l14 12 14-12 c6-11-8-16-14-7z" fill="#ff6b6b"/>
+      <rect x="196" y="70" width="12" height="26" fill="#165c57"/><g fill="#fff" opacity=".8"><circle cx="202" cy="62" r="5"/><circle cx="210" cy="52" r="6"/></g>
+    </g>
+    <g class="wv" fill="none" stroke="#5bb4c9" stroke-width="5" stroke-linecap="round">
+      <path d="M-20 214 q15-10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>
+      <path d="M-50 230 q15-10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" opacity=".6"/>
+    </g>
+  </svg>
+</div>
+<div class="wrap demo">Prototype by Mosope Dada. Covers all 32 London boroughs and the City. Details checked 19 December 2026; please check times before you travel.</div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:12;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:-40px}
+.nav .in{display:flex;gap:6px;overflow-x:auto;padding:8px max(4vw,12px);max-width:820px;margin:auto;padding-right:120px}
+.nav a{flex:none;text-decoration:none;font-weight:700;font-size:15px;border-radius:99px;padding:7px 12px;background:var(--panel);border:1px solid var(--line)}
+.nav a b{background:var(--sun);color:#3a2600;border-radius:99px;padding:0 7px;margin-left:4px;font-size:13px}
+</style>
+<nav class="nav" aria-label="Sections"><div class="in">
+  <a href="#chat">Chat</a><a href="#plan">My plan <b id="planCount">0</b></a><a href="#check">Money check</a><a href="#winter">Winter help</a><a href="#free">Free for kids</a><a href="#words">Jargon buster</a><a href="#give">Help others</a>
+</div></nav>
+
+<style>
+.winterbar{margin:16px max(4vw,12px) 0;background:linear-gradient(120deg,light-dark(#e4f0ff,#14243a),light-dark(#f0e8ff,#221a38));border:1px solid var(--line);border-radius:20px;padding:12px 16px;display:none;gap:10px;align-items:center;flex-wrap:wrap}
+@media(min-width:870px){.winterbar{margin:16px auto 0}}
+.winterbar.on{display:flex}.winterbar p{margin:0;flex:1 1 260px;font-size:15px}
+.chat{background:var(--panel);border:1px solid var(--line);border-radius:26px;margin:16px max(4vw,12px) 0;box-shadow:0 20px 44px -26px rgba(0,50,50,.4);overflow:hidden}
+@media(min-width:870px){.chat{margin:16px auto 0}}
+.tiles{padding:20px 18px 6px}.tiles h2{font-size:22px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{border:2px solid transparent;background:var(--t);color:#173230;border-radius:20px;padding:12px 8px;min-height:96px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:700 15px/1.25 "Atkinson Hyperlegible",sans-serif;text-align:center;transition:transform .15s}
+.tile:hover{transform:translateY(-3px);border-color:var(--teal)}.tile svg{width:34px;height:34px}
+.tile.wide{grid-column:span 2;flex-direction:row;min-height:64px}
+.tiles.small .tile{min-height:0;padding:8px;flex-direction:row;font-size:14px}.tiles.small .tile svg{width:22px;height:22px}.tiles.small h2{font-size:16px}
+.log{padding:18px;display:flex;flex-direction:column;gap:14px;min-height:200px;max-height:72vh;overflow-y:auto}
+.msg{max-width:88%;padding:13px 17px;border-radius:22px;white-space:pre-wrap}
+.bot{background:var(--soft);border-bottom-left-radius:6px;align-self:flex-start}
+.me{background:var(--teal);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.urgent{background:var(--peach);border:2px solid var(--red)}
+.think{display:flex;gap:6px;padding:16px 18px}.think i{width:9px;height:9px;border-radius:50%;background:var(--teal);animation:dt 1.2s infinite}
+.think i:nth-child(2){animation-delay:.2s}.think i:nth-child(3){animation-delay:.4s}
+@keyframes dt{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.cards{display:grid;gap:12px;align-self:stretch}
+.card{border:1px solid var(--line);border-top:7px solid var(--c,var(--teal));border-radius:18px;padding:14px 16px;background:var(--panel)}
+.card .tag{font-size:13px;font-weight:700;color:var(--c,var(--teal))}
+.card h3{font-size:19px;margin:3px 0 4px}.card .why{margin:0 0 6px}
+.card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:15px;color:var(--mute)}
+.card dt{font-weight:700;color:var(--ink)}.card dd{margin:0}
+.card .acts2{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.card a.go{font-weight:700;color:var(--lk);text-decoration:underline;margin-right:6px}
+.btn[aria-pressed=true]{background:var(--sun);color:#3a2600}
+.script{margin-top:10px;background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px;white-space:pre-wrap}
+.script b{display:block;margin-bottom:4px}
+.c-money{--c:#0d7a5f}.c-food{--c:#c25e00}.c-housing{--c:#3b5bdb}.c-youth{--c:#a61e8c}.c-help{--c:#b3261e}.c-older{--c:#7a5c00}.c-mind{--c:#6741d9}.c-health{--c:#0b7285}.c-abuse{--c:#c2255c}.c-scam{--c:#5f3dc4}.c-local{--c:#1f7a74}
+.lab{display:block;padding:12px 16px 0;font-weight:700;font-size:15px;background:var(--bg);border-top:1px solid var(--line)}
+.priv{margin:0;padding:4px 16px 0;font-size:14px;color:var(--mute);background:var(--bg)}
+.bar{display:flex;gap:8px;padding:12px;background:var(--bg)}
+.bar textarea{flex:1;resize:none;border:2px solid var(--line);border-radius:18px;padding:11px 12px;font-size:16px;background:var(--panel);color:var(--ink);min-height:48px;max-height:140px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 12px;background:var(--bg)}
+.ex{background:var(--bg);padding:0 12px 14px}.ex summary{cursor:pointer;font-weight:700;padding:10px 6px;min-height:44px;color:var(--hd)}
+.quick{display:flex;flex-wrap:wrap;gap:8px}
+.quick button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:15px}
+html.hc{--bg:#fff;--panel:#fff;--ink:#000;--mute:#000;--line:#000;--soft:#fff;--sky:#fff;--peach:#fff;--hd:#000;--lk:#00e;color-scheme:light}
+html.hc .tile{background:#fff!important;border:2px solid #000}html.hc .me{background:#000}html.hc .card,html.hc .msg,html.hc .act{border:2px solid #000}
+</style>
+<div class="winterbar wrap" id="winterbar"><p><strong>Cold weather help:</strong> warm spaces, help with heating bills, and what to do if someone is sleeping rough.</p><a class="btn sm" href="#winter" style="display:inline-flex;align-items:center;text-decoration:none">See winter help</a></div>
+<main class="chat" id="chat" aria-label="Chat">
+  <section class="tiles" id="tiles"><h2>What's on your mind?</h2><div class="grid" id="grid"></div></section>
+  <div class="log" id="log" aria-live="polite"></div>
+  <label for="inp" class="lab">Type what's happening, in any language, or tap the microphone to speak</label>
+  <p class="priv" id="privNote"><strong>Keep it private:</strong> don't type names, addresses, bank or card details. You don't need them to get help. Your message goes to an AI to find matches, and this page doesn't save your chat.</p>
+  <form class="bar" id="form">
+    <textarea id="inp" rows="1" aria-describedby="privNote" placeholder="Type your message here"></textarea>
+    <button type="button" class="btn alt" id="mic" hidden aria-label="Speak instead of typing"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <button class="btn" id="send">Send</button>
+  </form>
+  <div class="tools">
+    <button class="btn alt sm" id="sumBtn" type="button">Summary for an advisor</button>
+    <button class="btn alt sm" id="resetBtn" type="button">Start again</button>
+  </div>
+  <details class="ex"><summary>Need ideas? See example messages</summary><div class="quick" id="quick"></div></details>
+</main>
+
+<style>
+.sum{display:none}.sum.on{display:block}
+.sum pre{white-space:pre-wrap;font:15px/1.5 "Atkinson Hyperlegible",sans-serif;margin:8px 0}
+</style>
+<section class="sec wrap sum" id="sum" aria-live="polite">
+  <h3 style="font-size:19px">Show this to Citizens Advice, your council or a support worker</h3>
+  <pre id="sumText"></pre>
+  <button class="btn" id="copyBtn" type="button">Copy summary</button> <span id="copyMsg" style="color:var(--mute);font-size:14px"></span>
+</section>
+
+<style>
+.plist{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.pitem{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;border:1px solid var(--line);border-left:7px solid var(--c,var(--teal));border-radius:16px;padding:12px}
+.pitem input[type=checkbox]{width:26px;height:26px;margin-top:2px;accent-color:var(--teal)}
+.pitem h3{font-size:17px}.pitem p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.pitem.done h3{text-decoration:line-through;opacity:.6}
+.pitem .x{background:none;border:0;color:var(--mute);cursor:pointer;min-width:44px;min-height:44px;font-size:22px}
+.prog{height:12px;border-radius:99px;background:var(--soft);overflow:hidden;margin:4px 0 14px}.prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .4s}
+.prow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.empty{color:var(--mute);font-style:italic}
+.rem{display:none;margin-top:14px;background:var(--soft);border-radius:16px;padding:14px}
+.rem.on{display:block}.rem label{font-weight:700;display:block;margin:6px 0 4px}
+.rem input,.rem select,.notes2{width:100%;border:2px solid var(--line);border-radius:12px;padding:8px 10px;min-height:44px;background:var(--panel);color:var(--ink);font-size:16px}
+.notes2{min-height:80px;resize:vertical;margin-top:4px}
+.msgok{font-weight:700;margin-top:8px}
+</style>
+<section class="sec wrap" id="plan" aria-labelledby="planh">
+  <h2 id="planh">My help plan</h2>
+  <p class="lead">Tap <strong>Save to my plan</strong> on any card. Tick things off as you go. Your plan stays on this device only.</p>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p id="progText" style="margin:-6px 0 12px;font-weight:700"></p>
+  <ul class="plist" id="plist"></ul>
+  <label for="planNotes" style="display:block;font-weight:700;margin-top:16px">My notes (dates, reference numbers, who I spoke to)</label>
+  <textarea class="notes2" id="planNotes" maxlength="2000" placeholder="e.g. Called Citizens Advice Tuesday, appointment Friday 10am"></textarea>
+  <div class="prow">
+    <button class="btn" id="planCopy" type="button">Copy my plan</button>
+    <a class="btn alt" id="planWa" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Send on WhatsApp</a>
+    <button class="btn alt" id="remBtn" type="button">Set a reminder</button>
+    <button class="btn alt" id="planClear" type="button">Clear plan</button>
+  </div>
+  <div class="msgok" id="planMsg" aria-live="polite"></div>
+  <div class="rem" id="rem">
+    <label for="remWhat">Remind me to</label>
+    <select id="remWhat"></select>
+    <label for="remDate">When</label>
+    <input type="datetime-local" id="remDate">
+    <div class="prow"><button class="btn" id="remSave" type="button">Add to my calendar</button><button class="btn alt" id="remCopy" type="button">Copy reminder text</button></div>
+    <p style="font-size:14px;color:var(--mute);margin:8px 0 0">This saves a small calendar file you can open in your phone's calendar.</p>
+  </div>
+</section>
+
+<style>
+.qs{display:grid;gap:8px;margin:0;padding:0;border:0}
+.qs label{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:10px 14px;cursor:pointer;min-height:52px}
+.qs input{width:24px;height:24px;accent-color:var(--teal);flex:none}
+.qs label:has(input:checked){border-color:var(--teal);background:var(--soft)}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:16px}
+.res .card h3{font-size:18px}
+.total{margin-top:18px;font-family:Nunito,sans-serif;font-weight:900;font-size:22px;color:var(--hd)}
+</style>
+<section class="sec wrap" id="check" aria-labelledby="checkh">
+  <h2 id="checkh">Money you might be missing</h2>
+  <p class="lead">Tick what's true for you. In under a minute you'll see help that people often don't know about. Nothing is saved or sent.</p>
+  <fieldset class="qs" id="qs"><legend style="position:absolute;left:-9999px">Your situation</legend></fieldset>
+  <div class="prow"><button class="btn" id="checkBtn" type="button">Show what I might get</button></div>
+  <div class="total" id="checkTotal" aria-live="polite"></div>
+  <div class="res" id="checkRes"></div>
+  <p style="font-size:14px;color:var(--mute);margin:14px 0 0">This is a guide, not a decision. Councils and advisors decide who gets what. For a full check, use the free benefits calculator.</p>
+</section>
+
+<style>
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.wcard{border-radius:20px;padding:16px;background:var(--w);color:#14243a;display:flex;flex-direction:column;gap:6px}
+.wcard h3{font-size:19px}.wcard p{margin:0;font-size:15px}
+.wcard a{margin-top:auto;font-weight:700;color:#14243a}
+</style>
+<section class="sec wrap" id="winter" aria-labelledby="winterh">
+  <h2 id="winterh">Winter and Christmas help</h2>
+  <p class="lead">Cold homes, high bills and closed services over Christmas can hit hard. Here's where to turn.</p>
+  <div class="wgrid" id="wgrid"></div>
+</section>
+
+<style>
+.kids{background:linear-gradient(160deg,light-dark(#fff6d6,#2b2410),light-dark(#ffe6f3,#2a1624))}
+.bored{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:72px;border:0;border-radius:24px;background:#ffbf47;color:#3a2600;font:900 clamp(22px,5vw,28px) Nunito,sans-serif;cursor:pointer;box-shadow:0 6px 0 #d9962a}
+.bored:active{transform:translateY(4px);box-shadow:0 2px 0 #d9962a}
+.idea{display:none;margin-top:16px;background:var(--panel);border-radius:22px;padding:18px;border:3px solid #ffbf47}
+.idea.on{display:block;animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.94);opacity:0}}
+.idea .k{font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--soft)}
+.idea h3{font-size:24px;margin:8px 0 6px}.idea p{margin:0 0 12px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 10px}
+.chip{border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:44px;font-weight:700;cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.filters select{border:2px solid var(--line);border-radius:99px;padding:8px 14px;min-height:44px;background:var(--panel);color:var(--ink);font-weight:700;font-size:15px}
+.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.act{background:var(--panel);border-radius:20px;padding:14px 16px;border:1px solid var(--line);border-top:8px solid var(--a);display:flex;flex-direction:column;gap:6px}
+.act h3{font-size:19px}.act p{margin:0;font-size:15px}
+.badges{display:flex;flex-wrap:wrap;gap:6px}.badges span{font-size:13px;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--soft)}
+.badges .free{background:#d8f3e6;color:#0b5a3a}
+.act a{margin-top:auto;font-weight:700;color:var(--lk)}
+</style>
+<section class="sec wrap kids" id="free" aria-labelledby="kidsh">
+  <h2 id="kidsh">Free things to do</h2>
+  <p class="lead" style="color:var(--ink)">No money? No problem. Fun, new skills and places to go across London, all free or nearly free.</p>
+  <button class="bored" id="boredBtn" type="button">I'm bored! Give me an idea</button>
+  <div class="idea" id="idea" aria-live="polite">
+    <span class="k" id="ideaK"></span><h3 id="ideaT"></h3><p id="ideaP"></p>
+    <div class="prow" style="margin:0;align-items:center"><button class="btn" id="doneBtn" type="button">I did it!</button><button class="btn alt" id="againBtn" type="button">Another idea</button><span id="streak" style="font-weight:700;color:var(--mute)"></span></div>
+  </div>
+  <div class="filters" role="group" aria-label="Filter activities"><span id="chips" style="display:contents"></span>
+    <label for="ageSel" style="position:absolute;left:-9999px">Age</label>
+    <select id="ageSel"><option value="">Any age</option><option value="5">Under 8</option><option value="10">8 to 12</option><option value="14">13 to 16</option><option value="18">17 to 19</option></select>
+  </div>
+  <div class="acts" id="acts"></div>
+</section>
+
+<style>
+.gsearch{width:100%;border:2px solid var(--line);border-radius:16px;padding:10px 14px;min-height:48px;background:var(--bg);color:var(--ink);font-size:16px;margin-bottom:12px}
+.gl{display:grid;gap:8px}
+.gl details{border:1px solid var(--line);border-radius:14px;padding:0 14px}
+.gl summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center}
+.gl p{margin:0 0 12px}
+</style>
+<section class="sec wrap" id="words" aria-labelledby="wordsh">
+  <h2 id="wordsh">Jargon buster</h2>
+  <p class="lead">Letters and forms use confusing words. Search for one to see what it means in plain English.</p>
+  <label for="gq" style="position:absolute;left:-9999px">Search words</label>
+  <input class="gsearch" id="gq" type="search" placeholder="Try: UC, PIP, referral, CAMHS">
+  <div class="gl" id="gl"></div>
+</section>
+
+<style>
+.give{background:linear-gradient(160deg,light-dark(#e6f6ef,#12271f),light-dark(#e9f1ff,#141f33))}
+</style>
+<section class="sec wrap give" id="give" aria-labelledby="giveh">
+  <h2 id="giveh">I want to help others</h2>
+  <p class="lead" style="color:var(--ink)">Doing OK this winter? Here are simple ways to help Londoners who aren't.</p>
+  <div class="acts" id="giveGrid"></div>
+</section>
+
+<style>
+.rate{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;border:0;padding:0}
+.rate legend{font-weight:700;margin-bottom:8px}.rate label{cursor:pointer}.rate input{position:absolute;opacity:0}
+.rate span{display:inline-block;border:2px solid var(--line);border-radius:99px;padding:8px 14px;min-height:44px;font-weight:700}
+.rate input:checked+span{background:var(--teal);color:#fff;border-color:var(--teal)}.rate input:focus-visible+span{outline:3px solid var(--sun)}
+.fbf label.f{display:block;font-weight:700;margin:12px 0 6px}
+.fbf textarea,.fbf select,.fbf input[type=text]{width:100%;border:2px solid var(--line);border-radius:16px;padding:10px 12px;font-size:16px;background:var(--bg);color:var(--ink)}
+.fbf textarea{min-height:84px;resize:vertical}
+</style>
+<section class="sec wrap" aria-labelledby="fbh">
+  <h2 id="fbh">Help me make this better</h2>
+  <p class="lead">This is an early prototype. Please don't include private details like addresses or health information.</p>
+  <form id="fbForm" class="fbf">
+    <fieldset class="rate"><legend>How helpful was it?</legend>
+      <label><input type="radio" name="r" value="1"><span>Not helpful</span></label>
+      <label><input type="radio" name="r" value="2"><span>A little</span></label>
+      <label><input type="radio" name="r" value="3"><span>Helpful</span></label>
+      <label><input type="radio" name="r" value="4"><span>Very helpful</span></label>
+    </fieldset>
+    <label class="f" for="fbGood">What worked well?</label><textarea id="fbGood" maxlength="1000"></textarea>
+    <label class="f" for="fbBetter">What should I improve or add?</label><textarea id="fbBetter" maxlength="1500"></textarea>
+    <label class="f" for="fbWho">I am a...</label>
+    <select id="fbWho"><option value="">Prefer not to say</option><option>Resident</option><option>Young person</option><option>Parent or carer</option><option>Older person</option><option>Council, NHS or charity worker</option><option>Tech, business or investor</option><option>Other</option></select>
+    <label class="f" for="fbContact">Name or email, if you'd like Mosope to reply (optional)</label>
+    <input type="text" id="fbContact" maxlength="200" autocomplete="email">
+    <div style="margin-top:16px"><button class="btn" id="fbSend">Send feedback</button></div>
+    <div class="msgok" id="fbMsg" aria-live="polite"></div>
+  </form>
+</section>
+
+<style>
+.foot{padding:30px max(5vw,16px) 50px;font-size:14px;color:var(--mute)}
+.foot h2{font-size:22px;color:var(--ink);margin-bottom:8px}
+</style>
+<footer class="foot"><div class="wrap">
+  <h2>How it keeps you safe</h2>
+  <p>Your chat is not saved. Your plan and borough are kept only on this device, and Quick exit (or pressing Esc twice) clears them from the screen. The tool says "you may be able to get", never "you will get": councils and advisors decide. Urgent situations always point to a human first.</p>
+  <p>Sources: gov.uk, nhs.uk, tfl.gov.uk, ofcom.org.uk, london.gov.uk, onsideyouthzones.org, parkrun.org.uk, codeclub.org, good-thinking.uk, thestreetlink.org.uk. Details checked 19 December 2026.</p>
+</div></footer>
+
+<style>
+.breathe{position:fixed;inset:0;background:color-mix(in srgb,var(--sky) 94%,transparent);display:none;place-items:center;z-index:40;padding:20px}
+.breathe.on{display:grid}.bbox{text-align:center;display:grid;justify-items:center;gap:18px}
+.ball{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#bfeee5,#1f7a74);transform:scale(.6);transition:transform 4s ease-in-out}
+.ball.in{transform:scale(1.5)}.bword{font:900 clamp(26px,6vw,36px) Nunito,sans-serif;color:var(--hd)}
+</style>
+<div class="breathe" id="breathe" role="dialog" aria-modal="true" aria-label="Breathing exercise">
+  <div class="bbox"><div class="ball" id="ball"></div><div class="bword" id="bword">Breathe in</div>
+  <p style="margin:0;max-width:22em">Follow the circle. In for 4, out for 4. Help is here when you're ready.</p>
+  <button class="btn" id="bclose" type="button">I'm ready</button></div>
+</div>
+
+<script>
+{
+const BOROUGHS=[["Barking and Dagenham","lbbd.gov.uk"],["Barnet","barnet.gov.uk"],["Bexley","bexley.gov.uk"],["Brent","brent.gov.uk"],["Bromley","bromley.gov.uk"],["Camden","camden.gov.uk"],["City of London","cityoflondon.gov.uk"],["Croydon","croydon.gov.uk"],["Ealing","ealing.gov.uk"],["Enfield","enfield.gov.uk"],["Greenwich","royalgreenwich.gov.uk"],["Hackney","hackney.gov.uk"],["Hammersmith and Fulham","lbhf.gov.uk"],["Haringey","haringey.gov.uk"],["Harrow","harrow.gov.uk"],["Havering","havering.gov.uk"],["Hillingdon","hillingdon.gov.uk"],["Hounslow","hounslow.gov.uk"],["Islington","islington.gov.uk"],["Kensington and Chelsea","rbkc.gov.uk"],["Kingston upon Thames","kingston.gov.uk"],["Lambeth","lambeth.gov.uk"],["Lewisham","lewisham.gov.uk"],["Merton","merton.gov.uk"],["Newham","newham.gov.uk"],["Redbridge","redbridge.gov.uk"],["Richmond upon Thames","richmond.gov.uk"],["Southwark","southwark.gov.uk"],["Sutton","sutton.gov.uk"],["Tower Hamlets","towerhamlets.gov.uk"],["Waltham Forest","walthamforest.gov.uk"],["Wandsworth","wandsworth.gov.uk"],["Westminster","westminster.gov.uk"]];
+const D=[
+{id:"council",cat:"help",name:"Your borough council's crisis and support schemes",for:"Anyone in London: every borough runs its own help",what:"Councils run the Crisis and Resilience Fund (emergency money for food, bills or furniture), help with rent, council tax support, warm spaces and free holiday clubs. Search your council's site for 'crisis support'.",link:"https://www.gov.uk/find-local-council"},
+{id:"citizens",cat:"help",name:"Citizens Advice",for:"Anyone, free and confidential",what:"Help with benefits, debt, housing, work problems and more, by phone, online or face to face.",phone:"Adviceline 0800 144 8848",link:"https://www.citizensadvice.org.uk"},
+{id:"benefits_check",cat:"money",name:"Free benefits check",for:"Anyone on a low income or whose income just changed",what:"Shows which benefits and help you may be able to get in about 10 minutes.",bring:"Rough income, rent and household details",link:"https://www.gov.uk/check-benefits-financial-support"},
+{id:"uc",cat:"money",name:"Universal Credit",for:"Working-age people on low income, out of work, or with hours cut",what:"Monthly payment that can include help with rent and children.",bring:"ID, bank details, tenancy agreement, payslips",link:"https://www.gov.uk/universal-credit"},
+{id:"pension_credit",cat:"money",name:"Pension Credit",for:"People over State Pension age on a low income",what:"Tops up weekly income and unlocks other help, such as with heating and council tax.",link:"https://www.gov.uk/pension-credit"},
+{id:"warm_home",cat:"money",name:"Warm Home Discount",for:"People on certain benefits or low incomes",what:"A discount on your electricity bill over winter.",link:"https://www.gov.uk/the-warm-home-discount-scheme"},
+{id:"child_benefit",cat:"money",name:"Child Benefit",for:"Anyone responsible for a child under 16 (or under 20 in approved education)",what:"Regular payment for each child.",link:"https://www.gov.uk/child-benefit"},
+{id:"fsm",cat:"food",name:"Free school meals",for:"From September 2026, every child in a household on Universal Credit in England",what:"A free lunch every school day. You still need to apply through your council or school. All London primary pupils already get free lunches.",link:"https://www.gov.uk/apply-free-school-meals"},
+{id:"ctr",cat:"money",name:"Council Tax Reduction",for:"People on a low income or benefits",what:"Lowers your council tax bill, sometimes to nothing. Apply to your borough council.",link:"https://www.gov.uk/apply-council-tax-reduction"},
+{id:"social_tariff",cat:"money",name:"Cheaper broadband and phone (social tariffs)",for:"People on Universal Credit, Pension Credit and some other benefits",what:"Same internet, lower price. Ask your provider, or see Ofcom's full list of social tariffs.",link:"https://www.ofcom.org.uk/phones-and-broadband/saving-money/social-tariffs"},
+{id:"water",cat:"money",name:"Help with water bills",for:"Anyone struggling to pay their water bill",what:"Water companies have cheaper tariffs and payment plans for people on low incomes. The Consumer Council for Water explains your options.",link:"https://www.ccw.org.uk"},
+{id:"prescriptions",cat:"health",name:"Free prescriptions and health costs",for:"Over 60s, under 16s, people on certain benefits or low incomes, pregnant women",what:"Free prescriptions, dental care and eye tests for many people. Check if you qualify on the NHS website.",link:"https://www.nhs.uk/nhs-services/help-with-health-costs/"},
+{id:"carers_allowance",cat:"older",name:"Carer's Allowance",for:"People caring for someone 35 hours a week or more",what:"A weekly payment for carers. Check the earnings limit before you apply.",link:"https://www.gov.uk/carers-allowance"},
+{id:"attendance",cat:"older",name:"Attendance Allowance",for:"People over State Pension age who need help because of illness or disability",what:"Weekly money to help with extra care needs. It's not based on income or savings.",link:"https://www.gov.uk/attendance-allowance"},
+{id:"pip",cat:"money",name:"Personal Independence Payment (PIP)",for:"Working-age people with a long-term illness or disability",what:"Help with extra costs of a health condition. Not based on income, and you can get it if you work.",link:"https://www.gov.uk/pip"},
+{id:"freedom_pass",cat:"older",name:"Freedom Pass",for:"Londoners of State Pension age, or with an eligible disability",what:"Free travel on buses, Tube and most trains in London.",link:"https://www.freedompass.org"},
+{id:"healthy_start",cat:"food",name:"Healthy Start",for:"Pregnant, or have a child under 4, and on certain benefits",what:"A prepaid card for milk, fruit, vegetables and vitamins.",link:"https://www.healthystart.nhs.uk"},
+{id:"foodbank",cat:"food",name:"Find a food bank near you (Trussell)",for:"Anyone needing emergency food. Most need a referral: Citizens Advice or your council can give one",what:"Search by postcode for your nearest food bank and its opening times. Many close or change hours over Christmas.",link:"https://www.trussell.org.uk/emergency-food/find-a-food-bank"},
+{id:"haf",cat:"youth",name:"Free holiday clubs with food (HAF)",for:"Ages 4 to 16 on benefit-related free school meals",what:"Free holiday sport, arts and activities, with a healthy meal. Search your council's website for 'HAF'.",link:"https://www.gov.uk/find-local-council"},
+{id:"shelter",cat:"housing",name:"Shelter housing helpline",for:"Anyone facing eviction, homelessness or a bad landlord",what:"Free expert housing advice.",phone:"0808 800 4444",link:"https://england.shelter.org.uk"},
+{id:"streetlink",cat:"housing",name:"StreetLink",for:"Anyone sleeping rough, or worried about someone who is",what:"Tell StreetLink where someone is sleeping rough so local outreach teams can find them and offer help. In freezing weather, London opens extra emergency beds.",link:"https://thestreetlink.org.uk"},
+{id:"youthzones",cat:"youth",name:"OnSide Youth Zones",for:"Ages 8 to 19 (up to 25 with a disability)",what:"Huge youth centres with 20+ activities every night. About £5 a year to join and 50p a visit.",where:"Dagenham, Barnet, Croydon, Hammersmith and Fulham",link:"https://www.onsideyouthzones.org/youth-zones"},
+{id:"museums",cat:"youth",name:"Free museums for kids",for:"All ages",what:"Natural History Museum, Science Museum, Young V&A, Horniman, British Museum and more are free to enter.",link:"https://www.visitlondon.com/things-to-do/family-activities/31-free-things-to-do-with-kids"},
+{id:"jparkrun",cat:"youth",name:"junior parkrun",for:"Ages 4 to 14",what:"A free 2k walk, jog or run in parks all over London, every Sunday at 9am.",when:"Sundays, 9am",link:"https://www.parkrun.org.uk"},
+{id:"coderdojo",cat:"youth",name:"CoderDojo free coding clubs",for:"Ages 7 to 17, beginners welcome",what:"Free clubs where you make games, websites and robots.",link:"https://codeclub.org"},
+{id:"library",cat:"youth",name:"Your local library",for:"Everyone, free to join",what:"Free books, computers, wifi, warm space, homework help and clubs.",link:"https://www.gov.uk/find-local-council"},
+{id:"free_travel",cat:"youth",name:"Free travel for children (TfL)",for:"Under 18s",what:"Under 11s travel free with a paying adult. 11 to 15s get free buses and trams with a Zip Oyster photocard.",link:"https://tfl.gov.uk/fares/free-and-discounted-travel/11-15-zip-oyster-photocard"},
+{id:"scratch",cat:"youth",name:"Scratch (make games at home)",for:"Ages 8 and up",what:"Free website where you make your own games, stories and animations.",link:"https://scratch.mit.edu"},
+{id:"saturday_club",cat:"youth",name:"National Saturday Club",for:"Ages 13 to 16",what:"Free Saturday clubs at colleges in art, design, film, science and more.",link:"https://www.saturday-club.org"},
+{id:"apprentice",cat:"youth",name:"Find an apprenticeship",for:"Ages 16 and over",what:"Paid jobs with training. Search by postcode.",link:"https://www.gov.uk/apply-apprenticeship"},
+{id:"kooth",cat:"mind",name:"Kooth",for:"Young people who feel low, stressed or lonely",what:"Free, safe, anonymous online support and counsellors.",link:"https://www.kooth.com"},
+{id:"goodthinking",cat:"mind",name:"Good Thinking",for:"Anyone with a London postcode, including 13 to 18 year olds",what:"London's free NHS digital wellbeing service for stress, anxiety, low mood and sleep. Anonymous, 24/7.",link:"https://www.good-thinking.uk"},
+{id:"talking",cat:"mind",name:"NHS Talking Therapies",for:"Adults 18+ registered with a GP",what:"Free help for anxiety, depression and stress. You can refer yourself.",link:"https://www.nhs.uk/service-search/mental-health/find-an-nhs-talking-therapies-service"},
+{id:"mh_crisis",cat:"mind",name:"Mental health crisis line (NHS 111, option 2)",for:"Anyone in a mental health crisis",what:"Speak to a mental health professional 24 hours a day.",phone:"111, then option 2"},
+{id:"shout",cat:"mind",name:"Shout text service",for:"Anyone who would rather text than talk",what:"Free 24/7 crisis text support.",phone:"Text SHOUT to 85258"},
+{id:"samaritans",cat:"mind",name:"Samaritans",for:"Anyone, any time, including Christmas Day",what:"Someone to listen, day or night, every day of the year. Free from any phone.",phone:"116 123",link:"https://www.samaritans.org"},
+{id:"camhs",cat:"mind",name:"Children and young people's mental health service (CAMHS)",for:"Under 18s with emotional or mental health difficulties",what:"NHS support for children and young people. Ask your GP or school to refer you."},
+{id:"ageuk",cat:"older",name:"Age UK London and Age UK Advice Line",for:"Older people, their families and carers",what:"Free advice on benefits, care, housing and loneliness.",phone:"0800 678 1602",link:"https://www.ageuk.org.uk/london/"},
+{id:"silverline",cat:"older",name:"The Silver Line",for:"Older people who feel lonely or just want a chat",what:"Free, friendly phone line, day or night, including over Christmas.",phone:"0800 4 70 80 90"},
+{id:"carers",cat:"older",name:"Carers UK helpline",for:"Anyone looking after a relative or friend",what:"Advice on carer's assessments, Carer's Allowance and getting a break.",phone:"0808 808 7777",link:"https://www.carersuk.org"},
+{id:"nhs111",cat:"health",name:"NHS 111",for:"Anyone unsure where to go for a health problem",what:"Free advice 24/7 online or by phone. Can book you into an urgent treatment centre.",phone:"111",link:"https://111.nhs.uk"},
+{id:"gp",cat:"health",name:"Register with a GP",for:"Everyone, including people without ID or a fixed address",what:"You do not need proof of address or immigration status to register.",link:"https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/"},
+{id:"da_helpline",cat:"abuse",name:"National Domestic Abuse Helpline (Refuge)",for:"Women experiencing domestic abuse, and anyone worried about a woman or child",what:"Free, confidential support 24 hours a day, including safety planning and refuge spaces.",phone:"0808 2000 247",link:"https://www.nationaldahelpline.org.uk"},
+{id:"mens_line",cat:"abuse",name:"Men's Advice Line (Respect)",for:"Men experiencing or affected by domestic abuse",what:"Free, confidential advice and support.",phone:"0808 801 0327",link:"https://mensadviceline.org.uk"},
+{id:"lgbt_da",cat:"abuse",name:"National LGBT+ Domestic Abuse Helpline (Galop)",for:"LGBT+ people experiencing domestic abuse",what:"Free, confidential support from LGBT+ specialists.",phone:"0800 999 5428",link:"https://galop.org.uk"},
+{id:"stepchange",cat:"money",name:"StepChange debt charity",for:"Anyone struggling with debt",what:"Free, expert debt advice and affordable repayment plans.",phone:"0800 138 1111",link:"https://www.stepchange.org"},
+{id:"moneyhelper",cat:"money",name:"MoneyHelper",for:"Anyone with money or debt worries",what:"Free, government-backed help with debt, credit, pensions and benefits.",phone:"0800 043 40 50",link:"https://www.moneyhelper.org.uk"},
+{id:"turn2us",cat:"money",name:"Turn2us grants search",for:"People in financial hardship",what:"Benefits calculator and charity grants for one-off costs like a cooker or bed.",link:"https://www.turn2us.org.uk"},
+{id:"mind",cat:"mind",name:"Mind infoline",for:"Anyone wanting information about mental health",what:"Information on mental health problems, treatments, your rights and where to get help.",phone:"0300 123 3393",link:"https://www.mind.org.uk"},
+{id:"rape_line",cat:"abuse",name:"24/7 Rape and Sexual Abuse Support Line",for:"Anyone aged 16+ affected by sexual violence, at any time in their life",what:"Free, confidential support by phone or online chat, any time.",phone:"0808 500 2222",link:"https://rapecrisis.org.uk"},
+{id:"childline",cat:"abuse",name:"Childline",for:"Children and young people under 19",what:"Talk to someone about anything that worries you. Free, any time.",phone:"0800 1111",link:"https://www.childline.org.uk"},
+{id:"nspcc",cat:"abuse",name:"NSPCC Helpline",for:"Adults worried about a child",what:"Free advice if you think a child is being hurt or is at risk.",phone:"0808 800 5000",link:"https://www.nspcc.org.uk"},
+{id:"hourglass",cat:"abuse",name:"Hourglass (abuse of older people)",for:"Older people being harmed, neglected or financially exploited",what:"Free 24/7 helpline and text support.",phone:"0808 808 8141",link:"https://wearehourglass.org"},
+{id:"karma",cat:"abuse",name:"Karma Nirvana and the Forced Marriage Unit",for:"Anyone facing forced marriage or so-called honour-based abuse",what:"Specialist helpline and government help, including abroad.",phone:"Karma Nirvana 0800 5999 247 / FMU 020 7008 0151",link:"https://www.gov.uk/stop-forced-marriage"},
+{id:"stalking",cat:"abuse",name:"National Stalking Helpline",for:"Anyone being stalked or harassed",what:"Free advice on staying safe and getting help.",phone:"0808 802 0300",link:"https://www.suzylamplugh.org"},
+{id:"sea",cat:"abuse",name:"Surviving Economic Abuse",for:"Anyone whose partner or ex controls or misuses their money",what:"Specialist help when someone controls your money or puts debts in your name.",link:"https://survivingeconomicabuse.org"},
+{id:"scam_bank",cat:"scam",name:"Call 159 if your bank calls you",for:"Anyone who gets a call or message saying it's their bank, or who sent money to a scammer",what:"Hang up, then dial 159 to reach your real bank safely. They may be able to stop a payment.",phone:"159",link:"https://stopscamsuk.org.uk/159"},
+{id:"reportfraud",cat:"scam",name:"Report Fraud",for:"Anyone scammed, hacked or targeted by fraud",what:"The police service for reporting fraud and cyber crime.",phone:"0300 123 2040",link:"https://www.reportfraud.police.uk"},
+{id:"spam_report",cat:"scam",name:"Report scam texts and emails",for:"Anyone who gets a suspicious text or email",what:"Forward scam texts to 7726 (free). Forward scam emails to report@phishing.gov.uk.",link:"https://www.gov.uk/report-suspicious-emails-websites-phishing"},
+{id:"ca_consumer",cat:"scam",name:"Citizens Advice consumer helpline",for:"Anyone who thinks they've been scammed",what:"Free advice on scams and your consumer rights.",phone:"0808 223 1133",link:"https://www.citizensadvice.org.uk/consumer/scams/"},
+{id:"online_safety",cat:"scam",name:"Staying safe online and with AI",for:"Everyone",what:"Pause before you act. Use 2-step verification. If a voice or video call asks for money urgently, it could be a deepfake: hang up and call back on a number you know. Never type bank details into AI tools or free apps.",link:"https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online"},
+{id:"emergency",cat:"help",name:"Urgent help now",for:"If you or someone else is in danger",what:"Call 999 in an emergency. Mental health crisis: 111 option 2. Samaritans, any time: 116 123. Childline for under 19s: 0800 1111.",phone:"999 / 111 option 2 / 116 123 / 0800 1111"}
+];
+const byId=Object.fromEntries(D.map(d=>[d.id,d]));
+const CAT={money:"Money and bills",food:"Food",housing:"Housing",youth:"Young people",older:"Older people and carers",mind:"Mental health",health:"Health",help:"Talk to someone",abuse:"Safety and abuse",scam:"Scams and online safety",local:"Your council"};
+const $=i=>document.getElementById(i);
+function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* borough */
+const boroSel=$('boroSel');let borough=store.get('lhf2-boro','');
+BOROUGHS.forEach(([n])=>{const o=el('option','',n);o.value=n;boroSel.appendChild(o)});
+boroSel.value=borough;
+boroSel.onchange=()=>{borough=boroSel.value;store.set('lhf2-boro',borough);if(borough)say('bot',`Got it, you're in ${borough}. I'll point you to ${borough} Council's own help where it fits.`)};
+function councilCard(){const b=BOROUGHS.find(x=>x[0]===borough);if(!b)return null;return{id:'my_council',cat:'local',name:`${b[0]} Council`,for:`People living in ${b[0]}`,what:`Your council's own help: crisis payments, council tax support, housing, warm spaces and holiday clubs. On their website, search for what you need, such as "cost of living" or "warm spaces".`,link:'https://www.'+b[1]}}
+byId.my_council={get name(){const c=councilCard();return c?c.name:'Your council'}};
+
+/* plan */
+let plan=store.get('lhf2-plan',[]);
+const planNotes=$('planNotes');planNotes.value=store.get('lhf2-notes','');
+planNotes.oninput=()=>store.set('lhf2-notes',planNotes.value);
+function svc(id){return id==='my_council'?councilCard():byId[id]}
+function inPlan(id){return plan.some(p=>p.id===id)}
+function togglePlan(id){if(inPlan(id))plan=plan.filter(p=>p.id!==id);else plan.push({id,done:false,at:Date.now()});store.set('lhf2-plan',plan);drawPlan();document.querySelectorAll(`[data-save="${id}"]`).forEach(b=>{b.setAttribute('aria-pressed',inPlan(id));b.textContent=inPlan(id)?'Saved':'Save to my plan'})}
+function planText(){const lines=plan.map(p=>{const s=svc(p.id);if(!s)return'';return`${p.done?'[x]':'[ ]'} ${s.name}${s.phone?' | '+s.phone:''}${s.link?' | '+s.link:''}`}).filter(Boolean);return`My help plan${borough?' ('+borough+')':''}\n${lines.join('\n')||'(empty)'}${planNotes.value.trim()?'\n\nNotes:\n'+planNotes.value.trim():''}\n\nMade with London Help Finder`}
+function drawPlan(){
+  const ul=$('plist');ul.innerHTML='';plan=plan.filter(p=>svc(p.id));
+  $('planCount').textContent=plan.length;
+  if(!plan.length)ul.appendChild(el('li','empty','Nothing saved yet. Ask for help in the chat, or use the Money check, then tap "Save to my plan".'));
+  plan.forEach(p=>{const s=svc(p.id);const li=el('li','pitem c-'+s.cat+(p.done?' done':''));
+    const cb=el('input');cb.type='checkbox';cb.checked=p.done;cb.setAttribute('aria-label','Done: '+s.name);cb.onchange=()=>{p.done=cb.checked;store.set('lhf2-plan',plan);drawPlan()};
+    const mid=el('div');mid.appendChild(el('h3','',s.name));mid.appendChild(el('p','',[s.phone,s.link&&s.link.replace('https://','')].filter(Boolean).join(' · ')));
+    if(s.link){const a=el('a','','Open website');a.href=s.link;a.target='_blank';a.rel='noopener';a.style.cssText='font-weight:700;font-size:14px;color:var(--lk)';mid.appendChild(a)}
+    const x=el('button','x','×');x.type='button';x.setAttribute('aria-label','Remove '+s.name);x.onclick=()=>togglePlan(p.id);
+    li.append(cb,mid,x);ul.appendChild(li)});
+  const n=plan.filter(p=>p.done).length;$('progBar').style.width=plan.length?(n/plan.length*100)+'%':'0';
+  $('progText').textContent=plan.length?(n===plan.length?`All ${n} done. Well done, that took courage.`:`${n} of ${plan.length} done`):'';
+  $('planWa').href='https://wa.me/?text='+encodeURIComponent(planText());
+  const rw=$('remWhat');rw.innerHTML='';plan.filter(p=>!p.done).forEach(p=>{const o=el('option','','Contact '+svc(p.id).name);o.value=p.id;rw.appendChild(o)});const o=el('option','','Something else on my plan');o.value='';rw.appendChild(o)}
+drawPlan();
+const pm=$('planMsg');
+$('planCopy').onclick=()=>navigator.clipboard.writeText(planText()).then(()=>pm.textContent='Plan copied. Paste it into a message or notes.',()=>pm.textContent='Could not copy. Try again.');
+$('planClear').onclick=()=>{if($('planClear').dataset.sure){plan=[];store.set('lhf2-plan',plan);planNotes.value='';store.set('lhf2-notes','');drawPlan();pm.textContent='Plan cleared.';delete $('planClear').dataset.sure;$('planClear').textContent='Clear plan'}else{$('planClear').dataset.sure=1;$('planClear').textContent='Tap again to clear'}};
+$('remBtn').onclick=()=>{const r=$('rem');r.classList.toggle('on');if(!$('remDate').value){const d=new Date();d.setDate(d.getDate()+1);d.setHours(10,0,0,0);const z=n=>String(n).padStart(2,'0');$('remDate').value=`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T10:00`}};
+let downloads=null;
+function remInfo(){const id=$('remWhat').value,s=id?svc(id):null;const title=s?'Contact '+s.name:'Next step on my help plan';const desc=s?[s.phone&&'Phone: '+s.phone,s.link].filter(Boolean).join(' / '):'Check my London Help Finder plan';return{title,desc,date:new Date($('remDate').value)}}
+function ics({title,desc,date}){const f=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');const e=new Date(date.getTime()+30*60000);const esc=s=>s.replace(/[,;\\]/g,m=>'\\'+m);return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//London Help Finder//EN','BEGIN:VEVENT','UID:'+Date.now()+'@lhf','DTSTAMP:'+f(new Date()),'DTSTART:'+f(date),'DTEND:'+f(e),'SUMMARY:'+esc(title),'DESCRIPTION:'+esc(desc),'BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:'+esc(title),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
+$('remSave').onclick=async()=>{const r=remInfo();if(isNaN(r.date)){pm.textContent='Please choose a date and time.';return}
+  if(!downloads){pm.textContent='Saving files is not available here. Tap "Copy reminder text" and add it to your calendar.';return}
+  try{await downloads.save({filename:'help-reminder.ics',data:ics(r)});pm.textContent='Reminder saved. Open the file to add it to your calendar.'}catch(e){pm.textContent='The reminder was not saved. You can copy the text instead.'}};
+$('remCopy').onclick=()=>{const r=remInfo();navigator.clipboard.writeText(`${r.title}\n${isNaN(r.date)?'':r.date.toLocaleString('en-GB',{dateStyle:'full',timeStyle:'short'})}\n${r.desc}`).then(()=>pm.textContent='Reminder copied.',()=>pm.textContent='Could not copy.')};
+
+/* call scripts */
+const SCRIPTS={
+money:"Hello, I'm calling because I'm struggling with money and bills{B}. Could you tell me what help I might be able to get, and what I need to have ready?",
+food:"Hello, I need help getting food for my household{B}. Can you give me a food bank referral, or tell me where I can get food this week?",
+housing:"Hello, I'm worried about my home{B}. I'd like advice about my rights and what I should do next. Is there anything I need to do by a certain date?",
+youth:"Hello, I'm looking for free activities for a young person{B}. What's on, what ages is it for, and do we need to book?",
+older:"Hello, I'm calling about support for an older person or a carer{B}. Could you tell me what help is available and how to get it?",
+mind:"Hello, I've been finding things really hard lately and I'd like to talk to someone. I'm not sure where to start.",
+health:"Hello, I have a health problem and I'm not sure where to go. Can you help me find the right place?",
+help:"Hello, I need some advice{B}. Can I tell you what's going on, and could you tell me what my options are?",
+abuse:"Hello, I don't feel safe and I need some advice. Is it safe to talk now? I may need to end the call quickly.",
+scam:"Hello, I think I've been targeted by a scam. Here's what happened. What should I do now to protect my money and accounts?",
+local:"Hello, I live in {N} and I need some help{B2}. Which team should I speak to, and what do I need to have ready?"};
+const TIPS="Tips: have a pen and paper ready. Write down the name of the person you speak to and any reference number. It's fine to say 'Can you say that again, more slowly?'";
+async function showScript(s,box,btn){
+  let old=box.querySelector('.script');if(old){old.remove();btn.setAttribute('aria-pressed','false');return}
+  btn.setAttribute('aria-pressed','true');
+  let t=(SCRIPTS[s.cat]||SCRIPTS.help).replace('{B}',borough?`, and I live in ${borough}`:'').replace('{B2}','').replace('{N}',borough||'London');
+  const d=el('div','script');d.appendChild(el('b','','What you could say'));const p=el('span','',t);d.appendChild(p);d.appendChild(el('p','',TIPS)).style.cssText='margin:8px 0 0;font-size:14px';
+  const c=el('button','btn alt sm','Copy');c.type='button';c.style.marginTop='8px';c.onclick=()=>navigator.clipboard.writeText(p.textContent).then(()=>c.textContent='Copied',()=>{});d.appendChild(c);
+  box.appendChild(d);
+  const said=hist.filter(m=>m.r==='user').map(m=>m.t).join(' ');
+  if(sample&&said&&s.cat!=='abuse'){p.textContent=t+'\n\n(Making this fit your situation...)';
+    try{const r=await sample(`Write a short, polite phone script (under 70 words) a London resident can read out when contacting "${s.name}". Their situation in their own words: "${said.slice(0,600)}". ${borough?'They live in '+borough+'.':''} Use the same language they wrote in. Plain words, first person, no names, addresses or private details, no promises about what they will get. Return only the script text.`,{cache:false});t=(r.text||'').trim()||t}catch(e){}
+    p.textContent=t}}
+
+/* chat */
+const QUICK=[["Single mum, hours cut","I'm a single mum with two kids. My hours at work got cut and I'm behind on rent and bills."],["Pensioner, cold home","I'm 72 and live alone. My heating bills are too high and I've only got my state pension."],["I'm 15 and bored","I'm 15, I'm bored after school and want somewhere to hang out with my friends and learn music."],["19, no job","I'm 19, I left college and I've had no job for months."],["No food today","We have no food in the house today and I get paid next week."],["Someone sleeping rough","There's a man sleeping in the doorway near my flat and it's freezing tonight. How can I help him?"],["Caring for mum","I look after my mum who has dementia and I'm exhausted."],["Feeling low at Christmas","Christmas is really hard for me this year. I feel lonely and low."],["Partner checks my phone","My partner checks my phone, takes my money and won't let me see my friends."],["Yoruba example","Mo n gbe ni London, owo mi ti tan, mi o le ra ounje fun awon omo mi."]];
+const log=$('log'),form=$('form'),inp=$('inp'),mic=$('mic');
+const hist=[];let shown=new Set(),sample=null,busy=false,simple=false;
+function setMode(on){$('modeText').textContent=on?"Ready to help, in any language":"Ready to help (offline mode)";$('modeDot').style.background=on?"#7CFC9A":"#f2a516"}
+setMode(false);
+function scroll(){log.scrollTop=log.scrollHeight}
+function say(role,text,extra){const m=el('div','msg '+(role==='user'?'me':'bot')+(extra?' '+extra:''),text);if(extra==='urgent')m.setAttribute('role','alert');log.appendChild(m);scroll();return m}
+function card(d,why){
+  const c=el('article','card c-'+d.cat);
+  c.appendChild(el('div','tag',CAT[d.cat]));c.appendChild(el('h3','',d.name));
+  if(why)c.appendChild(el('p','why',why));
+  const dl=el('dl');const row=(k,v)=>{if(!v)return;dl.appendChild(el('dt','',k));dl.appendChild(el('dd','',v))};
+  row('What',d.what);row('Who',d.for);row('Where',d.where);row('When',d.when);row('Bring',d.bring);row('Phone',d.phone);c.appendChild(dl);
+  const r=el('div','acts2');
+  if(d.link&&d.link.startsWith('https://')){const a=el('a','go','Open website');a.href=d.link;a.target='_blank';a.rel='noopener';r.appendChild(a)}
+  if(d.id!=='emergency'){const s=el('button','btn sm',inPlan(d.id)?'Saved':'Save to my plan');s.type='button';s.dataset.save=d.id;s.setAttribute('aria-pressed',inPlan(d.id));s.onclick=()=>togglePlan(d.id);r.appendChild(s);
+    const w=el('button','btn alt sm','What do I say?');w.type='button';w.setAttribute('aria-pressed','false');w.onclick=()=>showScript(d,c,w);r.appendChild(w)}
+  c.appendChild(r);return c}
+function cards(picks){const box=el('div','cards');for(const p of picks){const d=svc(p.id);if(!d)continue;shown.add(p.id);box.appendChild(card(d,p.why))}log.appendChild(box);scroll()}
+const dirText=D.map(d=>`${d.id} | ${d.name} | for: ${d.for} | ${d.what}`).join('\n');
+function prompt(){
+return `You are "London Help Finder", a warm, plain-speaking helper for anyone living in London (32 boroughs or the City).${borough?` The resident has said they live in ${borough}. Include my_council (their ${borough} Council card) whenever council help fits, and refer to it by name.`:''}
+Today is ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}. Near Christmas, mention that some services change hours and that Samaritans and NHS 111 stay open.
+RULES:
+- Reply in the SAME language the resident writes in. Keep "reply" under 60 words, kind and simple.
+- Pick 2 to 5 services ONLY from the DIRECTORY by id${borough?' (plus my_council)':''}. Never invent services, amounts or facts.
+- Say "you may be able to get", never promise money or decide eligibility.
+- Money worries: benefits_check, council or my_council, citizens; also ctr, social_tariff, water where bills are mentioned. Families on Universal Credit with school-age children: fsm.
+- Food today: foodbank (referral usually needed), council, citizens. Pregnant or child under 4: healthy_start.
+- Children or teens bored or wanting free days out: youthzones, museums, jparkrun, coderdojo, library, free_travel, scratch, haf, saturday_club.
+- Ages 16 to 25 wanting work: apprentice. Older people: ageuk; lonely: silverline; money: pension_credit, attendance; travel: freedom_pass. Carers: carers and carers_allowance. Disability or long-term illness: pip.
+- Someone sleeping rough or about to tonight: streetlink and shelter, urgent true.
+- Low mood: adults talking, goodthinking, shout, samaritans; under 18 kooth, goodthinking, camhs. Crisis: mh_crisis and emergency, urgent true.
+- Health: nhs111; not registered: gp; cost worries: prescriptions.
+- ABUSE: people often never say 'abuse' (being hurt, threatened, controlled, money taken, phone checked, cut off from friends). Believe them, never blame them. If in danger now set urgent true with emergency first. Women da_helpline, men mens_line, LGBT+ lgbt_da, sexual violence rape_line, forced marriage karma, stalking stalking, money control sea, child childline and nspcc, older person hourglass.
+- Debt: stepchange, moneyhelper. One-off costs: turn2us. Scams: reportfraud, spam_report, online_safety, ca_consumer, scam_bank if money involved.
+- If one short question would clearly improve the match, put it in "question"; otherwise "".
+- "why": under 18 words, in their language, saying why it fits THEM.
+${simple?'- SIMPLE WORDS MODE: very short sentences and easy words.\n':''}- Start reply by gently acknowledging how they feel.
+- Do not repeat services already shown: ${[...shown].join(', ')||'none'}.
+DIRECTORY (id | name | for | what):
+${dirText}
+
+CONVERSATION:
+${hist.map(m=>(m.r==='user'?'Resident: ':'Helper: ')+m.t).join('\n')}
+
+Return ONLY JSON: {"reply":"...","urgent":false,"question":"","picks":[{"id":"...","why":"..."}]}`}
+function parse(t){const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw new Error('no json');return JSON.parse(t.slice(a,b+1))}
+const KW=[
+[/scam|fraud|phishing|hacked|deepfake|clicked (a|the|on a) link|gave (them )?my (bank|card|password|pin)|pretending to be|password|crypto/i,['scam_bank','reportfraud','spam_report','online_safety']],
+[/suicid|kill myself|self.?harm|hurt myself|abus|unsafe|in danger/i,['emergency','samaritans','citizens'],true],
+[/sleep(ing)? (rough|on the street|in (a|the) doorway)|rough sleep|homeless (man|woman|person)|doorway/i,['streetlink','shelter','council'],true],
+[/bored|friends|club|hang ?out|music|dance|sport|after school|youth|holiday|day out|museum|nothing to do|fun/i,['youthzones','museums','jparkrun','coderdojo','library','free_travel']],
+[/no food|hungry|food|\beat\b|meal|groceries|ounje/i,['foodbank','council','citizens']],
+[/rent|evict|landlord|housing|homeless/i,['shelter','council','citizens']],
+[/debt|loan|credit card|bailiff/i,['stepchange','moneyhelper']],
+[/broadband|internet|wifi|phone bill/i,['social_tariff']],
+[/water bill/i,['water']],
+[/bill|money|council tax|hours (got )?cut|lost (my )?job|income|broke|universal credit|owo/i,['benefits_check','ctr','council','citizens']],
+[/pension|retired|heating|cold|energy|freezing/i,['pension_credit','warm_home','ageuk']],
+[/baby|pregnan|toddler|kids|children|school|omo/i,['fsm','child_benefit','healthy_start','haf']],
+[/job|work|apprentic|career|college|skills/i,['apprentice','coderdojo']],
+[/elderly|pensioner|live (on my own|alone)|falling|dementia|\b[6-9]\d\b/i,['ageuk','silverline','attendance']],
+[/carer|caring for|look after my/i,['carers','carers_allowance']],
+[/disab|long.?term (illness|condition)/i,['pip']],
+[/\bsad\b|lonely|anxi|stress|depress|\blow\b|panic|grief|christmas is (hard|tough)/i,['talking','goodthinking','samaritans','shout']],
+[/injur|burn|fever|\bill\b|in pain|doctor|\bgp\b|hospital|prescription/i,['nhs111','gp','prescriptions']]];
+function offline(text){
+  text=text.replace(/hit me up|hits? the (gym|shops|road)|kick(s|ed)? off/gi,'');
+  const age=(text.match(/\b(?:i'?m|i am|aged?)\s*(\d{1,2})\b/i)||text.match(/\b(\d{1,2})\s*(?:yo|years? old)\b/i)||[])[1];
+  let ids=[],urgent=false;
+  for(const [re,list,u] of KW)if(re.test(text)){ids.push(...list);if(u)urgent=true}
+  if(age&&+age<19&&!ids.some(i=>byId[i]&&byId[i].cat==='youth'))ids.push('youthzones','museums');
+  if(age&&+age<18){if(ids.includes('talking'))ids.push('kooth');ids=ids.map(i=>i==='talking'?'camhs':i).filter(i=>!['ageuk','silverline','apprentice','attendance','carers_allowance'].includes(i))}
+  if(age&&+age>=60&&!ids.includes('ageuk'))ids.unshift('ageuk');
+  if(ids.includes('streetlink'))ids=ids.filter(i=>!['pension_credit','warm_home','ageuk'].includes(i));
+  if(borough&&ids.includes('council'))ids=ids.map(i=>i==='council'?'my_council':i);
+  ids=[...new Set(ids)].filter(i=>!shown.has(i)||urgent).slice(0,5);
+  if(!ids.length)return{reply:"Thanks for telling me. Could you say a bit more? Is it about money, food, housing, your health, or something for a young person to do?",picks:[],question:"",urgent:false};
+  return{reply:urgent?"I'm really sorry you're going through this. You don't have to face it alone. Please reach out right now:":(simple?"Thank you for telling me. Here are places that can help you.":"Thank you for telling me. That sounds hard, and you've done the right thing by asking. Here's where you may be able to get help. Tap \"What do I say?\" if you're nervous about calling."),urgent,question:"",picks:ids.map(id=>({id}))}}
+const AB={
+sexual:/\b(rap(e|ed|ing)\b|sexual(ly)? (assault|abus)|forced me to have sex|shar(e|ed|ing) my (nudes|naked) (photos|pictures|pics)|sextort)/i,
+honour:/\b(forced (marriage|to marry)|make me marry|honou?r[- ]based)/i,
+stalking:/\b(stalk|keeps? following me|follows me (home|everywhere))/i,
+child:/\b(dad|mum|mom|father|mother|step ?(dad|mum)|parents?|uncle|brother) (hits|beats|hurts|kicks|slaps|punches|touches|threatens)|scared (to go|of going) home/i,
+elder:/\b(son|daughter|grandson|granddaughter|carer) (takes|took|steals|stole) my (money|pension|bank card)/i,
+economic:/\b(takes?|took|controls?) (all )?(my|our) (money|wages|benefits|bank card)|debts? in my name/i,
+physical:/\b(hits? me|beats? me|punch(es|ed)? me|slap(s|ped)? me|kick(s|ed)? me|chok(es|ed|ing)|strangl|push(es|ed)? me|hurts? me|attack(s|ed) me)/i,
+control:/(won'?t|doesn'?t) let me (go out|see|leave|work|have friends)|checks? my (phone|messages)|track(s|ing)? my (location|phone)|calls? me (names|stupid|worthless)|walking on eggshells|(scared|afraid|frightened) of (him|her|my (husband|wife|partner|boyfriend|girlfriend|ex))|threaten(s|ed)? (me|to)|controlling|coercive|domestic (abuse|violence)|\babus(e|ive)\b|not safe at home/i};
+function abuseCheck(raw,age){const t=raw.replace(/hit me up|hits? the gym/gi,'');const m=k=>AB[k].test(t);let ids=[],kind='adult';
+  if(m('sexual'))ids.push('rape_line');if(m('honour'))ids.push('karma');if(m('stalking'))ids.push('stalking');
+  const young=(age&&+age<18)||m('child');if(young){ids.push('childline','nspcc');kind='child'}
+  if((age&&+age>=60)||m('elder'))ids.push('hourglass');if(m('economic'))ids.push('sea');
+  if(!young&&(m('physical')||m('control')||m('economic')))ids.push('da_helpline','mens_line','lgbt_da');
+  if(!ids.length)return null;return{ids:['emergency',...new Set(ids)],kind}}
+function safetyNote(kind){return kind==='child'?"It is not your fault. You can talk to Childline any time on 0800 1111. If you are in danger right now, call 999. To leave this page fast, tap Quick exit.":"You are not to blame, and you deserve to be safe. If you are in danger, call 999. If you can't speak, call 999 from a mobile, listen, then press 55. Tap Quick exit to leave fast. If someone checks your phone, don't save these services to your plan, and use a private browser window."}
+async function send(text){
+  text=text.trim();if(!text||busy)return;busy=true;
+  say('user',text);hist.push({r:'user',t:text});inp.value='';$('tiles').classList.add('small');
+  let res;
+  if(sample){const t=el('div','msg bot think');t.setAttribute('aria-label','Finding help');t.innerHTML='<i></i><i></i><i></i>';log.appendChild(t);scroll();
+    try{res=parse((await sample(prompt(),{cache:false})).text)}catch(e){if(e&&e.code==='not_granted'){sample=null;setMode(false)}res=offline(text)}t.remove()}
+  else res=offline(text);
+  const ageM=(text.match(/\b(?:i'?m|i am|aged?)\s*(\d{1,2})\b/i)||[])[1];
+  const ab=abuseCheck(text,ageM);
+  let picks=(res.picks||[]).filter(p=>svc(p.id));const startAt=log.scrollHeight;
+  if(ab){res.urgent=true;if(!sample)picks=[];const have=new Set(picks.map(p=>p.id));picks=[...ab.ids.filter(i=>!have.has(i)).map(id=>({id})),...picks].filter((p,i,a)=>a.findIndex(x=>x.id===p.id)===i);if(ab.kind==='child')picks=picks.filter(p=>!['da_helpline','mens_line','lgbt_da'].includes(p.id));picks=picks.slice(0,7);if(!res.reply||!sample)res.reply=ab.kind==='child'?"Thank you for telling me. That was brave. Here are people who can help you:":"Thank you for telling me. What you're describing is not okay, and help is here. These services are free and confidential:"}
+  if(res.urgent&&!picks.some(p=>p.id==='emergency')&&!picks.some(p=>p.id==='streetlink'))picks.unshift({id:'emergency'});
+  say('bot',res.reply||"Here's what I found.",res.urgent?'urgent':'');
+  if(picks.length)cards(picks);
+  if(ab)say('bot',safetyNote(ab.kind),'urgent');
+  if(res.question)say('bot',res.question);
+  if(picks.some(p=>svc(p.id).cat==='youth')){const b=el('button','btn sm','See all free things to do');b.type='button';b.style.alignSelf='flex-start';b.onclick=()=>$('free').scrollIntoView({behavior:'smooth'});log.appendChild(b)}
+  if(!ab&&picks.some(p=>svc(p.id).cat==='money')){const b=el('button','btn alt sm','Check for money I might be missing');b.type='button';b.style.alignSelf='flex-start';b.onclick=()=>$('check').scrollIntoView({behavior:'smooth'});log.appendChild(b)}
+  log.scrollTop=Math.max(0,startAt-90);
+  speakReply(res.reply,picks);
+  hist.push({r:'bot',t:(res.reply||'')+' '+(res.question||'')+' [shown: '+picks.map(p=>p.id).join(', ')+']'});
+  busy=false}
+form.addEventListener('submit',e=>{e.preventDefault();send(inp.value)});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send(inp.value)}});
+QUICK.forEach(([l,t])=>{const b=el('button','',l);b.type='button';b.onclick=()=>send(t);$('quick').appendChild(b)});
+const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="#173230" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const TILES=[
+["Money worries","#d8f3e6",'<circle cx="12" cy="12" r="8"/><path d="M14.5 9a2.5 2.5 0 0 0-5 0c0 3 5 2 5 5a2.5 2.5 0 0 1-5 0M12 5.5v2M12 16.5v2"/>',"I'm worried about money and paying my bills."],
+["Food","#ffe3cc",'<path d="M5 11h14l-1.5 8h-11z"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',"I need help getting food."],
+["Home and rent","#dde6ff",'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>',"I'm worried about my home or paying rent."],
+["Cold home","#e4f0ff",'<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/>',"My home is cold and I can't afford to heat it."],
+["Feeling worried or sad","#ece3ff",'<circle cx="12" cy="12" r="8"/><path d="M9 10h.01M15 10h.01M9 15.5q3-2 6 0"/>',"I've been feeling worried and sad and I'd like someone to talk to."],
+["Health","#d6eef3",'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',"I have a health problem and I don't know where to go."],
+["Things to do (young people)","#ffdff4",'<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>',"I'm a young person and I want somewhere to hang out and learn new skills."],
+["Older people and carers","#fff1c7",'<circle cx="12" cy="7" r="3"/><path d="M8 21v-5a4 4 0 0 1 8 0v5"/>',"I'm an older person or a carer and I'd like some help."],
+["Feeling unsafe at home","#ffe0e6",'<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/>',"I don't feel safe at home or in my relationship."],
+["Scams and online safety","#e6e0ff",'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',"I think I've been targeted by a scam."]];
+TILES.forEach(([l,c,d,t],i)=>{const b=document.createElement('button');b.type='button';b.className=i>=8?'tile wide':'tile';b.style.setProperty('--t',c);b.innerHTML=ic(d);b.appendChild(el('span','',l));b.onclick=()=>send(t);$('grid').appendChild(b)});
+
+/* money check */
+const QS=[["uc","I get Universal Credit or another means-tested benefit"],["kids","I have children at school"],["little","I'm pregnant or have a child under 4"],["pension","I'm over State Pension age"],["disab","I or someone I live with has a long-term illness or disability"],["carer","I care for someone 35+ hours a week"],["rent","I pay council tax and money is tight"],["bills","My broadband, phone or water bills are hard to pay"],["young","I have children aged 11 to 15"]];
+QS.forEach(([k,l])=>{const lb=el('label');const i=el('input');i.type='checkbox';i.id='q_'+k;i.value=k;lb.append(i,document.createTextNode(l));$('qs').appendChild(lb)});
+const RULES=[["uc",["benefits_check"]],["kids",["fsm"]],["uc",["social_tariff","ctr","warm_home"]],["little",["healthy_start","child_benefit"]],["pension",["pension_credit","attendance","freedom_pass","warm_home"]],["disab",["pip","prescriptions"]],["carer",["carers_allowance","carers"]],["rent",["ctr","benefits_check"]],["bills",["social_tariff","water"]],["young",["free_travel"]],["uc",["prescriptions"]]];
+$('checkBtn').onclick=()=>{const on=new Set([...$('qs').querySelectorAll('input:checked')].map(i=>i.value));let ids=[];RULES.forEach(([k,l])=>{if(on.has(k))ids.push(...l)});
+  if(on.has('pension'))ids=ids.filter(i=>i!=='pip');ids=[...new Set(ids)];
+  const box=$('checkRes');box.innerHTML='';
+  if(!ids.length){$('checkTotal').textContent=on.size?'Nothing extra matched, but a full benefits check may still find something.':'Tick at least one box above.';if(on.size)box.appendChild(card(byId.benefits_check));return}
+  $('checkTotal').textContent=`${ids.length} things you may be able to get`;
+  ids.forEach(i=>box.appendChild(card(byId[i])));if(borough){const cc=councilCard();box.appendChild(card(cc))}};
+
+/* winter */
+const W=[
+["Warm spaces","#dcecff","Most London councils run free warm spaces in libraries, community centres and places of worship, often with a hot drink and wifi.","Find your council","council"],
+["Help with heating bills","#ffe8d6","The Warm Home Discount, Pension Credit and your council's crisis fund can all help. Your energy supplier must also offer a payment plan if you're struggling.","Warm Home Discount","https://www.gov.uk/the-warm-home-discount-scheme"],
+["Someone sleeping rough?","#e9e2ff","Tell StreetLink where they are so outreach workers can find them. In freezing weather, London opens extra emergency beds. If they are in danger, call 999.","Use StreetLink","https://thestreetlink.org.uk"],
+["Food over Christmas","#ffefc2","Many food banks close or change hours between Christmas and New Year. Ask for a referral early, and check opening times first.","Find a food bank","https://www.trussell.org.uk/emergency-food/find-a-food-bank"],
+["Lonely or low at Christmas","#dff5ea","Samaritans (116 123) and the Silver Line (0800 4 70 80 90) are open every day of the year, including Christmas Day.","Samaritans","https://www.samaritans.org"],
+["Ill over the holidays","#d9f0f4","GP surgeries close on bank holidays. NHS 111 is open 24/7 and can book you into an urgent treatment centre. Order repeat prescriptions early.","NHS 111 online","https://111.nhs.uk"]];
+W.forEach(([t,c,p,l,h])=>{const d=el('article','wcard');d.style.setProperty('--w',c);d.append(el('h3','',t),el('p','',p));const a=el('a','',l);a.target='_blank';a.rel='noopener';a.href=h==='council'?(councilCard()?councilCard().link:'https://www.gov.uk/find-local-council'):h;if(h==='council')a.dataset.council=1;d.appendChild(a);$('wgrid').appendChild(d)});
+boroSel.addEventListener('change',()=>{const a=document.querySelector('[data-council]');const cc=councilCard();a.href=cc?cc.link:'https://www.gov.uk/find-local-council';a.textContent=cc?'Visit '+cc.name:'Find your council'});
+boroSel.dispatchEvent(new Event('change'));
+const mo=new Date().getMonth();if(mo>=10||mo<=2)$('winterbar').classList.add('on');
+
+/* kids */
+const ACT=[
+{n:"Natural History Museum",t:["out","fun","skills"],a:[0,99],c:"#7bc96f",w:"Dinosaurs, a giant blue whale skeleton and volcanoes.",p:"South Kensington",cost:"Free entry",l:"https://www.nhm.ac.uk"},
+{n:"Science Museum",t:["out","fun","skills"],a:[0,99],c:"#5bb4c9",w:"Hands-on science, space rockets and flying machines.",p:"South Kensington",cost:"Free entry",l:"https://www.sciencemuseum.org.uk"},
+{n:"Young V&A",t:["out","fun","make"],a:[0,14],c:"#ff9fc7",w:"A museum made for children: play, design and build.",p:"Bethnal Green",cost:"Free entry",l:"https://www.vam.ac.uk/young"},
+{n:"Horniman Museum and Gardens",t:["out","fun"],a:[0,99],c:"#9fd8b8",w:"Animals, music instruments to try and big gardens.",p:"Forest Hill",cost:"Free entry",l:"https://www.horniman.ac.uk"},
+{n:"British Museum",t:["out","skills"],a:[6,99],c:"#e8c07d",w:"Egyptian mummies and treasures from around the world.",p:"Bloomsbury",cost:"Free entry",l:"https://www.britishmuseum.org"},
+{n:"National Maritime Museum",t:["out","fun"],a:[0,99],c:"#7fb3e0",w:"Ships, pirates and explorers, next to Greenwich Park.",p:"Greenwich",cost:"Free entry",l:"https://www.rmg.co.uk"},
+{n:"Parks and adventure playgrounds",t:["out","move","fun"],a:[0,16],c:"#8fd16a",w:"Free parks and staffed adventure playgrounds in every borough.",p:"All over London",cost:"Free",l:"https://www.royalparks.org.uk"},
+{n:"junior parkrun",t:["out","move"],a:[4,14],c:"#ffb347",w:"A friendly 2k walk, jog or run with other kids.",p:"Parks all over London",when:"Sundays 9am",cost:"Free",l:"https://www.parkrun.org.uk"},
+{n:"OnSide Youth Zones",t:["out","fun","move","skills","make"],a:[8,19],c:"#ff6b9d",w:"Climbing, gym, music studio, dance, cooking, art and friends.",p:"Dagenham, Barnet, Croydon, Hammersmith",cost:"About £5 a year + 50p a visit",l:"https://www.onsideyouthzones.org/youth-zones"},
+{n:"CoderDojo coding clubs",t:["out","skills","make"],a:[7,17],c:"#6fa8ff",w:"Make games, websites and robots. Beginners welcome.",p:"Across London",cost:"Free",l:"https://codeclub.org"},
+{n:"Your local library",t:["out","skills","calm","make"],a:[0,99],c:"#c9a27e",w:"Books, games, computers, homework help and clubs.",p:"Every borough",cost:"Free to join",l:"https://www.gov.uk/find-local-council"},
+{n:"Holiday clubs with free food (HAF)",t:["out","fun","move"],a:[4,16],c:"#ffd166",w:"Sport, arts and trips in the holidays, with a meal every day.",p:"Every borough",cost:"Free with benefit-related free school meals",l:"https://www.gov.uk/find-local-council"},
+{n:"National Saturday Club",t:["out","skills","make"],a:[13,16],c:"#d38cff",w:"Weekly clubs at colleges in art, design, film and science.",p:"Colleges across London",cost:"Free",l:"https://www.saturday-club.org"},
+{n:"Scratch",t:["home","skills","make","fun"],a:[8,16],c:"#ffab19",w:"Make your own games and animations, then share them.",p:"Online",cost:"Free",l:"https://scratch.mit.edu"},
+{n:"BBC Bitesize",t:["home","skills"],a:[5,16],c:"#8ac6d1",w:"Learning games and videos for every school subject.",p:"Online",cost:"Free",l:"https://www.bbc.co.uk/bitesize"},
+{n:"Khan Academy",t:["home","skills"],a:[6,19],c:"#14bf96",w:"Learn maths, science and coding at your own pace.",p:"Online",cost:"Free",l:"https://www.khanacademy.org"},
+{n:"Good Thinking (13 to 18s)",t:["home","calm"],a:[13,19],c:"#a79cf0",w:"Free NHS apps for stress, worry, sleep and low mood.",p:"Online",cost:"Free",l:"https://www.good-thinking.uk"}];
+const BORED=[["Make","Paper plane contest","Fold three paper planes. Which flies furthest? Measure in footsteps."],["Make","Comic in 4 boxes","Draw 4 boxes: a start, a problem, a twist and an ending."],["Make","Build a den","Use chairs, blankets and cushions. Give it a name and a password."],["Skills","Learn 5 new words","Learn hello, thank you, friend, food and goodbye in a new language."],["Skills","Sink or float?","Guess which of 8 safe things will float, then test them in a bowl of water."],["Move","10-minute dance party","Put on 3 songs and make up a move for each."],["Move","Animal moves challenge","Move like a frog, a crab, a bear and a penguin. Which is hardest?"],["Fun","Scavenger hunt","Find something round, soft, blue, older than you and noisy."],["Fun","Invent a board game","Draw a board, use bottle tops as counters, write 3 rules."],["Calm","Breathing star","Trace a star with your finger: breathe in going up, out going down."],["Calm","Kind note","Write a kind note and leave it where someone will find it."],["Make","Winter window art","Draw snowflakes or stars on paper and stick them in your window for neighbours to see."],["Make","Junk model city","Use boxes and tubes to build a mini London with the Shard and a bus."],["Fun","Would you rather","Ask everyone at home 5 'would you rather' questions you made up."],["Move","Kitchen olympics","Set 3 safe challenges, like sock throwing into a bucket. Give paper medals."]];
+const TYPES=[["all","Everything"],["out","Go out"],["home","At home"],["fun","Fun"],["skills","Skills"],["move","Move"],["make","Make"],["calm","Calm"]];
+let fType="all";const chipsBox=$('chips'),actsBox=$('acts'),ageSel=$('ageSel');
+TYPES.forEach(([k,l])=>{const b=el('button','chip',l);b.type='button';b.setAttribute('aria-pressed',k==='all');b.onclick=()=>{fType=k;chipsBox.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));drawActs()};chipsBox.appendChild(b)});
+function actCard(x){const c=el('article','act');c.style.setProperty('--a',x.c);c.append(el('h3','',x.n),el('p','',x.w));const b=el('div','badges');b.appendChild(el('span','free',x.cost));if(x.a)b.appendChild(el('span','',x.a[1]>=99?'All ages':'Ages '+x.a[0]+' to '+x.a[1]));if(x.when)b.appendChild(el('span','',x.when));c.appendChild(b);if(x.p)c.appendChild(el('p','',x.p));const a=el('a','',x.lt||'Find out more');a.href=x.l;a.target='_blank';a.rel='noopener';c.appendChild(a);return c}
+function drawActs(){const age=ageSel.value?+ageSel.value:null;const list=ACT.filter(x=>(fType==='all'||x.t.includes(fType))&&(age==null||(age>=x.a[0]&&age<=x.a[1])));actsBox.innerHTML='';if(!list.length){actsBox.appendChild(el('p','empty','Nothing for that choice. Try another filter, or tap "I\'m bored!".'));return}list.forEach(x=>actsBox.appendChild(actCard(x)))}
+ageSel.onchange=drawActs;drawActs();
+let lastIdea=-1,done=store.get('lhf-done',0);
+const showStreak=()=>{$('streak').textContent=done?`Ideas done: ${done}`:''};showStreak();
+function newIdea(){let i;do{i=Math.floor(Math.random()*BORED.length)}while(i===lastIdea);lastIdea=i;const [k,t,p]=BORED[i];$('ideaK').textContent=k+' · Free · At home';$('ideaT').textContent=t;$('ideaP').textContent=p;const box=$('idea');box.classList.remove('on');void box.offsetWidth;box.classList.add('on')}
+$('boredBtn').onclick=newIdea;$('againBtn').onclick=newIdea;
+$('doneBtn').onclick=()=>{done++;store.set('lhf-done',done);showStreak();newIdea()};
+
+/* glossary */
+const G=[["Universal Credit (UC)","A monthly benefit for people of working age on a low income or out of work. It can include money for rent and children."],["PIP","Personal Independence Payment. Money to help with the extra costs of a long-term illness or disability. It is not based on income."],["Pension Credit","Extra weekly money for people over State Pension age on a low income. It also unlocks other help."],["Council Tax Reduction","A discount on your council tax if you're on a low income. Your borough council runs it."],["Referral","When one service (like Citizens Advice or your GP) passes you on to another, such as a food bank. Many services need one."],["Food bank voucher","A referral that lets you collect emergency food from a food bank. Ask Citizens Advice, your council, GP or a support worker."],["Crisis and Resilience Fund","Emergency help from your council for things like food, energy bills or essential furniture."],["HAF","Holiday Activities and Food. Free holiday clubs with a meal, for children on benefit-related free school meals."],["Free school meals (FSM)","A free lunch at school. From September 2026, all children in England whose household gets Universal Credit can get them. You still need to apply."],["Social tariff","A cheaper broadband, phone or water deal for people on certain benefits."],["CAMHS","Child and Adolescent Mental Health Services. NHS mental health support for under 18s."],["NHS Talking Therapies","Free NHS help for anxiety, depression and stress. Adults can refer themselves."],["Urgent treatment centre","A walk-in NHS centre for injuries or illness that aren't life-threatening. NHS 111 can book you in."],["Carer's assessment","A free check by your council of what support you need as a carer."],["Advocate","Someone who helps you say what you want and makes sure you're listened to, for example in meetings with services."],["Safeguarding","What services do to protect children and adults at risk of harm or abuse."],["Eligibility","Whether you meet the rules to get something. Councils and advisors decide this, not this website."],["Means-tested","A benefit or help that depends on your income and savings."],["Arrears","Money you owe because a payment was missed, like rent or council tax. Getting advice early helps."],["Zip Oyster photocard","A TfL card that gives 11 to 15 year olds free bus and tram travel in London."],["Freedom Pass","Free London travel for people of State Pension age or with an eligible disability."],["SWEP","Severe Weather Emergency Protocol. When it's freezing, London councils open extra emergency beds for people sleeping rough."]];
+function drawG(){const q=$('gq').value.trim().toLowerCase();const gl=$('gl');gl.innerHTML='';const list=G.filter(([t,d])=>!q||t.toLowerCase().includes(q)||d.toLowerCase().includes(q));if(!list.length){gl.appendChild(el('p','empty','No match. Try asking in the chat, for example "What does arrears mean?"'));return}list.forEach(([t,d])=>{const x=el('details');x.append(el('summary','',t),el('p','',d));if(q&&list.length<4)x.open=true;gl.appendChild(x)})}
+$('gq').oninput=drawG;drawG();
+
+/* give */
+const GIVE=[{n:"Donate to a food bank",c:"#ffb347",w:"Find your nearest food bank and see what they're short of this week.",cost:"Any amount",l:"https://www.trussell.org.uk/emergency-food/find-a-food-bank"},{n:"Report someone sleeping rough",c:"#a79cf0",w:"Send StreetLink a location so outreach workers can reach them, especially on freezing nights.",cost:"Takes 2 minutes",l:"https://thestreetlink.org.uk"},{n:"Volunteer near you",c:"#5bb4c9",w:"Find volunteering in your borough: befriending, food banks, youth clubs and more.",cost:"Give your time",l:"https://doit.life"},{n:"Phone a lonely older person",c:"#8fd16a",w:"Age UK's Telephone Friendship service matches volunteers with older people for a weekly chat.",cost:"30 minutes a week",l:"https://www.ageuk.org.uk/get-involved/volunteer/"},{n:"Share this page",c:"#ff6b9d",w:"Someone you know might be struggling quietly. Sending them this page could help.",cost:"Free",l:"#chat",lt:"Back to the chat"}];
+GIVE.forEach(x=>{const c=actCard(x);if(x.l==='#chat'){const a=c.querySelector('a');a.removeAttribute('target')}$('giveGrid').appendChild(c)});
+
+/* aids */
+const tog=(b,f)=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);f(on)};
+$('simpleBtn').onclick=()=>tog($('simpleBtn'),on=>{simple=on});
+$('bigBtn').onclick=()=>tog($('bigBtn'),on=>{document.documentElement.classList.toggle('big',on);store.set('lhf2-big',on)});
+if(store.get('lhf2-big',false)){$('bigBtn').setAttribute('aria-pressed','true');document.documentElement.classList.add('big')}
+$('hcBtn').onclick=()=>tog($('hcBtn'),on=>document.documentElement.classList.toggle('hc',on));
+const br=$('breathe'),ball=$('ball'),bw=$('bword');let bt=null;
+function cycle(inh){ball.classList.toggle('in',inh);bw.textContent=inh?'Breathe in':'Breathe out';bt=setTimeout(()=>cycle(!inh),4000)}
+$('breatheBtn').onclick=()=>{br.classList.add('on');clearTimeout(bt);setTimeout(()=>cycle(true),50);$('bclose').focus()};
+const closeB=()=>{br.classList.remove('on');clearTimeout(bt);ball.classList.remove('in')};$('bclose').onclick=closeB;
+let tts=null,readOn=false;const readBtn=$('readBtn');
+readBtn.onclick=()=>tog(readBtn,on=>{readOn=on;if(!on&&tts)tts.stop()});
+function speakReply(reply,picks){if(!readOn||!tts)return;const names=(picks||[]).map(p=>svc(p.id)&&svc(p.id).name).filter(Boolean);tts.speak(((reply||'')+(names.length?' Places that can help: '+names.join('. ')+'.':'')).slice(0,1900)).catch(()=>{})}
+function welcome(){log.innerHTML='';say('bot',"Hello, I'm glad you're here. Take your time. Tap a picture above, type, or speak, in any language. Save anything useful to your plan, and tap \"What do I say?\" if you're nervous about calling.")}
+welcome();
+function wipe(){hist.length=0;shown=new Set();inp.value='';$('tiles').classList.remove('small');$('sum').classList.remove('on');welcome();$('plist').innerHTML='';$('planNotes').value='';window.scrollTo(0,0)}
+$('qexit').addEventListener('click',wipe);
+let escAt=0;document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(br.classList.contains('on')){closeB();return}const n=Date.now();if(n-escAt<800){wipe();location.replace('https://www.bbc.co.uk/weather')}escAt=n});
+$('resetBtn').onclick=()=>{hist.length=0;shown=new Set();$('tiles').classList.remove('small');$('sum').classList.remove('on');welcome()};
+$('sumBtn').onclick=()=>{const said=hist.filter(m=>m.r==='user').map(m=>'- '+m.t).join('\n')||'- (nothing yet)';const sv=[...shown].map(i=>'- '+svc(i).name).join('\n')||'- (none yet)';
+  $('sumText').textContent=`My situation (in my words):\n${said}\n${borough?'\nI live in: '+borough+'\n':''}\nSupport I may be able to get:\n${sv}\n\nPlease help me check what I can apply for and how.\nMade with London Help Finder on ${new Date().toLocaleDateString('en-GB')}.`;
+  $('sum').classList.add('on');$('sum').scrollIntoView({behavior:'smooth'})};
+$('copyBtn').onclick=()=>navigator.clipboard.writeText($('sumText').textContent).then(()=>$('copyMsg').textContent='Copied',()=>$('copyMsg').textContent='Select the text and copy it');
+
+/* feedback */
+let fdb=null,fuser=null;const fbMsg=$('fbMsg');
+$('fbForm').addEventListener('submit',async e=>{e.preventDefault();
+  const r=(document.querySelector('input[name=r]:checked')||{}).value||'';
+  const entry={rating:r,good:$('fbGood').value.trim(),better:$('fbBetter').value.trim(),who:$('fbWho').value,contact:$('fbContact').value.trim(),version:'2.0',at:new Date().toLocaleString('en-GB')};
+  if(!entry.rating&&!entry.good&&!entry.better){fbMsg.textContent='Please choose a rating or write a comment first.';return}
+  const btn=$('fbSend');btn.disabled=true;
+  try{if(!fdb||!fuser)throw new Error('offline');const id=await fuser.id();const ref=fdb.doc('feedback/'+id);const snap=await ref.get();const old=snap.exists?((snap.data()||{}).entries||[]):[];await ref.set({entries:[...old,entry].slice(-20)});fbMsg.textContent='Thank you! Your feedback has been sent to Mosope.';e.target.reset()}
+  catch(err){const txt=`Feedback for London Help Finder 2.0\nRating: ${entry.rating}\nWorked well: ${entry.good}\nImprove: ${entry.better}\nI am: ${entry.who}\nContact: ${entry.contact}`;fbMsg.textContent="Sorry, I couldn't save it here. Please email it to mosopedada@gmail.com. ";const c=el('button','btn alt sm','Copy my feedback');c.type='button';c.onclick=()=>navigator.clipboard.writeText(txt).then(()=>c.textContent='Copied',()=>{});fbMsg.appendChild(c)}
+  btn.disabled=false});
+
+if(window.claude&&claude.use){
+  claude.use('db').then(d=>{fdb=d}).catch(()=>{});
+  claude.use('user').then(u=>{fuser=u}).catch(()=>{});
+  claude.use('downloads').then(d=>{downloads=d}).catch(()=>{});
+  claude.use('tts').then(t=>{if(t){tts=t;readBtn.hidden=false}}).catch(()=>{});
+  claude.use('sample').then(s=>{if(s){sample=s;setMode(true)}}).catch(()=>{});
+  claude.use('dictation').then(d=>{if(!d)return;mic.hidden=false;let base='';
+    d.onPartial(({text})=>{inp.value=base+text});d.onFinal(({text})=>{base+=text+' ';inp.value=base});
+    d.onState(({state})=>{mic.classList.toggle('rec',state==='listening');if(state!=='listening')base=''});
+    mic.onclick=()=>{if(mic.classList.contains('rec')){d.stop().catch(()=>{});return}base=inp.value?inp.value+' ':'';d.start().catch(e=>{if(e&&e.code==='not_granted')mic.hidden=true})};
+  }).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>
