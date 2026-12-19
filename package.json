@@ -1,0 +1,17 @@
+{
+  "name": "london-help-finder",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Find free help anywhere in London. Open model on Nebius Token Factory, live checks in Luxor Sandboxes.",
+  "scripts": {
+    "directory": "node scripts/build-directory.mjs",
+    "check": "node --check api/match.js && node --check api/check.js && node --check api/health.js"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "@luxorai/sandbox": "1.12.3"
+  }
+}

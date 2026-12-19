@@ -1,0 +1,654 @@
+{
+ "services": [
+  {
+   "id": "council",
+   "cat": "help",
+   "name": "Your borough council's crisis and support schemes",
+   "for": "Anyone in London: every borough runs its own help",
+   "what": "Councils run the Crisis and Resilience Fund (emergency money for food, bills or furniture), help with rent, council tax support, warm spaces and free holiday clubs. Search your council's site for 'crisis support'.",
+   "link": "https://www.gov.uk/find-local-council"
+  },
+  {
+   "id": "citizens",
+   "cat": "help",
+   "name": "Citizens Advice",
+   "for": "Anyone, free and confidential",
+   "what": "Help with benefits, debt, housing, work problems and more, by phone, online or face to face.",
+   "phone": "Adviceline 0800 144 8848",
+   "link": "https://www.citizensadvice.org.uk"
+  },
+  {
+   "id": "benefits_check",
+   "cat": "money",
+   "name": "Free benefits check",
+   "for": "Anyone on a low income or whose income just changed",
+   "what": "Shows which benefits and help you may be able to get in about 10 minutes.",
+   "link": "https://www.gov.uk/check-benefits-financial-support"
+  },
+  {
+   "id": "uc",
+   "cat": "money",
+   "name": "Universal Credit",
+   "for": "Working-age people on low income, out of work, or with hours cut",
+   "what": "Monthly payment that can include help with rent and children.",
+   "link": "https://www.gov.uk/universal-credit"
+  },
+  {
+   "id": "pension_credit",
+   "cat": "money",
+   "name": "Pension Credit",
+   "for": "People over State Pension age on a low income",
+   "what": "Tops up weekly income and unlocks other help, such as with heating and council tax.",
+   "link": "https://www.gov.uk/pension-credit"
+  },
+  {
+   "id": "warm_home",
+   "cat": "money",
+   "name": "Warm Home Discount",
+   "for": "People on certain benefits or low incomes",
+   "what": "A discount on your electricity bill over winter.",
+   "link": "https://www.gov.uk/the-warm-home-discount-scheme"
+  },
+  {
+   "id": "child_benefit",
+   "cat": "money",
+   "name": "Child Benefit",
+   "for": "Anyone responsible for a child under 16 (or under 20 in approved education)",
+   "what": "Regular payment for each child.",
+   "link": "https://www.gov.uk/child-benefit"
+  },
+  {
+   "id": "fsm",
+   "cat": "food",
+   "name": "Free school meals",
+   "for": "From September 2026, every child in a household on Universal Credit in England",
+   "what": "A free lunch every school day. You still need to apply through your council or school. All London primary pupils already get free lunches.",
+   "link": "https://www.gov.uk/apply-free-school-meals"
+  },
+  {
+   "id": "ctr",
+   "cat": "money",
+   "name": "Council Tax Reduction",
+   "for": "People on a low income or benefits",
+   "what": "Lowers your council tax bill, sometimes to nothing. Apply to your borough council.",
+   "link": "https://www.gov.uk/apply-council-tax-reduction"
+  },
+  {
+   "id": "social_tariff",
+   "cat": "money",
+   "name": "Cheaper broadband and phone (social tariffs)",
+   "for": "People on Universal Credit, Pension Credit and some other benefits",
+   "what": "Same internet, lower price. Ask your provider, or see Ofcom's full list of social tariffs.",
+   "link": "https://www.ofcom.org.uk/phones-and-broadband/saving-money/social-tariffs"
+  },
+  {
+   "id": "water",
+   "cat": "money",
+   "name": "Help with water bills",
+   "for": "Anyone struggling to pay their water bill",
+   "what": "Water companies have cheaper tariffs and payment plans for people on low incomes. The Consumer Council for Water explains your options.",
+   "link": "https://www.ccw.org.uk"
+  },
+  {
+   "id": "prescriptions",
+   "cat": "health",
+   "name": "Free prescriptions and health costs",
+   "for": "Over 60s, under 16s, people on certain benefits or low incomes, pregnant women",
+   "what": "Free prescriptions, dental care and eye tests for many people. Check if you qualify on the NHS website.",
+   "link": "https://www.nhs.uk/nhs-services/help-with-health-costs/"
+  },
+  {
+   "id": "carers_allowance",
+   "cat": "older",
+   "name": "Carer's Allowance",
+   "for": "People caring for someone 35 hours a week or more",
+   "what": "A weekly payment for carers. Check the earnings limit before you apply.",
+   "link": "https://www.gov.uk/carers-allowance"
+  },
+  {
+   "id": "attendance",
+   "cat": "older",
+   "name": "Attendance Allowance",
+   "for": "People over State Pension age who need help because of illness or disability",
+   "what": "Weekly money to help with extra care needs. It's not based on income or savings.",
+   "link": "https://www.gov.uk/attendance-allowance"
+  },
+  {
+   "id": "pip",
+   "cat": "money",
+   "name": "Personal Independence Payment (PIP)",
+   "for": "Working-age people with a long-term illness or disability",
+   "what": "Help with extra costs of a health condition. Not based on income, and you can get it if you work.",
+   "link": "https://www.gov.uk/pip"
+  },
+  {
+   "id": "freedom_pass",
+   "cat": "older",
+   "name": "Freedom Pass",
+   "for": "Londoners of State Pension age, or with an eligible disability",
+   "what": "Free travel on buses, Tube and most trains in London.",
+   "link": "https://www.freedompass.org"
+  },
+  {
+   "id": "healthy_start",
+   "cat": "food",
+   "name": "Healthy Start",
+   "for": "Pregnant, or have a child under 4, and on certain benefits",
+   "what": "A prepaid card for milk, fruit, vegetables and vitamins.",
+   "link": "https://www.healthystart.nhs.uk"
+  },
+  {
+   "id": "foodbank",
+   "cat": "food",
+   "name": "Find a food bank near you (Trussell)",
+   "for": "Anyone needing emergency food. Most need a referral: Citizens Advice or your council can give one",
+   "what": "Search by postcode for your nearest food bank and its opening times. Many close or change hours over Christmas.",
+   "link": "https://www.trussell.org.uk/emergency-food/find-a-food-bank"
+  },
+  {
+   "id": "haf",
+   "cat": "youth",
+   "name": "Free holiday clubs with food (HAF)",
+   "for": "Ages 4 to 16 on benefit-related free school meals",
+   "what": "Free holiday sport, arts and activities, with a healthy meal. Search your council's website for 'HAF'.",
+   "link": "https://www.gov.uk/find-local-council"
+  },
+  {
+   "id": "shelter",
+   "cat": "housing",
+   "name": "Shelter housing helpline",
+   "for": "Anyone facing eviction, homelessness or a bad landlord",
+   "what": "Free expert housing advice.",
+   "phone": "0808 800 4444",
+   "link": "https://england.shelter.org.uk"
+  },
+  {
+   "id": "streetlink",
+   "cat": "housing",
+   "name": "StreetLink",
+   "for": "Anyone sleeping rough, or worried about someone who is",
+   "what": "Tell StreetLink where someone is sleeping rough so local outreach teams can find them and offer help. In freezing weather, London opens extra emergency beds.",
+   "link": "https://thestreetlink.org.uk"
+  },
+  {
+   "id": "youthzones",
+   "cat": "youth",
+   "name": "OnSide Youth Zones",
+   "for": "Ages 8 to 19 (up to 25 with a disability)",
+   "what": "Huge youth centres with 20+ activities every night. About £5 a year to join and 50p a visit.",
+   "link": "https://www.onsideyouthzones.org/youth-zones"
+  },
+  {
+   "id": "museums",
+   "cat": "youth",
+   "name": "Free museums for kids",
+   "for": "All ages",
+   "what": "Natural History Museum, Science Museum, Young V&A, Horniman, British Museum and more are free to enter.",
+   "link": "https://www.visitlondon.com/things-to-do/family-activities/31-free-things-to-do-with-kids"
+  },
+  {
+   "id": "jparkrun",
+   "cat": "youth",
+   "name": "junior parkrun",
+   "for": "Ages 4 to 14",
+   "what": "A free 2k walk, jog or run in parks all over London, every Sunday at 9am.",
+   "link": "https://www.parkrun.org.uk"
+  },
+  {
+   "id": "coderdojo",
+   "cat": "youth",
+   "name": "CoderDojo free coding clubs",
+   "for": "Ages 7 to 17, beginners welcome",
+   "what": "Free clubs where you make games, websites and robots.",
+   "link": "https://codeclub.org"
+  },
+  {
+   "id": "library",
+   "cat": "youth",
+   "name": "Your local library",
+   "for": "Everyone, free to join",
+   "what": "Free books, computers, wifi, warm space, homework help and clubs.",
+   "link": "https://www.gov.uk/find-local-council"
+  },
+  {
+   "id": "free_travel",
+   "cat": "youth",
+   "name": "Free travel for children (TfL)",
+   "for": "Under 18s",
+   "what": "Under 11s travel free with a paying adult. 11 to 15s get free buses and trams with a Zip Oyster photocard.",
+   "link": "https://tfl.gov.uk/fares/free-and-discounted-travel/11-15-zip-oyster-photocard"
+  },
+  {
+   "id": "scratch",
+   "cat": "youth",
+   "name": "Scratch (make games at home)",
+   "for": "Ages 8 and up",
+   "what": "Free website where you make your own games, stories and animations.",
+   "link": "https://scratch.mit.edu"
+  },
+  {
+   "id": "saturday_club",
+   "cat": "youth",
+   "name": "National Saturday Club",
+   "for": "Ages 13 to 16",
+   "what": "Free Saturday clubs at colleges in art, design, film, science and more.",
+   "link": "https://www.saturday-club.org"
+  },
+  {
+   "id": "apprentice",
+   "cat": "youth",
+   "name": "Find an apprenticeship",
+   "for": "Ages 16 and over",
+   "what": "Paid jobs with training. Search by postcode.",
+   "link": "https://www.gov.uk/apply-apprenticeship"
+  },
+  {
+   "id": "kooth",
+   "cat": "mind",
+   "name": "Kooth",
+   "for": "Young people who feel low, stressed or lonely",
+   "what": "Free, safe, anonymous online support and counsellors.",
+   "link": "https://www.kooth.com"
+  },
+  {
+   "id": "goodthinking",
+   "cat": "mind",
+   "name": "Good Thinking",
+   "for": "Anyone with a London postcode, including 13 to 18 year olds",
+   "what": "London's free NHS digital wellbeing service for stress, anxiety, low mood and sleep. Anonymous, 24/7.",
+   "link": "https://www.good-thinking.uk"
+  },
+  {
+   "id": "talking",
+   "cat": "mind",
+   "name": "NHS Talking Therapies",
+   "for": "Adults 18+ registered with a GP",
+   "what": "Free help for anxiety, depression and stress. You can refer yourself.",
+   "link": "https://www.nhs.uk/service-search/mental-health/find-an-nhs-talking-therapies-service"
+  },
+  {
+   "id": "mh_crisis",
+   "cat": "mind",
+   "name": "Mental health crisis line (NHS 111, option 2)",
+   "for": "Anyone in a mental health crisis",
+   "what": "Speak to a mental health professional 24 hours a day.",
+   "phone": "111, then option 2"
+  },
+  {
+   "id": "shout",
+   "cat": "mind",
+   "name": "Shout text service",
+   "for": "Anyone who would rather text than talk",
+   "what": "Free 24/7 crisis text support.",
+   "phone": "Text SHOUT to 85258"
+  },
+  {
+   "id": "samaritans",
+   "cat": "mind",
+   "name": "Samaritans",
+   "for": "Anyone, any time, including Christmas Day",
+   "what": "Someone to listen, day or night, every day of the year. Free from any phone.",
+   "phone": "116 123",
+   "link": "https://www.samaritans.org"
+  },
+  {
+   "id": "camhs",
+   "cat": "mind",
+   "name": "Children and young people's mental health service (CAMHS)",
+   "for": "Under 18s with emotional or mental health difficulties",
+   "what": "NHS support for children and young people. Ask your GP or school to refer you."
+  },
+  {
+   "id": "ageuk",
+   "cat": "older",
+   "name": "Age UK London and Age UK Advice Line",
+   "for": "Older people, their families and carers",
+   "what": "Free advice on benefits, care, housing and loneliness.",
+   "phone": "0800 678 1602",
+   "link": "https://www.ageuk.org.uk/london/"
+  },
+  {
+   "id": "silverline",
+   "cat": "older",
+   "name": "The Silver Line",
+   "for": "Older people who feel lonely or just want a chat",
+   "what": "Free, friendly phone line, day or night, including over Christmas.",
+   "phone": "0800 4 70 80 90"
+  },
+  {
+   "id": "carers",
+   "cat": "older",
+   "name": "Carers UK helpline",
+   "for": "Anyone looking after a relative or friend",
+   "what": "Advice on carer's assessments, Carer's Allowance and getting a break.",
+   "phone": "0808 808 7777",
+   "link": "https://www.carersuk.org"
+  },
+  {
+   "id": "nhs111",
+   "cat": "health",
+   "name": "NHS 111",
+   "for": "Anyone unsure where to go for a health problem",
+   "what": "Free advice 24/7 online or by phone. Can book you into an urgent treatment centre.",
+   "phone": "111",
+   "link": "https://111.nhs.uk"
+  },
+  {
+   "id": "gp",
+   "cat": "health",
+   "name": "Register with a GP",
+   "for": "Everyone, including people without ID or a fixed address",
+   "what": "You do not need proof of address or immigration status to register.",
+   "link": "https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/"
+  },
+  {
+   "id": "da_helpline",
+   "cat": "abuse",
+   "name": "National Domestic Abuse Helpline (Refuge)",
+   "for": "Women experiencing domestic abuse, and anyone worried about a woman or child",
+   "what": "Free, confidential support 24 hours a day, including safety planning and refuge spaces.",
+   "phone": "0808 2000 247",
+   "link": "https://www.nationaldahelpline.org.uk"
+  },
+  {
+   "id": "mens_line",
+   "cat": "abuse",
+   "name": "Men's Advice Line (Respect)",
+   "for": "Men experiencing or affected by domestic abuse",
+   "what": "Free, confidential advice and support.",
+   "phone": "0808 801 0327",
+   "link": "https://mensadviceline.org.uk"
+  },
+  {
+   "id": "lgbt_da",
+   "cat": "abuse",
+   "name": "National LGBT+ Domestic Abuse Helpline (Galop)",
+   "for": "LGBT+ people experiencing domestic abuse",
+   "what": "Free, confidential support from LGBT+ specialists.",
+   "phone": "0800 999 5428",
+   "link": "https://galop.org.uk"
+  },
+  {
+   "id": "stepchange",
+   "cat": "money",
+   "name": "StepChange debt charity",
+   "for": "Anyone struggling with debt",
+   "what": "Free, expert debt advice and affordable repayment plans.",
+   "phone": "0800 138 1111",
+   "link": "https://www.stepchange.org"
+  },
+  {
+   "id": "moneyhelper",
+   "cat": "money",
+   "name": "MoneyHelper",
+   "for": "Anyone with money or debt worries",
+   "what": "Free, government-backed help with debt, credit, pensions and benefits.",
+   "phone": "0800 043 40 50",
+   "link": "https://www.moneyhelper.org.uk"
+  },
+  {
+   "id": "turn2us",
+   "cat": "money",
+   "name": "Turn2us grants search",
+   "for": "People in financial hardship",
+   "what": "Benefits calculator and charity grants for one-off costs like a cooker or bed.",
+   "link": "https://www.turn2us.org.uk"
+  },
+  {
+   "id": "mind",
+   "cat": "mind",
+   "name": "Mind infoline",
+   "for": "Anyone wanting information about mental health",
+   "what": "Information on mental health problems, treatments, your rights and where to get help.",
+   "phone": "0300 123 3393",
+   "link": "https://www.mind.org.uk"
+  },
+  {
+   "id": "rape_line",
+   "cat": "abuse",
+   "name": "24/7 Rape and Sexual Abuse Support Line",
+   "for": "Anyone aged 16+ affected by sexual violence, at any time in their life",
+   "what": "Free, confidential support by phone or online chat, any time.",
+   "phone": "0808 500 2222",
+   "link": "https://rapecrisis.org.uk"
+  },
+  {
+   "id": "childline",
+   "cat": "abuse",
+   "name": "Childline",
+   "for": "Children and young people under 19",
+   "what": "Talk to someone about anything that worries you. Free, any time.",
+   "phone": "0800 1111",
+   "link": "https://www.childline.org.uk"
+  },
+  {
+   "id": "nspcc",
+   "cat": "abuse",
+   "name": "NSPCC Helpline",
+   "for": "Adults worried about a child",
+   "what": "Free advice if you think a child is being hurt or is at risk.",
+   "phone": "0808 800 5000",
+   "link": "https://www.nspcc.org.uk"
+  },
+  {
+   "id": "hourglass",
+   "cat": "abuse",
+   "name": "Hourglass (abuse of older people)",
+   "for": "Older people being harmed, neglected or financially exploited",
+   "what": "Free 24/7 helpline and text support.",
+   "phone": "0808 808 8141",
+   "link": "https://wearehourglass.org"
+  },
+  {
+   "id": "karma",
+   "cat": "abuse",
+   "name": "Karma Nirvana and the Forced Marriage Unit",
+   "for": "Anyone facing forced marriage or so-called honour-based abuse",
+   "what": "Specialist helpline and government help, including abroad.",
+   "phone": "Karma Nirvana 0800 5999 247 / FMU 020 7008 0151",
+   "link": "https://www.gov.uk/stop-forced-marriage"
+  },
+  {
+   "id": "stalking",
+   "cat": "abuse",
+   "name": "National Stalking Helpline",
+   "for": "Anyone being stalked or harassed",
+   "what": "Free advice on staying safe and getting help.",
+   "phone": "0808 802 0300",
+   "link": "https://www.suzylamplugh.org"
+  },
+  {
+   "id": "sea",
+   "cat": "abuse",
+   "name": "Surviving Economic Abuse",
+   "for": "Anyone whose partner or ex controls or misuses their money",
+   "what": "Specialist help when someone controls your money or puts debts in your name.",
+   "link": "https://survivingeconomicabuse.org"
+  },
+  {
+   "id": "scam_bank",
+   "cat": "scam",
+   "name": "Call 159 if your bank calls you",
+   "for": "Anyone who gets a call or message saying it's their bank, or who sent money to a scammer",
+   "what": "Hang up, then dial 159 to reach your real bank safely. They may be able to stop a payment.",
+   "phone": "159",
+   "link": "https://stopscamsuk.org.uk/159"
+  },
+  {
+   "id": "reportfraud",
+   "cat": "scam",
+   "name": "Report Fraud",
+   "for": "Anyone scammed, hacked or targeted by fraud",
+   "what": "The police service for reporting fraud and cyber crime.",
+   "phone": "0300 123 2040",
+   "link": "https://www.reportfraud.police.uk"
+  },
+  {
+   "id": "spam_report",
+   "cat": "scam",
+   "name": "Report scam texts and emails",
+   "for": "Anyone who gets a suspicious text or email",
+   "what": "Forward scam texts to 7726 (free). Forward scam emails to report@phishing.gov.uk.",
+   "link": "https://www.gov.uk/report-suspicious-emails-websites-phishing"
+  },
+  {
+   "id": "ca_consumer",
+   "cat": "scam",
+   "name": "Citizens Advice consumer helpline",
+   "for": "Anyone who thinks they've been scammed",
+   "what": "Free advice on scams and your consumer rights.",
+   "phone": "0808 223 1133",
+   "link": "https://www.citizensadvice.org.uk/consumer/scams/"
+  },
+  {
+   "id": "online_safety",
+   "cat": "scam",
+   "name": "Staying safe online and with AI",
+   "for": "Everyone",
+   "what": "Pause before you act. Use 2-step verification. If a voice or video call asks for money urgently, it could be a deepfake: hang up and call back on a number you know. Never type bank details into AI tools or free apps.",
+   "link": "https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online"
+  },
+  {
+   "id": "emergency",
+   "cat": "help",
+   "name": "Urgent help now",
+   "for": "If you or someone else is in danger",
+   "what": "Call 999 in an emergency. Mental health crisis: 111 option 2. Samaritans, any time: 116 123. Childline for under 19s: 0800 1111.",
+   "phone": "999 / 111 option 2 / 116 123 / 0800 1111"
+  }
+ ],
+ "boroughs": [
+  {
+   "name": "Barking and Dagenham",
+   "domain": "lbbd.gov.uk"
+  },
+  {
+   "name": "Barnet",
+   "domain": "barnet.gov.uk"
+  },
+  {
+   "name": "Bexley",
+   "domain": "bexley.gov.uk"
+  },
+  {
+   "name": "Brent",
+   "domain": "brent.gov.uk"
+  },
+  {
+   "name": "Bromley",
+   "domain": "bromley.gov.uk"
+  },
+  {
+   "name": "Camden",
+   "domain": "camden.gov.uk"
+  },
+  {
+   "name": "City of London",
+   "domain": "cityoflondon.gov.uk"
+  },
+  {
+   "name": "Croydon",
+   "domain": "croydon.gov.uk"
+  },
+  {
+   "name": "Ealing",
+   "domain": "ealing.gov.uk"
+  },
+  {
+   "name": "Enfield",
+   "domain": "enfield.gov.uk"
+  },
+  {
+   "name": "Greenwich",
+   "domain": "royalgreenwich.gov.uk"
+  },
+  {
+   "name": "Hackney",
+   "domain": "hackney.gov.uk"
+  },
+  {
+   "name": "Hammersmith and Fulham",
+   "domain": "lbhf.gov.uk"
+  },
+  {
+   "name": "Haringey",
+   "domain": "haringey.gov.uk"
+  },
+  {
+   "name": "Harrow",
+   "domain": "harrow.gov.uk"
+  },
+  {
+   "name": "Havering",
+   "domain": "havering.gov.uk"
+  },
+  {
+   "name": "Hillingdon",
+   "domain": "hillingdon.gov.uk"
+  },
+  {
+   "name": "Hounslow",
+   "domain": "hounslow.gov.uk"
+  },
+  {
+   "name": "Islington",
+   "domain": "islington.gov.uk"
+  },
+  {
+   "name": "Kensington and Chelsea",
+   "domain": "rbkc.gov.uk"
+  },
+  {
+   "name": "Kingston upon Thames",
+   "domain": "kingston.gov.uk"
+  },
+  {
+   "name": "Lambeth",
+   "domain": "lambeth.gov.uk"
+  },
+  {
+   "name": "Lewisham",
+   "domain": "lewisham.gov.uk"
+  },
+  {
+   "name": "Merton",
+   "domain": "merton.gov.uk"
+  },
+  {
+   "name": "Newham",
+   "domain": "newham.gov.uk"
+  },
+  {
+   "name": "Redbridge",
+   "domain": "redbridge.gov.uk"
+  },
+  {
+   "name": "Richmond upon Thames",
+   "domain": "richmond.gov.uk"
+  },
+  {
+   "name": "Southwark",
+   "domain": "southwark.gov.uk"
+  },
+  {
+   "name": "Sutton",
+   "domain": "sutton.gov.uk"
+  },
+  {
+   "name": "Tower Hamlets",
+   "domain": "towerhamlets.gov.uk"
+  },
+  {
+   "name": "Waltham Forest",
+   "domain": "walthamforest.gov.uk"
+  },
+  {
+   "name": "Wandsworth",
+   "domain": "wandsworth.gov.uk"
+  },
+  {
+   "name": "Westminster",
+   "domain": "westminster.gov.uk"
+  }
+ ]
+}

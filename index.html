@@ -134,6 +134,9 @@ a{color:inherit}button,input,textarea,select{font:inherit}
 .btn[aria-pressed=true]{background:var(--sun);color:#3a2600}
 .script{margin-top:10px;background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px;white-space:pre-wrap}
 .script b{display:block;margin-bottom:4px}
+.meta{align-self:flex-start;font-size:13px;color:var(--mute);background:var(--panel);border:1px dashed var(--line);border-radius:99px;padding:3px 12px;margin-top:-6px}
+.live{margin-top:10px;border:2px solid #b8860b;background:light-dark(#fff8e6,#2b2410);border-radius:14px;padding:12px 14px;font-size:15px}
+.live b{display:block;margin-bottom:4px}.live ul{margin:6px 0 0;padding-left:1.1em;color:var(--mute);font-size:14px}.live small{display:block;margin-top:6px;color:var(--mute)}
 .c-money{--c:#0d7a5f}.c-food{--c:#c25e00}.c-housing{--c:#3b5bdb}.c-youth{--c:#a61e8c}.c-help{--c:#b3261e}.c-older{--c:#7a5c00}.c-mind{--c:#6741d9}.c-health{--c:#0b7285}.c-abuse{--c:#c2255c}.c-scam{--c:#5f3dc4}.c-local{--c:#1f7a74}
 .lab{display:block;padding:12px 16px 0;font-weight:700;font-size:15px;background:var(--bg);border-top:1px solid var(--line)}
 .priv{margin:0;padding:4px 16px 0;font-size:14px;color:var(--mute);background:var(--bg)}
@@ -341,6 +344,7 @@ html.hc .tile{background:#fff!important;border:2px solid #000}html.hc .me{backgr
 <footer class="foot"><div class="wrap">
   <h2>How it keeps you safe</h2>
   <p>Your chat is not saved. Your plan and borough are kept only on this device, and Quick exit (or pressing Esc twice) clears them from the screen. The tool says "you may be able to get", never "you will get": councils and advisors decide. Urgent situations always point to a human first.</p>
+  <p>When hosted with its server, the chat runs on an open model through Nebius Token Factory (each reply shows the model and response time), and "Live check" sends an agent to open a service's website inside a Luxor Sandbox, locked to that one website.</p>
   <p>Sources: gov.uk, nhs.uk, tfl.gov.uk, ofcom.org.uk, london.gov.uk, onsideyouthzones.org, parkrun.org.uk, codeclub.org, good-thinking.uk, thestreetlink.org.uk. Details checked 19 December 2026.</p>
 </div></footer>
 
@@ -502,7 +506,19 @@ async function showScript(s,box,btn){
 const QUICK=[["Single mum, hours cut","I'm a single mum with two kids. My hours at work got cut and I'm behind on rent and bills."],["Pensioner, cold home","I'm 72 and live alone. My heating bills are too high and I've only got my state pension."],["I'm 15 and bored","I'm 15, I'm bored after school and want somewhere to hang out with my friends and learn music."],["19, no job","I'm 19, I left college and I've had no job for months."],["No food today","We have no food in the house today and I get paid next week."],["Someone sleeping rough","There's a man sleeping in the doorway near my flat and it's freezing tonight. How can I help him?"],["Caring for mum","I look after my mum who has dementia and I'm exhausted."],["Feeling low at Christmas","Christmas is really hard for me this year. I feel lonely and low."],["Partner checks my phone","My partner checks my phone, takes my money and won't let me see my friends."],["Yoruba example","Mo n gbe ni London, owo mi ti tan, mi o le ra ounje fun awon omo mi."]];
 const log=$('log'),form=$('form'),inp=$('inp'),mic=$('mic');
 const hist=[];let shown=new Set(),sample=null,busy=false,simple=false;
-function setMode(on){$('modeText').textContent=on?"Ready to help, in any language":"Ready to help (offline mode)";$('modeDot').style.background=on?"#7CFC9A":"#f2a516"}
+const remote={nebius:false,luxor:false,model:''};
+function setMode(on){$('modeText').textContent=on?(on==='nebius'?`AI on: ${remote.model.split('/').pop()} via Nebius`:"Ready to help, in any language"):"Ready to help (offline mode)";$('modeDot').style.background=on?"#7CFC9A":"#f2a516"}
+async function api(path,body,ms){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(ms)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j}
+async function liveCheck(d,c,btn){
+  const old=c.querySelector('.live');if(old){old.remove();return}
+  const box=el('div','live');box.setAttribute('aria-live','polite');box.appendChild(el('b','','Checking the website live...'));box.appendChild(el('span','','An agent is opening this page on its own computer in a Luxor Sandbox. This takes a few seconds.'));c.appendChild(box);btn.disabled=true;
+  try{const j=await api('/api/check',{id:d.id,borough},70000);box.innerHTML='';
+    box.appendChild(el('b','',(j.up?'Live check: website is up':'Live check: website did not load')));
+    box.appendChild(el('span','',j.summary));
+    if(j.snippets&&j.snippets.length){const ul=el('ul');j.snippets.forEach(t=>ul.appendChild(el('li','',t)));box.appendChild(ul)}
+    box.appendChild(el('small','',`Checked ${new Date(j.checkedAt).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})} in a Luxor Sandbox (${(j.sandbox.totalMs/1000).toFixed(1)} s, only ${j.sandbox.allowedDomains[0]} allowed)${j.ai?` · summary by ${j.ai.model.split('/').pop()} on Nebius in ${(j.ai.ms/1000).toFixed(1)} s`:''}. Always check times before you travel.`))}
+  catch(e){box.innerHTML='';box.appendChild(el('b','',"Couldn't run a live check right now"));box.appendChild(el('span','','Please use the website or phone number on this card.'))}
+  btn.disabled=false}
 setMode(false);
 function scroll(){log.scrollTop=log.scrollHeight}
 function say(role,text,extra){const m=el('div','msg '+(role==='user'?'me':'bot')+(extra?' '+extra:''),text);if(extra==='urgent')m.setAttribute('role','alert');log.appendChild(m);scroll();return m}
@@ -515,7 +531,8 @@ function card(d,why){
   const r=el('div','acts2');
   if(d.link&&d.link.startsWith('https://')){const a=el('a','go','Open website');a.href=d.link;a.target='_blank';a.rel='noopener';r.appendChild(a)}
   if(d.id!=='emergency'){const s=el('button','btn sm',inPlan(d.id)?'Saved':'Save to my plan');s.type='button';s.dataset.save=d.id;s.setAttribute('aria-pressed',inPlan(d.id));s.onclick=()=>togglePlan(d.id);r.appendChild(s);
-    const w=el('button','btn alt sm','What do I say?');w.type='button';w.setAttribute('aria-pressed','false');w.onclick=()=>showScript(d,c,w);r.appendChild(w)}
+    const w=el('button','btn alt sm','What do I say?');w.type='button';w.setAttribute('aria-pressed','false');w.onclick=()=>showScript(d,c,w);r.appendChild(w);
+    if(remote.luxor&&d.link&&d.link.startsWith('https://')){const lc=el('button','btn alt sm','Live check');lc.type='button';lc.title='An agent checks this website right now';lc.onclick=()=>liveCheck(d,c,lc);r.appendChild(lc)}}
   c.appendChild(r);return c}
 function cards(picks){const box=el('div','cards');for(const p of picks){const d=svc(p.id);if(!d)continue;shown.add(p.id);box.appendChild(card(d,p.why))}log.appendChild(box);scroll()}
 const dirText=D.map(d=>`${d.id} | ${d.name} | for: ${d.for} | ${d.what}`).join('\n');
@@ -601,6 +618,8 @@ async function send(text){
   let res;
   if(sample){const t=el('div','msg bot think');t.setAttribute('aria-label','Finding help');t.innerHTML='<i></i><i></i><i></i>';log.appendChild(t);scroll();
     try{res=parse((await sample(prompt(),{cache:false})).text)}catch(e){if(e&&e.code==='not_granted'){sample=null;setMode(false)}res=offline(text)}t.remove()}
+  else if(remote.nebius){const t=el('div','msg bot think');t.setAttribute('aria-label','Finding help');t.innerHTML='<i></i><i></i><i></i>';log.appendChild(t);scroll();
+    try{res=await api('/api/match',{history:hist,borough,simple,shown:[...shown]},30000)}catch(e){res=offline(text)}t.remove()}
   else res=offline(text);
   const ageM=(text.match(/\b(?:i'?m|i am|aged?)\s*(\d{1,2})\b/i)||[])[1];
   const ab=abuseCheck(text,ageM);
@@ -608,6 +627,7 @@ async function send(text){
   if(ab){res.urgent=true;if(!sample)picks=[];const have=new Set(picks.map(p=>p.id));picks=[...ab.ids.filter(i=>!have.has(i)).map(id=>({id})),...picks].filter((p,i,a)=>a.findIndex(x=>x.id===p.id)===i);if(ab.kind==='child')picks=picks.filter(p=>!['da_helpline','mens_line','lgbt_da'].includes(p.id));picks=picks.slice(0,7);if(!res.reply||!sample)res.reply=ab.kind==='child'?"Thank you for telling me. That was brave. Here are people who can help you:":"Thank you for telling me. What you're describing is not okay, and help is here. These services are free and confidential:"}
   if(res.urgent&&!picks.some(p=>p.id==='emergency')&&!picks.some(p=>p.id==='streetlink'))picks.unshift({id:'emergency'});
   say('bot',res.reply||"Here's what I found.",res.urgent?'urgent':'');
+  if(res.meta){const mt=el('div','meta',`Answered by ${res.meta.model} on ${res.meta.provider} in ${(res.meta.ms/1000).toFixed(1)} s`);log.appendChild(mt)}
   if(picks.length)cards(picks);
   if(ab)say('bot',safetyNote(ab.kind),'urgent');
   if(res.question)say('bot',res.question);
@@ -734,6 +754,7 @@ $('fbForm').addEventListener('submit',async e=>{e.preventDefault();
   catch(err){const txt=`Feedback for London Help Finder 2.0\nRating: ${entry.rating}\nWorked well: ${entry.good}\nImprove: ${entry.better}\nI am: ${entry.who}\nContact: ${entry.contact}`;fbMsg.textContent="Sorry, I couldn't save it here. Please email it to mosopedada@gmail.com. ";const c=el('button','btn alt sm','Copy my feedback');c.type='button';c.onclick=()=>navigator.clipboard.writeText(txt).then(()=>c.textContent='Copied',()=>{});fbMsg.appendChild(c)}
   btn.disabled=false});
 
+if(location.protocol.startsWith('http')){fetch('/api/health',{signal:AbortSignal.timeout(6000)}).then(r=>r.ok?r.json():null).then(h=>{if(!h)return;remote.nebius=!!h.nebius;remote.luxor=!!h.luxor;remote.model=h.model||'';if(remote.nebius&&!sample)setMode('nebius')}).catch(()=>{})}
 if(window.claude&&claude.use){
   claude.use('db').then(d=>{fdb=d}).catch(()=>{});
   claude.use('user').then(u=>{fuser=u}).catch(()=>{});
@@ -748,5 +769,7 @@ if(window.claude&&claude.use){
 }
 }
 </script>
+<!-- Merry Shipmas visitor counter: paste the snippet from your Merry Shipmas dashboard on the line below. -->
+
 </body>
 </html>
