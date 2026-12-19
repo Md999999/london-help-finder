@@ -172,6 +172,9 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 .facts{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none;font-size:15px}
 .facts li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px;align-items:start}
 .facts svg{width:20px;height:20px;color:var(--c);margin-top:2px}
+.open{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;margin:4px 0 0}
+.open i{width:9px;height:9px;border-radius:50%;background:currentColor}
+.open.y{background:light-dark(#d8f3e6,#173d2c);color:light-dark(#0b5a3a,#8ee0b5)}.open.n{background:light-dark(#fdeaea,#3b2020);color:light-dark(#9b1c1c,#ffb3b3)}.open.a{background:light-dark(#e3f2ef,#183b3c);color:var(--hd)}
 .card .acts2{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
 .card a.go{font-weight:700;color:var(--lk)}
 .script,.live{margin-top:10px;border-radius:14px;padding:12px 14px;font-size:15px;white-space:pre-wrap}
@@ -677,9 +680,21 @@ async function showScript(s,box,btn){let old=box.querySelector('.script');if(old
 async function liveCheck(d,c,btn){const old=c.querySelector('.live');if(old){old.remove();return}const box=el('div','live');box.append(el('b','','Checking the website live...'));c.appendChild(box);btn.disabled=true;
   try{const j=await api('/api/check',{id:d.id,borough},70000);box.innerHTML='';box.append(el('b','',j.up?'Live check: website is up':'Live check: website did not load'),el('span','',j.summary));if(j.snippets?.length){const ul=el('ul');j.snippets.forEach(t=>ul.appendChild(el('li','',t)));box.appendChild(ul)}box.appendChild(el('small','',`Checked in a Luxor Sandbox (${(j.sandbox.totalMs/1000).toFixed(1)} s). Always check times before you travel.`))}
   catch(e){box.innerHTML='';box.append(el('b','',"Couldn't run a live check"),el('span','','Please use the website or phone number on this card.'))}btn.disabled=false}
+
+/* opening hours (London time). 0=Sun..6=Sat, hours as [open,close] in 24h */
+const ALWAYS=['samaritans','shout','nhs111','childline','da_helpline','rape_line','hourglass','silverline','mh_crisis','emergency','goodthinking'];
+const HOURS={stepchange:{1:[8,20],2:[8,20],3:[8,20],4:[8,20],5:[8,20],6:[8,16]},moneyhelper:{1:[8,18],2:[8,18],3:[8,18],4:[8,18],5:[8,18]},mind:{1:[9,18],2:[9,18],3:[9,18],4:[9,18],5:[9,18]},jparkrun:{0:[9,10]}};
+const DAYN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const fmtH=h=>{const ap=h>=12?'pm':'am',x=h%12||12;return x+ap};
+function londonNow(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),h:(+p.hour%24)+(+p.minute)/60}}
+function openState(id){if(ALWAYS.includes(id))return{c:'a',t:'Open 24/7'};const H=HOURS[id];if(!H)return null;const n=londonNow(),today=H[n.d];
+  if(today&&n.h>=today[0]&&n.h<today[1])return{c:'y',t:`Open now · until ${fmtH(today[1])}`};
+  if(today&&n.h<today[0])return{c:'n',t:`Closed now · opens ${fmtH(today[0])} today`};
+  for(let k=1;k<=7;k++){const d=(n.d+k)%7;if(H[d])return{c:'n',t:`Closed now · opens ${k===1?'tomorrow':DAYN[d]} ${fmtH(H[d][0])}`}}return null}
 function card(d,why){
   const c=el('article','card c-'+d.cat);const r1=el('div','row1');const ib=el('span','cb tint');ib.innerHTML=svg(CATICON[d.cat]||'info');
-  const t=el('div');t.append(el('div','tag',CAT[d.cat]||''),el('h3','',d.name));if(why)t.appendChild(el('p','why',why));r1.append(ib,t);c.appendChild(r1);
+  const t=el('div');t.append(el('div','tag',CAT[d.cat]||''),el('h3','',d.name));if(why)t.appendChild(el('p','why',why));const os=openState(d.id);if(os){const b=el('span','open '+os.c);b.appendChild(el('i'));b.appendChild(document.createTextNode(os.t));t.appendChild(b);if(os.c!=='a'){const ho=el('span','',' Holiday hours may differ');ho.className='extra';ho.style.cssText='display:block;font-size:12px;color:var(--mute)';t.appendChild(ho)}}
+  r1.append(ib,t);c.appendChild(r1);
   const ul=el('ul','facts');const f=(ic,v,cls)=>{if(!v)return;const li=el('li',cls||'');li.innerHTML=svg(ic);li.appendChild(el('span','',v));ul.appendChild(li)};
   f('info',d.what);f('who',d.for,'extra');f('pin',d.where,'extra');f('clock',d.when);f('bag',d.bring,'extra');f('phone',d.phone);c.appendChild(ul);
   const r=el('div','acts2');
