@@ -718,7 +718,8 @@ const KW=[
 [/broadband|internet|wifi|phone bill/i,['social_tariff']],
 [/water bill/i,['water']],
 [/bill|money|council tax|hours (got )?cut|lost (my )?job|income|broke|universal credit|owo/i,['benefits_check','ctr','council','citizens']],
-[/pension|retired|heating|cold|energy|freezing/i,['pension_credit','warm_home','ageuk']],
+[/pension|retired|state pension/i,['pension_credit','ageuk']],
+[/heating|cold (home|house|flat)|can'?t (afford|pay) (to heat|the heating|gas|electric)|energy|freezing|boiler/i,['energy_funds','warm_home','council']],
 [/baby|pregnan|toddler|kids|children|school|omo/i,['fsm','child_benefit','healthy_start','haf']],
 [/job|work|apprentic|career|college|skills/i,['apprentice','coderdojo']],
 [/elderly|pensioner|live (on my own|alone)|falling|dementia|\b[6-9]\d\b/i,['ageuk','silverline','attendance']],
@@ -762,8 +763,16 @@ function abuseCheck(raw,age){const t=raw.replace(/hit me up|hits? the gym/gi,'')
   if(!young&&(m('physical')||m('control')||m('economic')))ids.push('da_helpline','mens_line','lgbt_da');
   if(!ids.length)return null;return{ids:['emergency',...new Set(ids)],kind}}
 const safetyNote=k=>k==='child'?"It is not your fault. You can talk to Childline any time on 0800 1111. If you are in danger now, call 999. Tap Quick exit to leave fast.":"You are not to blame, and you deserve to be safe. If you are in danger, call 999. If you can't speak, call 999 from a mobile, listen, then press 55. Tap Quick exit to leave fast. If someone checks your phone, don't save these to your plan.";
+/* borough detection: picks up a borough named in the message */
+const BALIAS={"barking":"Barking and Dagenham","dagenham":"Barking and Dagenham","hammersmith":"Hammersmith and Fulham","fulham":"Hammersmith and Fulham","kensington":"Kensington and Chelsea","chelsea":"Kensington and Chelsea","kingston":"Kingston upon Thames","richmond":"Richmond upon Thames","the city":"City of London","city of london":"City of London"};
+function findBorough(t){const low=' '+t.toLowerCase().replace(/[^a-z ]/g,' ')+' ';
+  for(const [n] of BOROUGHS){if(low.includes(' '+n.toLowerCase()+' '))return n}
+  for(const k in BALIAS){if(low.includes(' '+k+' '))return BALIAS[k]}
+  for(const [n] of BOROUGHS){const first=n.toLowerCase().split(' ')[0];if(first.length>4&&!['city','barking','hammersmith','kensington','kingston','richmond'].includes(first)&&low.includes(' '+first+' '))return n}
+  return null}
 async function send(text){text=text.trim();if(!text||busy)return;busy=true;if(location.hash!=='#chat')location.hash='#chat';
   say('user',text);hist.push({r:'user',t:text});inp.value='';
+  const found=findBorough(text);if(found&&found!==borough){shown.delete('my_council');borough=found;boroSel.value=found;store.set('lhf2-boro',found);drawWinter();say('bot',`I've set your borough to ${found}, so you'll see ${found} Council's own help too. You can change it at the top.`)}
   let res;const think=()=>{const t=el('div','msg bot think');t.setAttribute('aria-label','Finding help');t.innerHTML='<i></i><i></i><i></i>';log.appendChild(t);scroll();return t};
   if(sample){const t=think();try{res=parse((await sample(prompt(),{cache:false})).text)}catch(e){if(e&&e.code==='not_granted'){sample=null;setMode(false)}res=offline(text)}t.remove()}
   else if(remote.nebius){const t=think();try{res=await api('/api/match',{history:hist,borough,simple,shown:[...shown]},30000)}catch(e){res=offline(text)}t.remove()}
