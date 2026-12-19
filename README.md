@@ -4,7 +4,7 @@ A friendly, mobile-first web app that helps anyone in London find free support. 
 
 Built by Mosope Dada for Merry Shipmas, December 2026.
 
-**Live link:** _add your shared artifact link or GitHub Pages link here_
+**Live link:** https://md999999.github.io/london-help-finder/ (runs in offline mode; AI features work in the Claude version)
 
 ![Home screen](docs/screenshots/01-home.png)
 
