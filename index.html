@@ -9,18 +9,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 /* Calm riverside picture book. One thing at a time. Big pictures, few words. */
-:root{color-scheme:light dark;--bg:light-dark(#f3f8f7,#0b1819);--panel:light-dark(#fff,#122628);--ink:light-dark(#173230,#e9f3f1);--mute:light-dark(#4d6461,#a9bdb9);--teal:#1f7a74;--hd:light-dark(#165c57,#9fe3da);--lk:light-dark(#1a6f69,#7fd3cb);--soft:light-dark(#e3f2ef,#183b3c);--sky:light-dark(#d9eef6,#10282f);--peach:light-dark(#ffe6d6,#3a2a22);--sun:#ffbf47;--line:light-dark(#d5e5e2,#27494b);--red:light-dark(#b3261e,#ff9a8f)}
+:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#151b30);--panel:light-dark(#ffffff,#1e2642);--ink:light-dark(#1f2937,#f4f1ea);--mute:light-dark(#566170,#bcc3d6);--teal:#0f766e;--hd:light-dark(#0f766e,#8ff0dd);--lk:light-dark(#0a62a8,#9fd4ff);--soft:light-dark(#e8f9f0,#24305a);--sky:light-dark(#ffe6c4,#2b2550);--peach:light-dark(#ffe4dc,#3d2633);--sun:#ffc93c;--line:light-dark(#f0e2cc,#34416b);--red:light-dark(#b3261e,#ffa3a3)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;padding-bottom:86px}
+body{margin:0;background:var(--bg);background-image:radial-gradient(70vw 50vh at 100% 0,light-dark(#fff0d4,#20264a),transparent);background-repeat:no-repeat;color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;padding-bottom:86px}
 h1,h2,h3{font-family:Nunito,system-ui,sans-serif;font-weight:900;line-height:1.12;text-wrap:balance;margin:0}
 a{color:inherit}button,input,textarea,select{font:inherit}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 h1[tabindex]:focus{outline:none}
 .wrap{max-width:860px;margin-inline:auto;padding-inline:max(4vw,14px)}
-.btn{border:0;border-radius:16px;min-height:46px;padding:0 18px;font-weight:700;cursor:pointer;background:var(--teal);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
-.btn.alt{background:var(--soft);color:var(--ink)}.btn.sm{min-height:40px;font-size:15px;padding:0 12px}
-.btn[aria-pressed=true]{background:var(--sun);color:#3a2600}.btn.rec{background:var(--red)}
+.btn{border:0;border-radius:16px;min-height:46px;padding:0 18px;font-weight:700;cursor:pointer;background:var(--sun);color:#3a2600;box-shadow:0 3px 0 #e0a400;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.alt{background:var(--soft);color:var(--ink);box-shadow:none}.btn.sm{min-height:40px;font-size:15px;padding:0 12px}
+.btn[aria-pressed=true]{background:#0f766e;color:#fff;box-shadow:none}.btn.rec{background:var(--red)}
 .ic{width:1em;height:1em;flex:none}
 /* comfort modes */
 html.big body{font-size:20px}
@@ -39,7 +39,7 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 <style>
 .skip{position:absolute;left:-9999px;top:8px;z-index:50;background:var(--panel);padding:10px 14px;border-radius:12px;border:2px solid var(--teal)}.skip:focus{left:8px}
 .qexit{position:fixed;top:10px;right:10px;z-index:40;background:#b3261e;color:#fff;font-weight:700;text-decoration:none;border-radius:99px;padding:8px 14px;font-size:15px;min-height:44px;display:inline-flex;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-.top{background:linear-gradient(var(--sky),var(--bg));padding:14px 0 8px}
+.top{background:linear-gradient(160deg,light-dark(#ffdcae,#3a2a55),light-dark(#ffd3e2,#2c2750) 45%,light-dark(#d4efff,#1b2a4a) 80%,var(--bg));padding:14px 0 8px}
 .bar1{display:flex;align-items:center;gap:10px;padding-right:110px}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:900 19px Nunito,sans-serif;color:var(--hd)}
 .logo svg{width:34px;height:34px}
@@ -99,14 +99,14 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 .hero .deco{width:100%;height:auto;max-height:210px}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 6px;padding:0;list-style:none;counter-reset:s}
 .steps li{position:relative;text-align:center;font-weight:700;font-size:15px}
-.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:46px;height:46px;margin:0 auto 6px;border-radius:50%;background:var(--teal);color:#fff;font:900 20px Nunito,sans-serif;position:relative;z-index:1}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:46px;height:46px;margin:0 auto 6px;border-radius:50%;background:var(--c,#0f766e);color:#fff;font:900 20px Nunito,sans-serif;position:relative;z-index:1}
 .steps li:not(:last-child)::after{content:"";position:absolute;top:23px;left:calc(50% + 26px);right:calc(-50% + 26px);height:4px;border-radius:4px;background:var(--line)}
 .steps small{display:block;font-weight:400;color:var(--mute);font-size:13px}
 .sech{font-size:22px;margin:24px 0 10px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 @media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tile{border:2px solid transparent;background:var(--t);color:#173230;border-radius:20px;padding:12px 8px;min-height:104px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:700 15px/1.25 "Atkinson Hyperlegible",sans-serif;text-align:center}
-.tile:hover{border-color:var(--teal)}.tile svg{width:38px;height:38px}
+.tile{box-shadow:0 4px 0 rgba(0,0,0,.06)}.tile:hover{border-color:var(--teal);transform:translateY(-2px)}.tile svg{width:38px;height:38px}
 .explore{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
 .xcard{display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;align-items:center;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:20px;padding:14px}
 .xcard .blob{width:60px;height:60px;border-radius:18px;background:var(--t);display:grid;place-items:center}
@@ -139,7 +139,7 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
       <path class="wv" d="M-20 200 q15-10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="#5bb4c9" stroke-width="5" stroke-linecap="round"/>
     </svg>
   </div>
-  <ol class="steps" aria-label="How it works"><li>Tell me<small>tap or type</small></li><li>See help<small>picked for you</small></li><li>Make a plan<small>save and tick off</small></li></ol>
+  <ol class="steps" aria-label="How it works"><li style="--c:#d9480f">Tell me<small>tap or type</small></li><li style="--c:#0f766e">See help<small>picked for you</small></li><li style="--c:#6741d9">Make a plan<small>save and tick off</small></li></ol>
   <div class="winterbar" id="winterbar"><p><strong>Cold weather?</strong> Warm spaces, heating help, and what to do if someone is sleeping rough.</p><a class="btn sm" href="#winter">Winter help</a></div>
   <h2 class="sech">What do you need help with?</h2>
   <div class="grid" id="grid"></div>
@@ -156,8 +156,8 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 .chips svg{width:20px;height:20px}
 .log{padding:16px;display:flex;flex-direction:column;gap:14px;min-height:220px;max-height:64vh;overflow-y:auto}
 .msg{max-width:88%;padding:12px 16px;border-radius:22px;white-space:pre-wrap}
-.bot{background:var(--soft);border-bottom-left-radius:6px;align-self:flex-start}
-.me{background:var(--teal);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.bot{background:light-dark(#fff3d6,#2b2f55);border-bottom-left-radius:6px;align-self:flex-start}
+.me{background:linear-gradient(135deg,#0f766e,#1864ab);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
 .urgent{background:var(--peach);border:2px solid var(--red)}
 .think{display:flex;gap:6px;padding:16px 18px}.think i{width:9px;height:9px;border-radius:50%;background:var(--teal);animation:dt 1.2s infinite}
 .think i:nth-child(2){animation-delay:.2s}.think i:nth-child(3){animation-delay:.4s}@keyframes dt{0%,80%,100%{opacity:.25}40%{opacity:1}}
@@ -431,7 +431,7 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 .foot h2{font-size:18px;color:var(--ink);margin-bottom:6px}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .tabs a,.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;text-decoration:none;color:var(--mute);background:none;border:0;cursor:pointer;min-height:52px;justify-content:center;position:relative}
-.tabs svg{width:24px;height:24px}.tabs [aria-current=page]{color:var(--teal)}
+.tabs svg{width:24px;height:24px}.tabs [aria-current=page]{color:var(--hd)}
 .tabs .n{position:absolute;top:2px;left:calc(50% + 6px);background:var(--sun);color:#3a2600;border-radius:99px;font-size:11px;padding:0 6px}
 .breathe{position:fixed;inset:0;background:color-mix(in srgb,var(--sky) 95%,transparent);display:none;place-items:center;z-index:60;padding:20px}
 .breathe.on{display:grid}.bbox{text-align:center;display:grid;justify-items:center;gap:18px}
@@ -808,7 +808,7 @@ async function send(text){text=text.trim();if(!text||busy)return;busy=true;if(lo
 form.addEventListener('submit',e=>{e.preventDefault();send(inp.value)});
 inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send(inp.value)}});
 QUICK.forEach(([l,t])=>{const b=el('button','',l);b.type='button';b.onclick=()=>send(t);$('quick').appendChild(b)});
-const TILES=[["Money","#d8f3e6","money","I'm worried about money and paying my bills."],["Food","#ffe3cc","food","I need help getting food."],["Home and rent","#dde6ff","home","I'm worried about my home or paying rent."],["Cold home","#e4f0ff","cold","My home is cold and I can't afford to heat it."],["Feeling low","#ece3ff","mind","I've been feeling worried and low and I'd like someone to talk to."],["Health","#d6eef3","health","I have a health problem and I don't know where to go."],["Disability or condition","#dbeafe","access","I'm disabled or neurodivergent and I need support."],["Learn a trade","#ffe8d9","tools","I'm a young person and I want to learn a trade or skill."],["Older people and carers","#fff1c7","older","I'm an older person or a carer and I'd like some help."],["Things to do","#ffdff4","star","I'm a young person and I want free things to do."],["Not safe at home","#ffe0e6","shield","I don't feel safe at home or in my relationship."],["Scams","#e6e0ff","lock","I think I've been targeted by a scam."]];
+const TILES=[["Money","#c3f5d9","money","I'm worried about money and paying my bills."],["Food","#ffd8b0","food","I need help getting food."],["Home and rent","#cfe0ff","home","I'm worried about my home or paying rent."],["Cold home","#c6ecff","cold","My home is cold and I can't afford to heat it."],["Feeling low","#e3d6ff","mind","I've been feeling worried and low and I'd like someone to talk to."],["Health","#bff0ee","health","I have a health problem and I don't know where to go."],["Disability or condition","#cfe3ff","access","I'm disabled or neurodivergent and I need support."],["Learn a trade","#ffd6bd","tools","I'm a young person and I want to learn a trade or skill."],["Older people and carers","#ffefa8","older","I'm an older person or a carer and I'd like some help."],["Things to do","#ffd0ec","star","I'm a young person and I want free things to do."],["Not safe at home","#ffd2db","shield","I don't feel safe at home or in my relationship."],["Scams","#ddd4ff","lock","I think I've been targeted by a scam."]];
 TILES.forEach(([l,c,ic,t])=>{const b=el('button','tile tint');b.type='button';b.style.setProperty('--t',c);b.innerHTML=svg(ic);b.appendChild(el('span','',l));b.onclick=()=>send(t);$('grid').appendChild(b);
   const ch=el('button','tint');ch.type='button';ch.style.setProperty('--t',c);ch.innerHTML=svg(ic);ch.appendChild(el('span','',l));ch.onclick=()=>send(t);$('chips').appendChild(ch)});
 const EXPLORE=[["check","Money check","Help you might be missing","#0d7a5f","#d8f3e6","money"],["skills","Learn a trade","Route map by age","#d9480f","#ffe8d9","tools"],["who","Who helps","Government, councils, charities, companies","#3b5bdb","#dde6ff","who"],["access","Disability and conditions","Autism, ADHD, mental health and more","#1864ab","#dbeafe","access"],["plan","My help plan","Saved help and reminders","#7a5c00","#fff1c7","plan"],["winter","Winter help","Warmth, food and Christmas","#1971c2","#e4f0ff","cold"],["free","Free things to do","For kids and teens","#a61e8c","#ffdff4","star"],["words","Jargon buster","Hard words made simple","#6741d9","#ece3ff","book"],["give","Help others","Give, volunteer, feedback","#2b8a3e","#e2f5d6","heart"]];
