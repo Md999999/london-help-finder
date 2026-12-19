@@ -3,260 +3,359 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>London Help Finder 2.0</title>
-<meta name="claude:search" content="A friendly London help finder. People describe their situation in their own words or language and get matched to free support for money, food, housing, health, safety, older people and carers. It adds a borough picker, a saved help plan with reminders, what-to-say call scripts, a money-you-might-be-missing checker, winter help, a jargon buster, free things for kids and ways to help others.">
+<title>London Help Finder</title>
+<meta name="claude:search" content="A calm, picture-led London help finder. People tap a picture or type their situation and get matched to free support for money, food, housing, health, safety, disability and mental health. It has a saved help plan, phone scripts, a money checker, a route map for young people to learn a trade or skill, a picture guide to how government, councils, charities and companies help, and Easy Read, calm and dyslexia-friendly modes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f8f7,#0b1819);--panel:light-dark(#ffffff,#122628);--ink:light-dark(#173230,#e9f3f1);--mute:light-dark(#506663,#a3b8b4);--teal:#1f7a74;--teal-d:#165c57;--hd:light-dark(#165c57,#9fe3da);--lk:light-dark(#1f7a74,#7fd3cb);--soft:light-dark(#e3f2ef,#183b3c);--sky:light-dark(#d9eef6,#10282f);--peach:light-dark(#ffe6d6,#3a2a22);--sun:#ffbf47;--line:light-dark(#d5e5e2,#27494b);--red:light-dark(#c0392b,#ff9a8f)}
+/* Calm riverside picture book. One thing at a time. Big pictures, few words. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f8f7,#0b1819);--panel:light-dark(#fff,#122628);--ink:light-dark(#173230,#e9f3f1);--mute:light-dark(#4d6461,#a9bdb9);--teal:#1f7a74;--hd:light-dark(#165c57,#9fe3da);--lk:light-dark(#1a6f69,#7fd3cb);--soft:light-dark(#e3f2ef,#183b3c);--sky:light-dark(#d9eef6,#10282f);--peach:light-dark(#ffe6d6,#3a2a22);--sun:#ffbf47;--line:light-dark(#d5e5e2,#27494b);--red:light-dark(#b3261e,#ff9a8f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
-html.big body{font-size:20px}html{scroll-padding-top:70px}
-h1,h2,h3{font-family:Nunito,system-ui,sans-serif;font-weight:900;line-height:1.1;text-wrap:balance;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;padding-bottom:86px}
+h1,h2,h3{font-family:Nunito,system-ui,sans-serif;font-weight:900;line-height:1.12;text-wrap:balance;margin:0}
 a{color:inherit}button,input,textarea,select{font:inherit}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.wrap{max-width:820px;margin-inline:auto}
-.sec{margin:24px max(4vw,12px) 0;background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:22px 20px}
-@media(min-width:870px){.sec{margin:24px auto 0}}
-.sec h2{font-size:clamp(24px,4.4vw,32px);color:var(--hd)}.sec .lead{margin:6px 0 16px;color:var(--mute)}
-.btn{border:0;border-radius:18px;min-width:44px;min-height:44px;padding:0 16px;font-weight:700;cursor:pointer;background:var(--teal);color:#fff}
+h1[tabindex]:focus{outline:none}
+.wrap{max-width:860px;margin-inline:auto;padding-inline:max(4vw,14px)}
+.btn{border:0;border-radius:16px;min-height:46px;padding:0 18px;font-weight:700;cursor:pointer;background:var(--teal);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 .btn.alt{background:var(--soft);color:var(--ink)}.btn.sm{min-height:40px;font-size:15px;padding:0 12px}
-.btn.rec{background:var(--red);color:#fff}
+.btn[aria-pressed=true]{background:var(--sun);color:#3a2600}.btn.rec{background:var(--red)}
+.ic{width:1em;height:1em;flex:none}
+/* comfort modes */
+html.big body{font-size:20px}
+html.dys body{letter-spacing:.05em;word-spacing:.14em;line-height:1.85}html.dys em,html.dys i{font-style:normal}
+html.calm *{animation:none!important;transition:none!important}html.calm .tint{filter:saturate(.45)}html.calm .deco{display:none}
+html.easy .extra{display:none!important}html.easy body{font-size:19px;line-height:1.75}
+html.hc{--bg:#fff;--panel:#fff;--ink:#000;--mute:#000;--line:#000;--soft:#fff;--sky:#fff;--peach:#fff;--hd:#000;--lk:#0000d6;color-scheme:light}
+html.hc .tint{background:#fff!important;border:2px solid #000!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<a class="skip" href="#inp">Skip to the message box</a>
+<a class="skip" href="#main">Skip to content</a>
 <a class="qexit" id="qexit" href="https://www.bbc.co.uk/weather" target="_blank" rel="noopener" aria-label="Quick exit: clears this page and opens BBC Weather">Quick exit</a>
 
 <style>
-.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--panel);padding:10px 14px;border-radius:12px;border:2px solid var(--teal)}.skip:focus{left:8px}
-.qexit{position:fixed;top:10px;right:10px;z-index:30;background:#c0392b;color:#fff;font-weight:700;text-decoration:none;border-radius:99px;padding:8px 14px;font-size:15px;min-height:44px;display:inline-flex;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-.top{background:linear-gradient(var(--sky),var(--bg));padding:22px max(5vw,16px) 64px}
-.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center}
-@media(max-width:600px){.hero{grid-template-columns:1fr;gap:6px}.hero svg{max-height:120px}.top{padding-bottom:52px}}
-.top h1{font-size:clamp(32px,6vw,50px);color:var(--hd)}
-.top h1 small{display:inline-block;font-size:.42em;background:var(--sun);color:#3a2600;border-radius:99px;padding:3px 10px;vertical-align:middle;margin-left:6px}
-.top p{margin:10px 0 0;font-size:1.1em;max-width:30em}
-.hero svg{width:100%;height:auto;max-height:230px}
-.badge{display:inline-flex;align-items:center;gap:8px;font-size:14px;background:var(--panel);border:1px solid var(--line);padding:5px 12px;border-radius:99px;margin-bottom:12px}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--sun)}
-.boro{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;background:var(--panel);border:2px solid var(--teal);border-radius:20px;padding:10px 12px}
-.boro label{font-weight:700}
-.boro select{flex:1 1 180px;border:2px solid var(--line);border-radius:14px;padding:8px 10px;min-height:44px;background:var(--bg);color:var(--ink);font-size:16px}
-.aids{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.aid{border:2px solid var(--teal);background:var(--panel);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:44px;font-weight:700;cursor:pointer;font-size:15px}
-.aid[aria-pressed=true]{background:var(--teal);color:#fff}
-.demo{font-size:13px;color:var(--mute);margin-top:14px}
-@keyframes bob{50%{transform:translateY(-5px)}}.bob{animation:bob 4s ease-in-out infinite}
-@keyframes wave{to{transform:translateX(-60px)}}.wv{animation:wave 6s linear infinite}
+.skip{position:absolute;left:-9999px;top:8px;z-index:50;background:var(--panel);padding:10px 14px;border-radius:12px;border:2px solid var(--teal)}.skip:focus{left:8px}
+.qexit{position:fixed;top:10px;right:10px;z-index:40;background:#b3261e;color:#fff;font-weight:700;text-decoration:none;border-radius:99px;padding:8px 14px;font-size:15px;min-height:44px;display:inline-flex;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.top{background:linear-gradient(var(--sky),var(--bg));padding:14px 0 8px}
+.bar1{display:flex;align-items:center;gap:10px;padding-right:110px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:900 19px Nunito,sans-serif;color:var(--hd)}
+.logo svg{width:34px;height:34px}
+.status{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--sun)}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.bar2 select{border:2px solid var(--line);border-radius:14px;padding:6px 10px;min-height:44px;background:var(--panel);color:var(--ink);font-size:16px;max-width:100%}
 </style>
-<header class="top"><div class="wrap hero">
-  <div>
-    <div class="badge"><span class="dot" id="modeDot"></span><span id="modeText">Getting ready</span></div>
-    <h1>London Help Finder <small>2.0</small></h1>
-    <p>You're not on your own. Tell me what's worrying you, in your own words or language. We'll find free help, make a plan, and help you know what to say.</p>
-    <div class="boro">
-      <label for="boroSel">My borough</label>
-      <select id="boroSel"><option value="">Choose your borough (optional)</option></select>
-    </div>
-    <div class="aids">
-      <button class="aid" id="breatheBtn" type="button">Take a breath</button>
-      <button class="aid" id="simpleBtn" type="button" aria-pressed="false">Simple words</button>
-      <button class="aid" id="bigBtn" type="button" aria-pressed="false">Bigger text</button>
-      <button class="aid" id="hcBtn" type="button" aria-pressed="false">High contrast</button>
-      <button class="aid" id="readBtn" type="button" aria-pressed="false" hidden>Read replies aloud</button>
-    </div>
+<header class="top"><div class="wrap">
+  <div class="bar1">
+    <a class="logo" href="#home" aria-label="London Help Finder home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="16" width="26" height="18" rx="5" fill="#fff8f2" stroke="#165c57" stroke-width="2.5"/><path d="M4 18 20 5l16 13" fill="#f27b5f" stroke="#165c57" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 30c-4-3-7-5-7-8a3.5 3.5 0 0 1 7-1 3.5 3.5 0 0 1 7 1c0 3-3 5-7 8z" fill="#ff6b6b"/></svg>London Help Finder</a>
   </div>
-  <svg viewBox="0 0 320 240" role="img" aria-label="A smiling little house with a heart, by the river under a warm sun">
-    <circle cx="262" cy="52" r="30" fill="#ffbf47"/><circle cx="262" cy="52" r="42" fill="#ffbf47" opacity=".25"/>
-    <g fill="#fff" opacity=".9"><ellipse cx="70" cy="48" rx="34" ry="14"/><ellipse cx="92" cy="40" rx="22" ry="14"/><ellipse cx="190" cy="30" rx="24" ry="9"/></g>
-    <path d="M0 176 Q80 150 160 172 T320 166 V240 H0Z" fill="#9fd8b8"/>
-    <g class="bob">
-      <ellipse cx="160" cy="182" rx="78" ry="8" fill="#000" opacity=".1"/>
-      <rect x="102" y="104" width="116" height="78" rx="12" fill="#fff8f2" stroke="#165c57" stroke-width="4"/>
-      <path d="M92 110 L160 56 L228 110" fill="#f27b5f" stroke="#165c57" stroke-width="4" stroke-linejoin="round"/>
-      <rect x="144" y="136" width="32" height="46" rx="10" fill="#1f7a74"/><circle cx="170" cy="160" r="3" fill="#ffbf47"/>
-      <circle cx="124" cy="132" r="4" fill="#165c57"/><circle cx="196" cy="132" r="4" fill="#165c57"/>
-      <path d="M114 146 q10 7 20 0M186 146 q10 7 20 0" fill="none" stroke="#165c57" stroke-width="3" stroke-linecap="round"/>
-      <path d="M160 96 c-6-9-20-4-14 7 l14 12 14-12 c6-11-8-16-14-7z" fill="#ff6b6b"/>
-      <rect x="196" y="70" width="12" height="26" fill="#165c57"/><g fill="#fff" opacity=".8"><circle cx="202" cy="62" r="5"/><circle cx="210" cy="52" r="6"/></g>
-    </g>
-    <g class="wv" fill="none" stroke="#5bb4c9" stroke-width="5" stroke-linecap="round">
-      <path d="M-20 214 q15-10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>
-      <path d="M-50 230 q15-10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" opacity=".6"/>
-    </g>
-  </svg>
-</div>
-<div class="wrap demo">Prototype by Mosope Dada. Covers all 32 London boroughs and the City. Details checked 19 December 2026; please check times before you travel.</div>
-</header>
+  <div class="bar2">
+    <label for="boroSel" class="status" style="font-weight:700;color:var(--ink)">My borough</label>
+    <select id="boroSel"><option value="">Choose (optional)</option></select>
+    <button class="btn alt sm" id="easierBtn" type="button" aria-expanded="false" aria-controls="easier">Make it easier</button>
+    <span class="status"><span class="dot" id="modeDot"></span><span id="modeText">Getting ready</span></span>
+  </div>
+</div></header>
 
 <style>
-.nav{position:sticky;top:0;z-index:12;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:-40px}
-.nav .in{display:flex;gap:6px;overflow-x:auto;padding:8px max(4vw,12px);max-width:820px;margin:auto;padding-right:120px}
-.nav a{flex:none;text-decoration:none;font-weight:700;font-size:15px;border-radius:99px;padding:7px 12px;background:var(--panel);border:1px solid var(--line)}
-.nav a b{background:var(--sun);color:#3a2600;border-radius:99px;padding:0 7px;margin-left:4px;font-size:13px}
+.easier{display:none;margin:8px 0 0;background:var(--panel);border:2px solid var(--teal);border-radius:22px;padding:16px}
+.easier.on{display:block}
+.easier h2{font-size:20px;margin-bottom:4px}.easier p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:10px 12px;cursor:pointer;min-height:64px}
+.opt b{font-size:16px}.opt span{font-size:13px;color:var(--mute)}
+.opt[aria-pressed=true]{border-color:var(--teal);background:var(--soft)}
+.opt[aria-pressed=true] b::after{content:" ✓";color:var(--teal)}
 </style>
-<nav class="nav" aria-label="Sections"><div class="in">
-  <a href="#chat">Chat</a><a href="#plan">My plan <b id="planCount">0</b></a><a href="#check">Money check</a><a href="#winter">Winter help</a><a href="#free">Free for kids</a><a href="#words">Jargon buster</a><a href="#give">Help others</a>
-</div></nav>
+<div class="wrap"><section class="easier" id="easier" aria-labelledby="easierH">
+  <h2 id="easierH">Make it easier for me</h2>
+  <p>Pick what helps. You can change it any time.</p>
+  <div class="opts" id="opts"></div>
+</section></div>
+
+<main id="main">
 
 <style>
-.winterbar{margin:16px max(4vw,12px) 0;background:linear-gradient(120deg,light-dark(#e4f0ff,#14243a),light-dark(#f0e8ff,#221a38));border:1px solid var(--line);border-radius:20px;padding:12px 16px;display:none;gap:10px;align-items:center;flex-wrap:wrap}
-@media(min-width:870px){.winterbar{margin:16px auto 0}}
-.winterbar.on{display:flex}.winterbar p{margin:0;flex:1 1 260px;font-size:15px}
-.chat{background:var(--panel);border:1px solid var(--line);border-radius:26px;margin:16px max(4vw,12px) 0;box-shadow:0 20px 44px -26px rgba(0,50,50,.4);overflow:hidden}
-@media(min-width:870px){.chat{margin:16px auto 0}}
-.tiles{padding:20px 18px 6px}.tiles h2{font-size:22px;margin-bottom:12px}
+.view[hidden]{display:none!important}
+.vhead{display:flex;align-items:center;gap:12px;margin:18px 0 6px}
+.vhead .blob{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;flex:none}
+.vhead .blob svg{width:30px;height:30px}
+.vhead h1{font-size:clamp(26px,5.5vw,36px);color:var(--hd)}
+.back{background:none;border:0;color:var(--lk);font-weight:700;cursor:pointer;padding:8px 0;min-height:44px;text-decoration:underline}
+.lead{margin:0 0 16px;color:var(--mute);max-width:36em}
+.more{margin-top:8px}.more summary{cursor:pointer;font-weight:700;color:var(--lk);min-height:44px;display:flex;align-items:center}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:18px}
+</style>
+
+<!-- HOME -->
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:center;margin-top:10px}
+@media(max-width:620px){.hero{grid-template-columns:1fr}.hero .deco{max-height:120px}}
+.hero h1{font-size:clamp(30px,6.4vw,46px);color:var(--hd)}
+.hero p{margin:8px 0 14px;font-size:1.08em}
+.hero .deco{width:100%;height:auto;max-height:210px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 6px;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;text-align:center;font-weight:700;font-size:15px}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:46px;height:46px;margin:0 auto 6px;border-radius:50%;background:var(--teal);color:#fff;font:900 20px Nunito,sans-serif;position:relative;z-index:1}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:23px;left:calc(50% + 26px);right:calc(-50% + 26px);height:4px;border-radius:4px;background:var(--line)}
+.steps small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.sech{font-size:22px;margin:24px 0 10px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 @media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tile{border:2px solid transparent;background:var(--t);color:#173230;border-radius:20px;padding:12px 8px;min-height:96px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:700 15px/1.25 "Atkinson Hyperlegible",sans-serif;text-align:center;transition:transform .15s}
-.tile:hover{transform:translateY(-3px);border-color:var(--teal)}.tile svg{width:34px;height:34px}
-.tile.wide{grid-column:span 2;flex-direction:row;min-height:64px}
-.tiles.small .tile{min-height:0;padding:8px;flex-direction:row;font-size:14px}.tiles.small .tile svg{width:22px;height:22px}.tiles.small h2{font-size:16px}
-.log{padding:18px;display:flex;flex-direction:column;gap:14px;min-height:200px;max-height:72vh;overflow-y:auto}
-.msg{max-width:88%;padding:13px 17px;border-radius:22px;white-space:pre-wrap}
+.tile{border:2px solid transparent;background:var(--t);color:#173230;border-radius:20px;padding:12px 8px;min-height:104px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:700 15px/1.25 "Atkinson Hyperlegible",sans-serif;text-align:center}
+.tile:hover{border-color:var(--teal)}.tile svg{width:38px;height:38px}
+.explore{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.xcard{display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;align-items:center;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:20px;padding:14px}
+.xcard .blob{width:60px;height:60px;border-radius:18px;background:var(--t);display:grid;place-items:center}
+.xcard .blob svg{width:32px;height:32px}
+.xcard b{display:block;font:900 18px Nunito,sans-serif}.xcard span{font-size:14px;color:var(--mute)}
+.xcard:hover{border-color:var(--c)}
+.calmbox{margin-top:22px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--soft);border-radius:20px;padding:14px 16px}
+.calmbox p{margin:0;flex:1 1 220px}
+.winterbar{display:none;margin-top:14px;background:linear-gradient(120deg,light-dark(#e4f0ff,#14243a),light-dark(#f0e8ff,#221a38));border-radius:18px;padding:12px 14px;gap:10px;align-items:center;flex-wrap:wrap}
+.winterbar.on{display:flex}.winterbar p{margin:0;flex:1 1 220px;font-size:15px}
+</style>
+<section class="view wrap" id="v-home" data-view="home" aria-label="Home">
+  <div class="hero">
+    <div>
+      <h1>Free help in London, one step at a time</h1>
+      <p>Tap a picture or tell me what's going on, in any language. No forms. No wrong answers.</p>
+      <a class="btn" href="#chat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Talk to me</a>
+    </div>
+    <svg class="deco" viewBox="0 0 320 220" role="img" aria-label="A smiling little house with a heart by the river">
+      <circle cx="262" cy="48" r="28" fill="#ffbf47"/><circle cx="262" cy="48" r="40" fill="#ffbf47" opacity=".25"/>
+      <g fill="#fff" opacity=".9"><ellipse cx="70" cy="44" rx="32" ry="13"/><ellipse cx="92" cy="36" rx="20" ry="13"/></g>
+      <path d="M0 160 Q80 136 160 156 T320 150 V220 H0Z" fill="#9fd8b8"/>
+      <g class="bob"><ellipse cx="160" cy="166" rx="74" ry="7" fill="#000" opacity=".1"/>
+      <rect x="104" y="92" width="112" height="74" rx="12" fill="#fff8f2" stroke="#165c57" stroke-width="4"/>
+      <path d="M94 98 L160 46 L226 98" fill="#f27b5f" stroke="#165c57" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="144" y="122" width="32" height="44" rx="10" fill="#1f7a74"/>
+      <circle cx="126" cy="120" r="4" fill="#165c57"/><circle cx="194" cy="120" r="4" fill="#165c57"/>
+      <path d="M116 134 q10 7 20 0M184 134 q10 7 20 0" fill="none" stroke="#165c57" stroke-width="3" stroke-linecap="round"/>
+      <path d="M160 86 c-6-9-20-4-14 7 l14 12 14-12 c6-11-8-16-14-7z" fill="#ff6b6b"/></g>
+      <path class="wv" d="M-20 200 q15-10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="#5bb4c9" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <ol class="steps" aria-label="How it works"><li>Tell me<small>tap or type</small></li><li>See help<small>picked for you</small></li><li>Make a plan<small>save and tick off</small></li></ol>
+  <div class="winterbar" id="winterbar"><p><strong>Cold weather?</strong> Warm spaces, heating help, and what to do if someone is sleeping rough.</p><a class="btn sm" href="#winter">Winter help</a></div>
+  <h2 class="sech">What do you need help with?</h2>
+  <div class="grid" id="grid"></div>
+  <h2 class="sech">Explore</h2>
+  <div class="explore" id="explore"></div>
+  <div class="calmbox"><p><strong>Feeling overwhelmed?</strong> That's OK. Take a slow breath with me, then do just one thing.</p><button class="btn alt" id="breatheBtn" type="button">Take a breath</button></div>
+</section>
+
+<!-- CHAT -->
+<style>
+.chat{background:var(--panel);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 18px 40px -26px rgba(0,50,50,.4)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 14px 4px}
+.chips button{flex:none;border:2px solid var(--line);background:var(--t,var(--bg));color:#173230;border-radius:99px;padding:6px 12px;min-height:44px;cursor:pointer;font-weight:700;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+.chips svg{width:20px;height:20px}
+.log{padding:16px;display:flex;flex-direction:column;gap:14px;min-height:220px;max-height:64vh;overflow-y:auto}
+.msg{max-width:88%;padding:12px 16px;border-radius:22px;white-space:pre-wrap}
 .bot{background:var(--soft);border-bottom-left-radius:6px;align-self:flex-start}
 .me{background:var(--teal);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
 .urgent{background:var(--peach);border:2px solid var(--red)}
 .think{display:flex;gap:6px;padding:16px 18px}.think i{width:9px;height:9px;border-radius:50%;background:var(--teal);animation:dt 1.2s infinite}
-.think i:nth-child(2){animation-delay:.2s}.think i:nth-child(3){animation-delay:.4s}
-@keyframes dt{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.think i:nth-child(2){animation-delay:.2s}.think i:nth-child(3){animation-delay:.4s}@keyframes dt{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.meta{align-self:flex-start;font-size:13px;color:var(--mute);border:1px dashed var(--line);border-radius:99px;padding:3px 12px;margin-top:-6px}
 .cards{display:grid;gap:12px;align-self:stretch}
-.card{border:1px solid var(--line);border-top:7px solid var(--c,var(--teal));border-radius:18px;padding:14px 16px;background:var(--panel)}
-.card .tag{font-size:13px;font-weight:700;color:var(--c,var(--teal))}
-.card h3{font-size:19px;margin:3px 0 4px}.card .why{margin:0 0 6px}
-.card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:15px;color:var(--mute)}
-.card dt{font-weight:700;color:var(--ink)}.card dd{margin:0}
-.card .acts2{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
-.card a.go{font-weight:700;color:var(--lk);text-decoration:underline;margin-right:6px}
-.btn[aria-pressed=true]{background:var(--sun);color:#3a2600}
-.script{margin-top:10px;background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px;white-space:pre-wrap}
-.script b{display:block;margin-bottom:4px}
-.meta{align-self:flex-start;font-size:13px;color:var(--mute);background:var(--panel);border:1px dashed var(--line);border-radius:99px;padding:3px 12px;margin-top:-6px}
-.live{margin-top:10px;border:2px solid #b8860b;background:light-dark(#fff8e6,#2b2410);border-radius:14px;padding:12px 14px;font-size:15px}
-.live b{display:block;margin-bottom:4px}.live ul{margin:6px 0 0;padding-left:1.1em;color:var(--mute);font-size:14px}.live small{display:block;margin-top:6px;color:var(--mute)}
-.c-money{--c:#0d7a5f}.c-food{--c:#c25e00}.c-housing{--c:#3b5bdb}.c-youth{--c:#a61e8c}.c-help{--c:#b3261e}.c-older{--c:#7a5c00}.c-mind{--c:#6741d9}.c-health{--c:#0b7285}.c-abuse{--c:#c2255c}.c-scam{--c:#5f3dc4}.c-local{--c:#1f7a74}
+.card{border:1px solid var(--line);border-left:8px solid var(--c,var(--teal));border-radius:20px;padding:14px 16px;background:var(--panel)}
+.card .row1{display:flex;gap:12px;align-items:flex-start}
+.card .cb{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.card .cb svg{width:26px;height:26px}
+.card .tag{font-size:13px;font-weight:700;color:var(--c)}
+.card h3{font-size:19px;margin:1px 0 4px}.card .why{margin:0 0 4px}
+.facts{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none;font-size:15px}
+.facts li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px;align-items:start}
+.facts svg{width:20px;height:20px;color:var(--c);margin-top:2px}
+.card .acts2{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.card a.go{font-weight:700;color:var(--lk)}
+.script,.live{margin-top:10px;border-radius:14px;padding:12px 14px;font-size:15px;white-space:pre-wrap}
+.script{background:var(--soft)}.live{border:2px solid #b8860b;background:light-dark(#fff8e6,#2b2410)}
+.script b,.live b{display:block;margin-bottom:4px}.live ul{margin:6px 0 0;padding-left:1.1em;color:var(--mute)}.live small{display:block;margin-top:6px;color:var(--mute)}
+.c-money{--c:#0d7a5f}.c-food{--c:#c25e00}.c-housing{--c:#3b5bdb}.c-youth{--c:#a61e8c}.c-help{--c:#b3261e}.c-older{--c:#7a5c00}.c-mind{--c:#6741d9}.c-health{--c:#0b7285}.c-abuse{--c:#c2255c}.c-scam{--c:#5f3dc4}.c-local{--c:#1f7a74}.c-access{--c:#1864ab}.c-skills{--c:#d9480f}
 .lab{display:block;padding:12px 16px 0;font-weight:700;font-size:15px;background:var(--bg);border-top:1px solid var(--line)}
 .priv{margin:0;padding:4px 16px 0;font-size:14px;color:var(--mute);background:var(--bg)}
-.bar{display:flex;gap:8px;padding:12px;background:var(--bg)}
-.bar textarea{flex:1;resize:none;border:2px solid var(--line);border-radius:18px;padding:11px 12px;font-size:16px;background:var(--panel);color:var(--ink);min-height:48px;max-height:140px}
+.inbar{display:flex;gap:8px;padding:12px;background:var(--bg)}
+.inbar textarea{flex:1;resize:none;border:2px solid var(--line);border-radius:18px;padding:11px 12px;font-size:16px;background:var(--panel);color:var(--ink);min-height:48px;max-height:140px}
 .tools{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 12px;background:var(--bg)}
 .ex{background:var(--bg);padding:0 12px 14px}.ex summary{cursor:pointer;font-weight:700;padding:10px 6px;min-height:44px;color:var(--hd)}
 .quick{display:flex;flex-wrap:wrap;gap:8px}
 .quick button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:15px}
-html.hc{--bg:#fff;--panel:#fff;--ink:#000;--mute:#000;--line:#000;--soft:#fff;--sky:#fff;--peach:#fff;--hd:#000;--lk:#00e;color-scheme:light}
-html.hc .tile{background:#fff!important;border:2px solid #000}html.hc .me{background:#000}html.hc .card,html.hc .msg,html.hc .act{border:2px solid #000}
+.sum{display:none;margin-top:14px}.sum.on{display:block}.sum pre{white-space:pre-wrap;font:15px/1.5 "Atkinson Hyperlegible",sans-serif;margin:8px 0}
 </style>
-<div class="winterbar wrap" id="winterbar"><p><strong>Cold weather help:</strong> warm spaces, help with heating bills, and what to do if someone is sleeping rough.</p><a class="btn sm" href="#winter" style="display:inline-flex;align-items:center;text-decoration:none">See winter help</a></div>
-<main class="chat" id="chat" aria-label="Chat">
-  <section class="tiles" id="tiles"><h2>What's on your mind?</h2><div class="grid" id="grid"></div></section>
-  <div class="log" id="log" aria-live="polite"></div>
-  <label for="inp" class="lab">Type what's happening, in any language, or tap the microphone to speak</label>
-  <p class="priv" id="privNote"><strong>Keep it private:</strong> don't type names, addresses, bank or card details. You don't need them to get help. Your message goes to an AI to find matches, and this page doesn't save your chat.</p>
-  <form class="bar" id="form">
-    <textarea id="inp" rows="1" aria-describedby="privNote" placeholder="Type your message here"></textarea>
-    <button type="button" class="btn alt" id="mic" hidden aria-label="Speak instead of typing"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-    <button class="btn" id="send">Send</button>
-  </form>
-  <div class="tools">
-    <button class="btn alt sm" id="sumBtn" type="button">Summary for an advisor</button>
-    <button class="btn alt sm" id="resetBtn" type="button">Start again</button>
+<section class="view wrap" id="v-chat" data-view="chat" aria-labelledby="chatH" hidden>
+  <button class="back" type="button" data-home>← Home</button>
+  <div class="vhead"><span class="blob tint" style="background:#d8f3e6" data-icon="chat"></span><h1 id="chatH">Tell me what's happening</h1></div>
+  <div class="chat">
+    <div class="chips" id="chips" aria-label="Quick topics"></div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <label for="inp" class="lab">Type, in any language, or tap the microphone</label>
+    <p class="priv" id="privNote">Keep it private: no names, addresses or bank details needed. This page doesn't save your chat.</p>
+    <form class="inbar" id="form">
+      <textarea id="inp" rows="1" aria-describedby="privNote" placeholder="For example: I can't pay my rent"></textarea>
+      <button type="button" class="btn alt" id="mic" hidden aria-label="Speak instead of typing"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="width:22px;height:22px"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <button class="btn" id="send">Send</button>
+    </form>
+    <div class="tools"><button class="btn alt sm" id="sumBtn" type="button">Summary for an advisor</button><button class="btn alt sm" id="resetBtn" type="button">Start again</button></div>
+    <details class="ex extra"><summary>See example messages</summary><div class="quick" id="quick"></div></details>
   </div>
-  <details class="ex"><summary>Need ideas? See example messages</summary><div class="quick" id="quick"></div></details>
-</main>
-
-<style>
-.sum{display:none}.sum.on{display:block}
-.sum pre{white-space:pre-wrap;font:15px/1.5 "Atkinson Hyperlegible",sans-serif;margin:8px 0}
-</style>
-<section class="sec wrap sum" id="sum" aria-live="polite">
-  <h3 style="font-size:19px">Show this to Citizens Advice, your council or a support worker</h3>
-  <pre id="sumText"></pre>
-  <button class="btn" id="copyBtn" type="button">Copy summary</button> <span id="copyMsg" style="color:var(--mute);font-size:14px"></span>
+  <div class="panel sum" id="sum" aria-live="polite"><h3 style="font-size:18px">Show this to Citizens Advice, your council or a support worker</h3><pre id="sumText"></pre><button class="btn" id="copyBtn" type="button">Copy summary</button> <span id="copyMsg" style="color:var(--mute);font-size:14px"></span></div>
 </section>
 
+<!-- PLAN -->
 <style>
 .plist{display:grid;gap:10px;margin:0;padding:0;list-style:none}
-.pitem{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;border:1px solid var(--line);border-left:7px solid var(--c,var(--teal));border-radius:16px;padding:12px}
-.pitem input[type=checkbox]{width:26px;height:26px;margin-top:2px;accent-color:var(--teal)}
+.pitem{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;border:1px solid var(--line);border-left:8px solid var(--c,var(--teal));border-radius:16px;padding:12px;background:var(--panel)}
+.pitem input[type=checkbox]{width:28px;height:28px;margin-top:2px;accent-color:var(--teal)}
 .pitem h3{font-size:17px}.pitem p{margin:2px 0 0;font-size:14px;color:var(--mute)}
 .pitem.done h3{text-decoration:line-through;opacity:.6}
 .pitem .x{background:none;border:0;color:var(--mute);cursor:pointer;min-width:44px;min-height:44px;font-size:22px}
-.prog{height:12px;border-radius:99px;background:var(--soft);overflow:hidden;margin:4px 0 14px}.prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .4s}
+.ring{display:flex;align-items:center;gap:14px;margin:4px 0 16px}
+.ring svg{width:76px;height:76px;flex:none}.ring b{font:900 20px Nunito,sans-serif}
 .prow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.empty{color:var(--mute);font-style:italic}
-.rem{display:none;margin-top:14px;background:var(--soft);border-radius:16px;padding:14px}
-.rem.on{display:block}.rem label{font-weight:700;display:block;margin:6px 0 4px}
+.empty{color:var(--mute)}
+.rem{display:none;margin-top:14px;background:var(--soft);border-radius:16px;padding:14px}.rem.on{display:block}
+.rem label{font-weight:700;display:block;margin:6px 0 4px}
 .rem input,.rem select,.notes2{width:100%;border:2px solid var(--line);border-radius:12px;padding:8px 10px;min-height:44px;background:var(--panel);color:var(--ink);font-size:16px}
-.notes2{min-height:80px;resize:vertical;margin-top:4px}
-.msgok{font-weight:700;margin-top:8px}
+.notes2{min-height:80px;resize:vertical;margin-top:4px}.msgok{font-weight:700;margin-top:8px}
 </style>
-<section class="sec wrap" id="plan" aria-labelledby="planh">
-  <h2 id="planh">My help plan</h2>
-  <p class="lead">Tap <strong>Save to my plan</strong> on any card. Tick things off as you go. Your plan stays on this device only.</p>
-  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
-  <p id="progText" style="margin:-6px 0 12px;font-weight:700"></p>
+<section class="view wrap" id="v-plan" data-view="plan" aria-labelledby="planH" hidden>
+  <button class="back" type="button" data-home>← Home</button>
+  <div class="vhead"><span class="blob tint" style="background:#fff1c7" data-icon="plan"></span><h1 id="planH">My help plan</h1></div>
+  <p class="lead">Save cards here and tick them off. Your plan stays on this device only.</p>
+  <div class="ring" aria-live="polite"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="32" fill="none" stroke="var(--soft)" stroke-width="10"/><circle id="ringArc" cx="40" cy="40" r="32" fill="none" stroke="var(--teal)" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 201" transform="rotate(-90 40 40)"/></svg><div><b id="progText">Nothing saved yet</b><br><span class="empty" id="progSub">Tap "Save to my plan" on any card.</span></div></div>
   <ul class="plist" id="plist"></ul>
-  <label for="planNotes" style="display:block;font-weight:700;margin-top:16px">My notes (dates, reference numbers, who I spoke to)</label>
-  <textarea class="notes2" id="planNotes" maxlength="2000" placeholder="e.g. Called Citizens Advice Tuesday, appointment Friday 10am"></textarea>
-  <div class="prow">
-    <button class="btn" id="planCopy" type="button">Copy my plan</button>
-    <a class="btn alt" id="planWa" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Send on WhatsApp</a>
-    <button class="btn alt" id="remBtn" type="button">Set a reminder</button>
-    <button class="btn alt" id="planClear" type="button">Clear plan</button>
-  </div>
+  <details class="more"><summary>Notes, reminders and sharing</summary>
+    <label for="planNotes" style="display:block;font-weight:700;margin-top:8px">My notes (dates, reference numbers, who I spoke to)</label>
+    <textarea class="notes2" id="planNotes" maxlength="2000"></textarea>
+    <div class="prow">
+      <button class="btn" id="planCopy" type="button">Copy my plan</button>
+      <a class="btn alt" id="planWa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+      <button class="btn alt" id="remBtn" type="button">Set a reminder</button>
+      <button class="btn alt" id="planClear" type="button">Clear plan</button>
+    </div>
+    <div class="rem" id="rem">
+      <label for="remWhat">Remind me to</label><select id="remWhat"></select>
+      <label for="remDate">When</label><input type="datetime-local" id="remDate">
+      <div class="prow"><button class="btn" id="remSave" type="button">Add to my calendar</button><button class="btn alt" id="remCopy" type="button">Copy reminder text</button></div>
+    </div>
+  </details>
   <div class="msgok" id="planMsg" aria-live="polite"></div>
-  <div class="rem" id="rem">
-    <label for="remWhat">Remind me to</label>
-    <select id="remWhat"></select>
-    <label for="remDate">When</label>
-    <input type="datetime-local" id="remDate">
-    <div class="prow"><button class="btn" id="remSave" type="button">Add to my calendar</button><button class="btn alt" id="remCopy" type="button">Copy reminder text</button></div>
-    <p style="font-size:14px;color:var(--mute);margin:8px 0 0">This saves a small calendar file you can open in your phone's calendar.</p>
-  </div>
 </section>
 
+<!-- MONEY CHECK -->
 <style>
-.qs{display:grid;gap:8px;margin:0;padding:0;border:0}
-.qs label{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:10px 14px;cursor:pointer;min-height:52px}
-.qs input{width:24px;height:24px;accent-color:var(--teal);flex:none}
+.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0;padding:0;border:0}
+.qs label{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;border:2px solid var(--line);border-radius:18px;padding:12px 8px;cursor:pointer;min-height:118px;background:var(--panel);font-weight:700;font-size:14px;position:relative}
+.qs label svg{width:34px;height:34px;color:var(--teal)}
+.qs input{position:absolute;opacity:0}
 .qs label:has(input:checked){border-color:var(--teal);background:var(--soft)}
-.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:16px}
-.res .card h3{font-size:18px}
-.total{margin-top:18px;font-family:Nunito,sans-serif;font-weight:900;font-size:22px;color:var(--hd)}
+.qs label:has(input:checked)::after{content:"✓";position:absolute;top:6px;right:10px;color:var(--teal);font-weight:900}
+.qs label:has(input:focus-visible){outline:3px solid var(--sun)}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:16px}
+.big{font:900 clamp(40px,9vw,60px)/1 Nunito,sans-serif;color:var(--teal)}
 </style>
-<section class="sec wrap" id="check" aria-labelledby="checkh">
-  <h2 id="checkh">Money you might be missing</h2>
-  <p class="lead">Tick what's true for you. In under a minute you'll see help that people often don't know about. Nothing is saved or sent.</p>
+<section class="view wrap" id="v-check" data-view="check" aria-labelledby="checkH" hidden>
+  <button class="back" type="button" data-home>← Home</button>
+  <div class="vhead"><span class="blob tint" style="background:#d8f3e6" data-icon="money"></span><h1 id="checkH">Money you might be missing</h1></div>
+  <p class="lead">Tap the pictures that are true for you. Nothing is saved or sent.</p>
   <fieldset class="qs" id="qs"><legend style="position:absolute;left:-9999px">Your situation</legend></fieldset>
   <div class="prow"><button class="btn" id="checkBtn" type="button">Show what I might get</button></div>
-  <div class="total" id="checkTotal" aria-live="polite"></div>
+  <div id="checkTotal" aria-live="polite" style="margin-top:16px"></div>
   <div class="res" id="checkRes"></div>
-  <p style="font-size:14px;color:var(--mute);margin:14px 0 0">This is a guide, not a decision. Councils and advisors decide who gets what. For a full check, use the free benefits calculator.</p>
+  <p class="extra" style="font-size:14px;color:var(--mute);margin:14px 0 0">This is a guide, not a decision. Councils and advisors decide who gets what.</p>
 </section>
 
+<!-- SKILLS -->
 <style>
-.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.wcard{border-radius:20px;padding:16px;background:var(--w);color:#14243a;display:flex;flex-direction:column;gap:6px}
-.wcard h3{font-size:19px}.wcard p{margin:0;font-size:15px}
-.wcard a{margin-top:auto;font-weight:700;color:#14243a}
+.route{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:0}
+.route li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;position:relative;padding-bottom:16px}
+.route li:not(:last-child)::before{content:"";position:absolute;left:30px;top:60px;bottom:0;width:4px;border-radius:4px;background:var(--line)}
+.age{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;text-align:center;font:900 15px/1.05 Nunito,sans-serif;color:#fff;background:var(--c)}
+.route h3{font-size:20px;color:var(--c)}.route p{margin:2px 0 8px;font-size:15px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills a{font-size:14px;font-weight:700;text-decoration:none;border-radius:99px;padding:6px 12px;background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);min-height:36px;display:inline-flex;align-items:center}
+.trades{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin:8px 0 12px}
+.trade{border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:18px;padding:10px 6px;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;font-weight:700;font-size:14px;text-align:center}
+.trade svg{width:34px;height:34px;color:var(--c)}
+.trade[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--panel))}
+.tpath{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:620px){.tpath{grid-template-columns:1fr}}
+.tstep{border-radius:18px;padding:14px;background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--c)}
+.tstep b{display:block;font:900 15px Nunito,sans-serif;color:var(--c)}.tstep p{margin:4px 0 8px;font-size:15px}
+.note{margin-top:14px;display:flex;gap:10px;background:var(--soft);border-radius:18px;padding:12px 14px;font-size:15px}
+.note svg{width:26px;height:26px;flex:none;color:var(--teal)}
 </style>
-<section class="sec wrap" id="winter" aria-labelledby="winterh">
-  <h2 id="winterh">Winter and Christmas help</h2>
-  <p class="lead">Cold homes, high bills and closed services over Christmas can hit hard. Here's where to turn.</p>
+<section class="view wrap" id="v-skills" data-view="skills" aria-labelledby="skillsH" hidden>
+  <button class="back" type="button" data-home>← Home</button>
+  <div class="vhead"><span class="blob tint" style="background:#ffe3cc" data-icon="tools"></span><h1 id="skillsH">Learn a trade or skill</h1></div>
+  <p class="lead">From building and electrics to coding and cooking. Most of these are free. Find your age, then pick a trade.</p>
+  <div class="panel"><h2 style="font-size:21px;margin-bottom:12px">Your route, by age</h2><ol class="route" id="route"></ol></div>
+  <div class="panel" style="margin-top:14px"><h2 style="font-size:21px">Pick a trade</h2><p class="extra" style="margin:4px 0 0;color:var(--mute);font-size:15px">See how to start at home, at 16 and at 19 or older.</p>
+    <div class="trades" id="trades" role="group" aria-label="Trades"></div>
+    <div class="tpath" id="tpath" aria-live="polite"></div>
+  </div>
+  <div class="note"><span data-icon="access"></span><div><strong>Disabled, neurodivergent or have an EHC plan?</strong> You can start a foundation apprenticeship up to age 24 with an EHC plan. Once you have a job, Access to Work can pay for support like a job coach or special equipment. <a href="#access" style="font-weight:700;color:var(--lk)">More support</a></div></div>
+</section>
+
+<!-- WHO HELPS -->
+<style>
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:620px){.who{grid-template-columns:1fr}}
+.wcol{border-radius:22px;padding:16px;background:var(--panel);border:1px solid var(--line);border-top:10px solid var(--c);display:flex;flex-direction:column;gap:8px}
+.wtop{display:flex;align-items:center;gap:12px}
+.wtop .blob{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);flex:none}
+.wtop .blob svg{width:30px;height:30px}
+.wtop h2{font-size:20px}.wtop span{font-size:14px;color:var(--mute)}
+.wcol ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.wcol li a{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:center;text-decoration:none;border-radius:14px;padding:8px 10px;background:color-mix(in srgb,var(--c) 8%,transparent);min-height:48px}
+.wcol li svg{width:22px;height:22px;color:var(--c)}
+.wcol li small{display:block;color:var(--mute);font-size:13px}
+.flow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin:4px 0 16px;font-weight:700;font-size:14px;text-align:center}
+.flow span{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:8px 10px}
+.flow i{font-style:normal;color:var(--mute)}
+</style>
+<section class="view wrap" id="v-who" data-view="who" aria-labelledby="whoH" hidden>
+  <button class="back" type="button" data-home>← Home</button>
+  <div class="vhead"><span class="blob tint" style="background:#dde6ff" data-icon="gov"></span><h1 id="whoH">Who helps, and how</h1></div>
+  <p class="lead">Help comes from four places. Tap any item to see what it does.</p>
+  <div class="flow" aria-label="How money for help flows"><span>UK Government</span><i>funds →</i><span>Mayor and councils</span><i>work with →</i><span>Charities</span><i>+</i><span>Companies</span><i>→</i><span>You</span></div>
+  <div class="who" id="who"></div>
+</section>
+
+<!-- ACCESS -->
+<section class="view wrap" id="v-access" data-view="access" aria-labelledby="accessH" hidden>
+  <button class="back" type="button" data-home>← Home</button>
+  <div class="vhead"><span class="blob tint" style="background:#dbeafe" data-icon="access"></span><h1 id="accessH">Disability, neurodiversity and mental health</h1></div>
+  <p class="lead">Support for disabled people, autistic people, people with ADHD, dyslexia or a mental health condition, and their families.</p>
+  <div class="note" style="margin:0 0 14px"><span data-icon="eye"></span><div><strong>This page can change to suit you.</strong> Tap <b>Make it easier</b> at the top for Easy Read, calm colours, dyslexia-friendly spacing, bigger text or read aloud.</div></div>
+  <div class="cards" id="accessCards"></div>
+</section>
+
+<!-- WINTER -->
+<style>
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.wcard{border-radius:20px;padding:16px;background:var(--w);color:#14243a;display:flex;flex-direction:column;gap:6px}
+.wcard .wi{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.7);display:grid;place-items:center}.wcard .wi svg{width:28px;height:28px}
+.wcard h3{font-size:19px}.wcard p{margin:0;font-size:15px}.wcard a{margin-top:auto;font-weight:700;color:#14243a}
+</style>
+<section class="view wrap" id="v-winter" data-view="winter" aria-labelledby="winterH" hidden>
+  <button class="back" type="button" data-home>← Home</button>
+  <div class="vhead"><span class="blob tint" style="background:#e4f0ff" data-icon="cold"></span><h1 id="winterH">Winter and Christmas help</h1></div>
   <div class="wgrid" id="wgrid"></div>
 </section>
 
+<!-- FREE FUN -->
 <style>
-.kids{background:linear-gradient(160deg,light-dark(#fff6d6,#2b2410),light-dark(#ffe6f3,#2a1624))}
 .bored{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:72px;border:0;border-radius:24px;background:#ffbf47;color:#3a2600;font:900 clamp(22px,5vw,28px) Nunito,sans-serif;cursor:pointer;box-shadow:0 6px 0 #d9962a}
 .bored:active{transform:translateY(4px);box-shadow:0 2px 0 #d9962a}
-.idea{display:none;margin-top:16px;background:var(--panel);border-radius:22px;padding:18px;border:3px solid #ffbf47}
-.idea.on{display:block;animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.94);opacity:0}}
-.idea .k{font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--soft)}
-.idea h3{font-size:24px;margin:8px 0 6px}.idea p{margin:0 0 12px}
+.idea{display:none;margin-top:16px;background:var(--panel);border-radius:22px;padding:18px;border:3px solid #ffbf47}.idea.on{display:block}
+.idea .k{font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--soft)}.idea h3{font-size:24px;margin:8px 0 6px}.idea p{margin:0 0 12px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 10px}
 .chip{border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:44px;font-weight:700;cursor:pointer;font-size:15px}
 .chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
@@ -265,97 +364,96 @@ html.hc .tile{background:#fff!important;border:2px solid #000}html.hc .me{backgr
 .act{background:var(--panel);border-radius:20px;padding:14px 16px;border:1px solid var(--line);border-top:8px solid var(--a);display:flex;flex-direction:column;gap:6px}
 .act h3{font-size:19px}.act p{margin:0;font-size:15px}
 .badges{display:flex;flex-wrap:wrap;gap:6px}.badges span{font-size:13px;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--soft)}
-.badges .free{background:#d8f3e6;color:#0b5a3a}
-.act a{margin-top:auto;font-weight:700;color:var(--lk)}
+.badges .free{background:#d8f3e6;color:#0b5a3a}.act a{margin-top:auto;font-weight:700;color:var(--lk)}
 </style>
-<section class="sec wrap kids" id="free" aria-labelledby="kidsh">
-  <h2 id="kidsh">Free things to do</h2>
-  <p class="lead" style="color:var(--ink)">No money? No problem. Fun, new skills and places to go across London, all free or nearly free.</p>
+<section class="view wrap" id="v-free" data-view="free" aria-labelledby="freeH" hidden>
+  <button class="back" type="button" data-home>← Home</button>
+  <div class="vhead"><span class="blob tint" style="background:#ffdff4" data-icon="star"></span><h1 id="freeH">Free things to do</h1></div>
   <button class="bored" id="boredBtn" type="button">I'm bored! Give me an idea</button>
-  <div class="idea" id="idea" aria-live="polite">
-    <span class="k" id="ideaK"></span><h3 id="ideaT"></h3><p id="ideaP"></p>
-    <div class="prow" style="margin:0;align-items:center"><button class="btn" id="doneBtn" type="button">I did it!</button><button class="btn alt" id="againBtn" type="button">Another idea</button><span id="streak" style="font-weight:700;color:var(--mute)"></span></div>
-  </div>
-  <div class="filters" role="group" aria-label="Filter activities"><span id="chips" style="display:contents"></span>
+  <div class="idea" id="idea" aria-live="polite"><span class="k" id="ideaK"></span><h3 id="ideaT"></h3><p id="ideaP"></p>
+    <div class="prow" style="margin:0;align-items:center"><button class="btn" id="doneBtn" type="button">I did it!</button><button class="btn alt" id="againBtn" type="button">Another idea</button><span id="streak" style="font-weight:700;color:var(--mute)"></span></div></div>
+  <div class="filters" role="group" aria-label="Filter activities"><span id="fchips" style="display:contents"></span>
     <label for="ageSel" style="position:absolute;left:-9999px">Age</label>
-    <select id="ageSel"><option value="">Any age</option><option value="5">Under 8</option><option value="10">8 to 12</option><option value="14">13 to 16</option><option value="18">17 to 19</option></select>
-  </div>
+    <select id="ageSel"><option value="">Any age</option><option value="5">Under 8</option><option value="10">8 to 12</option><option value="14">13 to 16</option><option value="18">17 to 19</option></select></div>
   <div class="acts" id="acts"></div>
 </section>
 
+<!-- WORDS -->
 <style>
-.gsearch{width:100%;border:2px solid var(--line);border-radius:16px;padding:10px 14px;min-height:48px;background:var(--bg);color:var(--ink);font-size:16px;margin-bottom:12px}
-.gl{display:grid;gap:8px}
-.gl details{border:1px solid var(--line);border-radius:14px;padding:0 14px}
-.gl summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center}
-.gl p{margin:0 0 12px}
+.gsearch{width:100%;border:2px solid var(--line);border-radius:16px;padding:10px 14px;min-height:48px;background:var(--panel);color:var(--ink);font-size:16px;margin-bottom:12px}
+.gl{display:grid;gap:8px}.gl details{border:1px solid var(--line);border-radius:14px;padding:0 14px;background:var(--panel)}
+.gl summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center}.gl p{margin:0 0 12px}
 </style>
-<section class="sec wrap" id="words" aria-labelledby="wordsh">
-  <h2 id="wordsh">Jargon buster</h2>
-  <p class="lead">Letters and forms use confusing words. Search for one to see what it means in plain English.</p>
+<section class="view wrap" id="v-words" data-view="words" aria-labelledby="wordsH" hidden>
+  <button class="back" type="button" data-home>← Home</button>
+  <div class="vhead"><span class="blob tint" style="background:#ece3ff" data-icon="book"></span><h1 id="wordsH">Jargon buster</h1></div>
   <label for="gq" style="position:absolute;left:-9999px">Search words</label>
-  <input class="gsearch" id="gq" type="search" placeholder="Try: UC, PIP, referral, CAMHS">
+  <input class="gsearch" id="gq" type="search" placeholder="Try: UC, PIP, referral, EHC plan">
   <div class="gl" id="gl"></div>
 </section>
 
+<!-- GIVE + FEEDBACK -->
 <style>
-.give{background:linear-gradient(160deg,light-dark(#e6f6ef,#12271f),light-dark(#e9f1ff,#141f33))}
-</style>
-<section class="sec wrap give" id="give" aria-labelledby="giveh">
-  <h2 id="giveh">I want to help others</h2>
-  <p class="lead" style="color:var(--ink)">Doing OK this winter? Here are simple ways to help Londoners who aren't.</p>
-  <div class="acts" id="giveGrid"></div>
-</section>
-
-<style>
-.rate{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;border:0;padding:0}
-.rate legend{font-weight:700;margin-bottom:8px}.rate label{cursor:pointer}.rate input{position:absolute;opacity:0}
+.rate{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;border:0;padding:0}.rate legend{font-weight:700;margin-bottom:8px}.rate label{cursor:pointer}.rate input{position:absolute;opacity:0}
 .rate span{display:inline-block;border:2px solid var(--line);border-radius:99px;padding:8px 14px;min-height:44px;font-weight:700}
 .rate input:checked+span{background:var(--teal);color:#fff;border-color:var(--teal)}.rate input:focus-visible+span{outline:3px solid var(--sun)}
 .fbf label.f{display:block;font-weight:700;margin:12px 0 6px}
 .fbf textarea,.fbf select,.fbf input[type=text]{width:100%;border:2px solid var(--line);border-radius:16px;padding:10px 12px;font-size:16px;background:var(--bg);color:var(--ink)}
-.fbf textarea{min-height:84px;resize:vertical}
+.fbf textarea{min-height:80px;resize:vertical}
 </style>
-<section class="sec wrap" aria-labelledby="fbh">
-  <h2 id="fbh">Help me make this better</h2>
-  <p class="lead">This is an early prototype. Please don't include private details like addresses or health information.</p>
-  <form id="fbForm" class="fbf">
-    <fieldset class="rate"><legend>How helpful was it?</legend>
-      <label><input type="radio" name="r" value="1"><span>Not helpful</span></label>
-      <label><input type="radio" name="r" value="2"><span>A little</span></label>
-      <label><input type="radio" name="r" value="3"><span>Helpful</span></label>
-      <label><input type="radio" name="r" value="4"><span>Very helpful</span></label>
-    </fieldset>
-    <label class="f" for="fbGood">What worked well?</label><textarea id="fbGood" maxlength="1000"></textarea>
-    <label class="f" for="fbBetter">What should I improve or add?</label><textarea id="fbBetter" maxlength="1500"></textarea>
-    <label class="f" for="fbWho">I am a...</label>
-    <select id="fbWho"><option value="">Prefer not to say</option><option>Resident</option><option>Young person</option><option>Parent or carer</option><option>Older person</option><option>Council, NHS or charity worker</option><option>Tech, business or investor</option><option>Other</option></select>
-    <label class="f" for="fbContact">Name or email, if you'd like Mosope to reply (optional)</label>
-    <input type="text" id="fbContact" maxlength="200" autocomplete="email">
-    <div style="margin-top:16px"><button class="btn" id="fbSend">Send feedback</button></div>
-    <div class="msgok" id="fbMsg" aria-live="polite"></div>
-  </form>
+<section class="view wrap" id="v-give" data-view="give" aria-labelledby="giveH" hidden>
+  <button class="back" type="button" data-home>← Home</button>
+  <div class="vhead"><span class="blob tint" style="background:#e2f5d6" data-icon="heart"></span><h1 id="giveH">Help others, and tell me what you think</h1></div>
+  <div class="acts" id="giveGrid"></div>
+  <div class="panel" style="margin-top:18px">
+    <h2 style="font-size:21px">Help me make this better</h2>
+    <form id="fbForm" class="fbf" style="margin-top:10px">
+      <fieldset class="rate"><legend>How helpful was it?</legend>
+        <label><input type="radio" name="r" value="1"><span>Not helpful</span></label><label><input type="radio" name="r" value="2"><span>A little</span></label><label><input type="radio" name="r" value="3"><span>Helpful</span></label><label><input type="radio" name="r" value="4"><span>Very helpful</span></label>
+      </fieldset>
+      <label class="f" for="fbBetter">What should I improve or add?</label><textarea id="fbBetter" maxlength="1500"></textarea>
+      <label class="f" for="fbWho">I am a...</label>
+      <select id="fbWho"><option value="">Prefer not to say</option><option>Resident</option><option>Young person</option><option>Parent or carer</option><option>Disabled or neurodivergent person</option><option>Older person</option><option>Council, NHS or charity worker</option><option>Other</option></select>
+      <label class="f" for="fbContact">Name or email, if you'd like Mosope to reply (optional)</label><input type="text" id="fbContact" maxlength="200" autocomplete="email">
+      <div style="margin-top:14px"><button class="btn" id="fbSend">Send feedback</button></div>
+      <div class="msgok" id="fbMsg" aria-live="polite"></div>
+    </form>
+  </div>
 </section>
 
+</main>
+
 <style>
-.foot{padding:30px max(5vw,16px) 50px;font-size:14px;color:var(--mute)}
-.foot h2{font-size:22px;color:var(--ink);margin-bottom:8px}
+.foot{padding:28px 0 20px;font-size:14px;color:var(--mute)}
+.foot h2{font-size:18px;color:var(--ink);margin-bottom:6px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.tabs a,.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;text-decoration:none;color:var(--mute);background:none;border:0;cursor:pointer;min-height:52px;justify-content:center;position:relative}
+.tabs svg{width:24px;height:24px}.tabs [aria-current=page]{color:var(--teal)}
+.tabs .n{position:absolute;top:2px;left:calc(50% + 6px);background:var(--sun);color:#3a2600;border-radius:99px;font-size:11px;padding:0 6px}
+.breathe{position:fixed;inset:0;background:color-mix(in srgb,var(--sky) 95%,transparent);display:none;place-items:center;z-index:60;padding:20px}
+.breathe.on{display:grid}.bbox{text-align:center;display:grid;justify-items:center;gap:18px}
+.ball{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#bfeee5,#1f7a74);transform:scale(.6);transition:transform 4s ease-in-out}.ball.in{transform:scale(1.5)}
+.bword{font:900 clamp(26px,6vw,36px) Nunito,sans-serif;color:var(--hd)}
+@keyframes bob{50%{transform:translateY(-5px)}}.bob{animation:bob 4s ease-in-out infinite}
+@keyframes wave{to{transform:translateX(-60px)}}.wv{animation:wave 6s linear infinite}
 </style>
 <footer class="foot"><div class="wrap">
   <h2>How it keeps you safe</h2>
-  <p>Your chat is not saved. Your plan and borough are kept only on this device, and Quick exit (or pressing Esc twice) clears them from the screen. The tool says "you may be able to get", never "you will get": councils and advisors decide. Urgent situations always point to a human first.</p>
-  <p>Sources: gov.uk, nhs.uk, tfl.gov.uk, ofcom.org.uk, london.gov.uk, onsideyouthzones.org, parkrun.org.uk, codeclub.org, good-thinking.uk, thestreetlink.org.uk. Details checked 19 December 2026.</p>
+  <p>Your chat is not saved. Your plan and settings stay on this device only. Quick exit, or pressing Esc twice, clears the screen. The tool says "you may be able to get", never "you will get": councils and advisors decide. Urgent situations always point to a person first.</p>
+  <p>Prototype by Mosope Dada. Details checked 19 December 2026; please check times before you travel. Sources: gov.uk, nhs.uk, tfl.gov.uk, london.gov.uk, ofcom.org.uk, scope.org.uk, kingstrust.org.uk, citizensadvice.org.uk.</p>
 </div></footer>
 
-<style>
-.breathe{position:fixed;inset:0;background:color-mix(in srgb,var(--sky) 94%,transparent);display:none;place-items:center;z-index:40;padding:20px}
-.breathe.on{display:grid}.bbox{text-align:center;display:grid;justify-items:center;gap:18px}
-.ball{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#bfeee5,#1f7a74);transform:scale(.6);transition:transform 4s ease-in-out}
-.ball.in{transform:scale(1.5)}.bword{font:900 clamp(26px,6vw,36px) Nunito,sans-serif;color:var(--hd)}
-</style>
+<nav class="tabs" aria-label="Main">
+  <a href="#home" data-tab="home"><span data-icon="home"></span>Home</a>
+  <a href="#chat" data-tab="chat"><span data-icon="chat"></span>Talk</a>
+  <a href="#plan" data-tab="plan"><span data-icon="plan"></span>My plan<span class="n" id="planCount" hidden>0</span></a>
+  <a href="#skills" data-tab="skills"><span data-icon="tools"></span>Skills</a>
+  <button type="button" id="tabEasier"><span data-icon="eye"></span>Easier</button>
+</nav>
+
 <div class="breathe" id="breathe" role="dialog" aria-modal="true" aria-label="Breathing exercise">
   <div class="bbox"><div class="ball" id="ball"></div><div class="bword" id="bword">Breathe in</div>
-  <p style="margin:0;max-width:22em">Follow the circle. In for 4, out for 4. Help is here when you're ready.</p>
+  <p style="margin:0;max-width:22em">Follow the circle. In for 4, out for 4. There's no rush.</p>
   <button class="btn" id="bclose" type="button">I'm ready</button></div>
 </div>
 
@@ -424,58 +522,133 @@ const D=[
 {id:"spam_report",cat:"scam",name:"Report scam texts and emails",for:"Anyone who gets a suspicious text or email",what:"Forward scam texts to 7726 (free). Forward scam emails to report@phishing.gov.uk.",link:"https://www.gov.uk/report-suspicious-emails-websites-phishing"},
 {id:"ca_consumer",cat:"scam",name:"Citizens Advice consumer helpline",for:"Anyone who thinks they've been scammed",what:"Free advice on scams and your consumer rights.",phone:"0808 223 1133",link:"https://www.citizensadvice.org.uk/consumer/scams/"},
 {id:"online_safety",cat:"scam",name:"Staying safe online and with AI",for:"Everyone",what:"Pause before you act. Use 2-step verification. If a voice or video call asks for money urgently, it could be a deepfake: hang up and call back on a number you know. Never type bank details into AI tools or free apps.",link:"https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online"},
-{id:"emergency",cat:"help",name:"Urgent help now",for:"If you or someone else is in danger",what:"Call 999 in an emergency. Mental health crisis: 111 option 2. Samaritans, any time: 116 123. Childline for under 19s: 0800 1111.",phone:"999 / 111 option 2 / 116 123 / 0800 1111"}
+{id:"emergency",cat:"help",name:"Urgent help now",for:"If you or someone else is in danger",what:"Call 999 in an emergency. Mental health crisis: 111 option 2. Samaritans, any time: 116 123. Childline for under 19s: 0800 1111.",phone:"999 / 111 option 2 / 116 123 / 0800 1111"},
+{id:"scope",cat:"access",name:"Scope disability helpline",for:"Disabled people and their families",what:"Free, independent advice on benefits, energy bills, grants, work and more. Video calls with a BSL interpreter, and interpreters for other languages.",phone:"0808 800 3333",link:"https://www.scope.org.uk/helpline"},
+{id:"access_to_work",cat:"access",name:"Access to Work",for:"People with a disability or physical or mental health condition who are working or about to start",what:"A government grant that pays for support at work, like special equipment, software, a job coach, a BSL interpreter or travel help. You don't pay it back.",phone:"0800 121 7479 (Relay UK: 18001 then 0800 121 7479)",link:"https://www.gov.uk/access-to-work"},
+{id:"autism",cat:"access",name:"National Autistic Society",for:"Autistic people of all ages, and their families",what:"Information, a helpline and a directory of local autism services and support groups.",link:"https://www.autism.org.uk"},
+{id:"adhd",cat:"access",name:"ADHD Foundation",for:"People with ADHD, autism, dyslexia and other neurodivergent conditions, and their families",what:"The neurodiversity charity: information, guides and support for children and adults.",link:"https://www.adhdfoundation.org.uk"},
+{id:"youngminds",cat:"mind",name:"YoungMinds",for:"Young people and parents worried about a young person's mental health",what:"Practical advice and tips for young people, and support for parents and carers.",link:"https://www.youngminds.org.uk"},
+{id:"blue_badge",cat:"access",name:"Blue Badge parking",for:"People with a disability or health condition that affects how they get around",what:"Lets you park closer to where you need to go. Apply through your council.",link:"https://www.gov.uk/apply-blue-badge"},
+{id:"railcard",cat:"access",name:"Disabled Persons Railcard",for:"People with a disability that makes travelling by train difficult",what:"A third off most rail fares for you and an adult travelling with you.",link:"https://www.disabledpersons-railcard.co.uk"},
+{id:"dfg",cat:"access",name:"Disabled Facilities Grant",for:"Disabled people who need changes to their home",what:"Money from your council for adaptations like ramps, stairlifts or an accessible bathroom.",link:"https://www.gov.uk/disabled-facilities-grants"},
+{id:"energy_funds",cat:"money",name:"Energy supplier hardship funds",for:"Anyone behind on gas or electricity bills",what:"Most big suppliers have grant funds for customers in energy debt. The British Gas Energy Trust is open to customers of any supplier. You may need debt advice first.",link:"https://www.britishgasenergytrust.org.uk"},
+{id:"foundation_app",cat:"skills",name:"Foundation apprenticeships",for:"Anyone aged 16 to 21, or 22 to 24 with an EHC plan, a care leaver, or in or leaving prison",what:"Entry-level paid jobs with training. No qualifications needed. Areas include construction, engineering, health and care, digital and hospitality.",link:"https://www.findapprenticeship.service.gov.uk"},
+{id:"tlevels",cat:"skills",name:"T Levels",for:"16 to 19 year olds",what:"Two-year courses equal to 3 A levels, with a long industry placement. Free at college for under 19s.",link:"https://www.tlevels.gov.uk"},
+{id:"kings_trust",cat:"skills",name:"The King's Trust",for:"Young people aged 16 to 30",what:"Free courses, mentoring and funding to build confidence, get into work or start a business.",phone:"0800 842 842",link:"https://www.kingstrust.org.uk"},
+{id:"bootcamps",cat:"skills",name:"Skills Bootcamps for Londoners",for:"Londoners aged 19 and over, working or not",what:"Free, short training courses in in-demand skills, made with employers.",link:"https://www.london.gov.uk/skills-bootcamps"},
+{id:"fcfj",cat:"skills",name:"Free courses for jobs",for:"Adults 19+ earning below £25,750 or unemployed",what:"A free qualification, including level 2 courses in construction, engineering and manufacturing.",link:"https://www.gov.uk/free-courses-for-jobs"},
+{id:"jobs_guarantee",cat:"skills",name:"Jobs Guarantee",for:"18 to 24 year olds on Universal Credit who have been looking for work for 18 months",what:"A paid, 6-month job for 25 hours a week. Ask your Jobcentre work coach.",link:"https://www.gov.uk/contact-jobcentre-plus"},
+{id:"lifeskills",cat:"skills",name:"Barclays LifeSkills",for:"Young people and adults",what:"Free lessons on work and money skills, a CV builder and virtual work experience.",link:"https://barclayslifeskills.com"}
 ];
 const byId=Object.fromEntries(D.map(d=>[d.id,d]));
-const CAT={money:"Money and bills",food:"Food",housing:"Housing",youth:"Young people",older:"Older people and carers",mind:"Mental health",health:"Health",help:"Talk to someone",abuse:"Safety and abuse",scam:"Scams and online safety",local:"Your council"};
+const CAT={money:"Money and bills",food:"Food",housing:"Housing",youth:"Young people",older:"Older people and carers",mind:"Mental health",health:"Health",help:"Talk to someone",abuse:"Safety",scam:"Scams and online safety",local:"Your council",access:"Disability and conditions",skills:"Skills and jobs"};
 const $=i=>document.getElementById(i);
 function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
-/* borough */
-const boroSel=$('boroSel');let borough=store.get('lhf2-boro','');
-BOROUGHS.forEach(([n])=>{const o=el('option','',n);o.value=n;boroSel.appendChild(o)});
-boroSel.value=borough;
-boroSel.onchange=()=>{borough=boroSel.value;store.set('lhf2-boro',borough);if(borough)say('bot',`Got it, you're in ${borough}. I'll point you to ${borough} Council's own help where it fits.`)};
-function councilCard(){const b=BOROUGHS.find(x=>x[0]===borough);if(!b)return null;return{id:'my_council',cat:'local',name:`${b[0]} Council`,for:`People living in ${b[0]}`,what:`Your council's own help: crisis payments, council tax support, housing, warm spaces and holiday clubs. On their website, search for what you need, such as "cost of living" or "warm spaces".`,link:'https://www.'+b[1]}}
-byId.my_council={get name(){const c=councilCard();return c?c.name:'Your council'}};
+/* ---------- icons ---------- */
+const P={
+home:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>',
+chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+plan:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9l1.5 1.5L13 8M9 15h6"/>',
+tools:'<path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3z"/><path d="M5 3l3 3-2 2-3-3"/>',
+eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+money:'<circle cx="12" cy="12" r="8"/><path d="M14.5 9a2.5 2.5 0 0 0-5 0c0 3 5 2 5 5a2.5 2.5 0 0 1-5 0M12 5.5v2M12 16.5v2"/>',
+food:'<path d="M5 11h14l-1.5 8h-11z"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+cold:'<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/>',
+mind:'<circle cx="12" cy="12" r="8"/><path d="M9 10h.01M15 10h.01M9 15q3 2 6 0"/>',
+health:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+star:'<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>',
+older:'<circle cx="12" cy="7" r="3"/><path d="M8 21v-5a4 4 0 0 1 8 0v5"/>',
+shield:'<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/>',
+lock:'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+gov:'<path d="M3 10h18L12 4zM5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/>',
+city:'<path d="M3 21V9l6-3v15M9 21V4l6 3v14M15 21v-8l6-2v10M3 21h18"/>',
+heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+building:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2M10 21v-3h4v3"/>',
+brick:'<path d="M3 6h18v4H3zM3 14h18v4H3zM9 6v4M15 10v4M7 14v4M15 14v4"/>',
+plug:'<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/>',
+care:'<path d="M12 21s-7-4-7-9a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5-7 9-7 9z"/><path d="M12 10v5M9.5 12.5h5"/>',
+code:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/>',
+chef:'<path d="M6 14a4 4 0 1 1 2-7.5A4 4 0 0 1 16 6a4 4 0 1 1 2 8v6H6z"/><path d="M6 17h12"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
+book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
+bus:'<rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3"/>',
+phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+pin:'<path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+bag:'<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+who:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M14 20a4 4 0 0 1 7 0"/>',
+access:'<circle cx="12" cy="4.5" r="2"/><path d="M5 8h14M12 8v6M9 21l3-7 3 7"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+scissors:'<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5 20 18M8.5 15.5 20 6"/>'};
+const svg=(k,cls)=>`<svg class="${cls||''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]||P.info}</svg>`;
+document.querySelectorAll('[data-icon]').forEach(s=>{s.innerHTML=svg(s.dataset.icon)});
+const CATICON={money:'money',food:'food',housing:'home',youth:'star',older:'older',mind:'mind',health:'health',help:'phone',abuse:'shield',scam:'lock',local:'city',access:'access',skills:'tools'};
 
-/* plan */
-let plan=store.get('lhf2-plan',[]);
-const planNotes=$('planNotes');planNotes.value=store.get('lhf2-notes','');
-planNotes.oninput=()=>store.set('lhf2-notes',planNotes.value);
+/* ---------- comfort modes ---------- */
+const MODES=[["easy","Easy Read","Fewer words, bigger text"],["calm","Calm mode","Softer colours, no movement"],["dys","Dyslexia-friendly","More space between letters"],["big","Bigger text","Everything larger"],["hc","High contrast","Black on white"],["read","Read aloud","Reads replies and pages"]];
+let prefs=store.get('lhf3-prefs',{});
+const optsBox=$('opts');
+function applyMode(k,on){if(k==='read'){readOn=on;if(on)speak(document.querySelector('.view:not([hidden]) h1')?.textContent||'');else stopSpeak();return}document.documentElement.classList.toggle(k,on);if(k==='easy')simple=on}
+MODES.forEach(([k,t,s])=>{const b=el('button','opt');b.type='button';b.setAttribute('aria-pressed',!!prefs[k]);b.append(el('b','',t),el('span','',s));b.onclick=()=>{prefs[k]=!prefs[k];b.setAttribute('aria-pressed',prefs[k]);store.set('lhf3-prefs',prefs);applyMode(k,prefs[k])};optsBox.appendChild(b)});
+const toggleEasier=()=>{const on=!$('easier').classList.contains('on');$('easier').classList.toggle('on',on);$('easierBtn').setAttribute('aria-expanded',on);if(on){$('easier').scrollIntoView({behavior:'smooth',block:'nearest'});optsBox.querySelector('.opt').focus()}};
+$('easierBtn').onclick=toggleEasier;$('tabEasier').onclick=()=>{window.scrollTo(0,0);if(!$('easier').classList.contains('on'))toggleEasier()};
+
+/* ---------- read aloud ---------- */
+let readOn=false,tts=null;
+function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}if(tts)tts.stop?.()}
+function speak(t){if(!readOn||!t)return;t=t.slice(0,1800);if(tts){tts.speak(t).catch(()=>{});return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- borough ---------- */
+const boroSel=$('boroSel');let borough=store.get('lhf2-boro','');
+BOROUGHS.forEach(([n])=>{const o=el('option','',n);o.value=n;boroSel.appendChild(o)});boroSel.value=borough;
+function councilCard(){const b=BOROUGHS.find(x=>x[0]===borough);if(!b)return null;return{id:'my_council',cat:'local',name:`${b[0]} Council`,for:`People living in ${b[0]}`,what:`Your council's own help: crisis payments, council tax support, housing, warm spaces and holiday clubs. Search their website for what you need.`,link:'https://www.'+b[1]}}
 function svc(id){return id==='my_council'?councilCard():byId[id]}
-function inPlan(id){return plan.some(p=>p.id===id)}
+
+/* ---------- routing: one thing at a time ---------- */
+const VIEWS=['home','chat','plan','check','skills','who','access','winter','free','words','give'];
+function show(){let v=(location.hash||'#home').slice(1);if(!VIEWS.includes(v))v='home';
+  document.querySelectorAll('.view').forEach(s=>s.hidden=s.dataset.view!==v);
+  document.querySelectorAll('.tabs [data-tab]').forEach(a=>{if(a.dataset.tab===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  window.scrollTo(0,0);const h=document.querySelector(`#v-${v} h1`);if(h){h.tabIndex=-1;h.focus({preventScroll:true});speak(h.textContent)}}
+addEventListener('hashchange',show);
+document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{location.hash='#home'});
+
+/* ---------- plan ---------- */
+let plan=store.get('lhf2-plan',[]);
+const planNotes=$('planNotes');planNotes.value=store.get('lhf2-notes','');planNotes.oninput=()=>store.set('lhf2-notes',planNotes.value);
+const inPlan=id=>plan.some(p=>p.id===id);
 function togglePlan(id){if(inPlan(id))plan=plan.filter(p=>p.id!==id);else plan.push({id,done:false,at:Date.now()});store.set('lhf2-plan',plan);drawPlan();document.querySelectorAll(`[data-save="${id}"]`).forEach(b=>{b.setAttribute('aria-pressed',inPlan(id));b.textContent=inPlan(id)?'Saved':'Save to my plan'})}
-function planText(){const lines=plan.map(p=>{const s=svc(p.id);if(!s)return'';return`${p.done?'[x]':'[ ]'} ${s.name}${s.phone?' | '+s.phone:''}${s.link?' | '+s.link:''}`}).filter(Boolean);return`My help plan${borough?' ('+borough+')':''}\n${lines.join('\n')||'(empty)'}${planNotes.value.trim()?'\n\nNotes:\n'+planNotes.value.trim():''}\n\nMade with London Help Finder`}
-function drawPlan(){
-  const ul=$('plist');ul.innerHTML='';plan=plan.filter(p=>svc(p.id));
-  $('planCount').textContent=plan.length;
-  if(!plan.length)ul.appendChild(el('li','empty','Nothing saved yet. Ask for help in the chat, or use the Money check, then tap "Save to my plan".'));
+function planText(){return`My help plan${borough?' ('+borough+')':''}\n${plan.map(p=>{const s=svc(p.id);return s?`${p.done?'[x]':'[ ]'} ${s.name}${s.phone?' | '+s.phone:''}${s.link?' | '+s.link:''}`:''}).filter(Boolean).join('\n')||'(empty)'}${planNotes.value.trim()?'\n\nNotes:\n'+planNotes.value.trim():''}\n\nMade with London Help Finder`}
+function drawPlan(){const ul=$('plist');ul.innerHTML='';plan=plan.filter(p=>svc(p.id));
+  const pc=$('planCount');pc.textContent=plan.length;pc.hidden=!plan.length;
   plan.forEach(p=>{const s=svc(p.id);const li=el('li','pitem c-'+s.cat+(p.done?' done':''));
     const cb=el('input');cb.type='checkbox';cb.checked=p.done;cb.setAttribute('aria-label','Done: '+s.name);cb.onchange=()=>{p.done=cb.checked;store.set('lhf2-plan',plan);drawPlan()};
-    const mid=el('div');mid.appendChild(el('h3','',s.name));mid.appendChild(el('p','',[s.phone,s.link&&s.link.replace('https://','')].filter(Boolean).join(' · ')));
+    const mid=el('div');mid.appendChild(el('h3','',s.name));if(s.phone)mid.appendChild(el('p','',s.phone));
     if(s.link){const a=el('a','','Open website');a.href=s.link;a.target='_blank';a.rel='noopener';a.style.cssText='font-weight:700;font-size:14px;color:var(--lk)';mid.appendChild(a)}
-    const x=el('button','x','×');x.type='button';x.setAttribute('aria-label','Remove '+s.name);x.onclick=()=>togglePlan(p.id);
-    li.append(cb,mid,x);ul.appendChild(li)});
-  const n=plan.filter(p=>p.done).length;$('progBar').style.width=plan.length?(n/plan.length*100)+'%':'0';
-  $('progText').textContent=plan.length?(n===plan.length?`All ${n} done. Well done, that took courage.`:`${n} of ${plan.length} done`):'';
+    const x=el('button','x','×');x.type='button';x.setAttribute('aria-label','Remove '+s.name);x.onclick=()=>togglePlan(p.id);li.append(cb,mid,x);ul.appendChild(li)});
+  const n=plan.filter(p=>p.done).length,f=plan.length?n/plan.length:0;$('ringArc').setAttribute('stroke-dasharray',`${(f*201).toFixed(1)} 201`);
+  $('progText').textContent=plan.length?(n===plan.length?`All ${n} done!`:`${n} of ${plan.length} done`):'Nothing saved yet';
+  $('progSub').textContent=plan.length?(n===plan.length?'Well done. That took courage.':'One step at a time is enough.'):'Tap "Save to my plan" on any card.';
   $('planWa').href='https://wa.me/?text='+encodeURIComponent(planText());
-  const rw=$('remWhat');rw.innerHTML='';plan.filter(p=>!p.done).forEach(p=>{const o=el('option','','Contact '+svc(p.id).name);o.value=p.id;rw.appendChild(o)});const o=el('option','','Something else on my plan');o.value='';rw.appendChild(o)}
+  const rw=$('remWhat');rw.innerHTML='';plan.filter(p=>!p.done).forEach(p=>{const o=el('option','','Contact '+svc(p.id).name);o.value=p.id;rw.appendChild(o)});const o=el('option','','Something on my plan');o.value='';rw.appendChild(o)}
 drawPlan();
 const pm=$('planMsg');
-$('planCopy').onclick=()=>navigator.clipboard.writeText(planText()).then(()=>pm.textContent='Plan copied. Paste it into a message or notes.',()=>pm.textContent='Could not copy. Try again.');
-$('planClear').onclick=()=>{if($('planClear').dataset.sure){plan=[];store.set('lhf2-plan',plan);planNotes.value='';store.set('lhf2-notes','');drawPlan();pm.textContent='Plan cleared.';delete $('planClear').dataset.sure;$('planClear').textContent='Clear plan'}else{$('planClear').dataset.sure=1;$('planClear').textContent='Tap again to clear'}};
-$('remBtn').onclick=()=>{const r=$('rem');r.classList.toggle('on');if(!$('remDate').value){const d=new Date();d.setDate(d.getDate()+1);d.setHours(10,0,0,0);const z=n=>String(n).padStart(2,'0');$('remDate').value=`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T10:00`}};
+$('planCopy').onclick=()=>navigator.clipboard.writeText(planText()).then(()=>pm.textContent='Plan copied.',()=>pm.textContent='Could not copy.');
+$('planClear').onclick=()=>{const b=$('planClear');if(b.dataset.sure){plan=[];store.set('lhf2-plan',plan);planNotes.value='';store.set('lhf2-notes','');drawPlan();pm.textContent='Plan cleared.';delete b.dataset.sure;b.textContent='Clear plan'}else{b.dataset.sure=1;b.textContent='Tap again to clear'}};
+$('remBtn').onclick=()=>{$('rem').classList.toggle('on');if(!$('remDate').value){const d=new Date();d.setDate(d.getDate()+1);const z=n=>String(n).padStart(2,'0');$('remDate').value=`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T10:00`}};
 let downloads=null;
-function remInfo(){const id=$('remWhat').value,s=id?svc(id):null;const title=s?'Contact '+s.name:'Next step on my help plan';const desc=s?[s.phone&&'Phone: '+s.phone,s.link].filter(Boolean).join(' / '):'Check my London Help Finder plan';return{title,desc,date:new Date($('remDate').value)}}
+function remInfo(){const id=$('remWhat').value,s=id?svc(id):null;return{title:s?'Contact '+s.name:'Next step on my help plan',desc:s?[s.phone&&'Phone: '+s.phone,s.link].filter(Boolean).join(' / '):'Check my London Help Finder plan',date:new Date($('remDate').value)}}
 function ics({title,desc,date}){const f=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');const e=new Date(date.getTime()+30*60000);const esc=s=>s.replace(/[,;\\]/g,m=>'\\'+m);return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//London Help Finder//EN','BEGIN:VEVENT','UID:'+Date.now()+'@lhf','DTSTAMP:'+f(new Date()),'DTSTART:'+f(date),'DTEND:'+f(e),'SUMMARY:'+esc(title),'DESCRIPTION:'+esc(desc),'BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:'+esc(title),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
 $('remSave').onclick=async()=>{const r=remInfo();if(isNaN(r.date)){pm.textContent='Please choose a date and time.';return}
-  if(!downloads){pm.textContent='Saving files is not available here. Tap "Copy reminder text" and add it to your calendar.';return}
-  try{await downloads.save({filename:'help-reminder.ics',data:ics(r)});pm.textContent='Reminder saved. Open the file to add it to your calendar.'}catch(e){pm.textContent='The reminder was not saved. You can copy the text instead.'}};
+  const data=ics(r);
+  if(downloads){try{await downloads.save({filename:'help-reminder.ics',data});pm.textContent='Reminder saved. Open it to add to your calendar.'}catch(e){pm.textContent='Not saved. You can copy the text instead.'}return}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/calendar'}));a.download='help-reminder.ics';document.body.appendChild(a);a.click();a.remove();pm.textContent='Reminder downloaded. Open it to add to your calendar.'}catch(e){pm.textContent='Could not save. Copy the text instead.'}};
 $('remCopy').onclick=()=>{const r=remInfo();navigator.clipboard.writeText(`${r.title}\n${isNaN(r.date)?'':r.date.toLocaleString('en-GB',{dateStyle:'full',timeStyle:'short'})}\n${r.desc}`).then(()=>pm.textContent='Reminder copied.',()=>pm.textContent='Could not copy.')};
 
-/* call scripts */
+/* ---------- scripts ---------- */
 const SCRIPTS={
 money:"Hello, I'm calling because I'm struggling with money and bills{B}. Could you tell me what help I might be able to get, and what I need to have ready?",
 food:"Hello, I need help getting food for my household{B}. Can you give me a food bank referral, or tell me where I can get food this week?",
@@ -488,81 +661,52 @@ help:"Hello, I need some advice{B}. Can I tell you what's going on, and could yo
 abuse:"Hello, I don't feel safe and I need some advice. Is it safe to talk now? I may need to end the call quickly.",
 scam:"Hello, I think I've been targeted by a scam. Here's what happened. What should I do now to protect my money and accounts?",
 local:"Hello, I live in {N} and I need some help{B2}. Which team should I speak to, and what do I need to have ready?"};
-const TIPS="Tips: have a pen and paper ready. Write down the name of the person you speak to and any reference number. It's fine to say 'Can you say that again, more slowly?'";
-async function showScript(s,box,btn){
-  let old=box.querySelector('.script');if(old){old.remove();btn.setAttribute('aria-pressed','false');return}
-  btn.setAttribute('aria-pressed','true');
-  let t=(SCRIPTS[s.cat]||SCRIPTS.help).replace('{B}',borough?`, and I live in ${borough}`:'').replace('{B2}','').replace('{N}',borough||'London');
-  const d=el('div','script');d.appendChild(el('b','','What you could say'));const p=el('span','',t);d.appendChild(p);d.appendChild(el('p','',TIPS)).style.cssText='margin:8px 0 0;font-size:14px';
-  const c=el('button','btn alt sm','Copy');c.type='button';c.style.marginTop='8px';c.onclick=()=>navigator.clipboard.writeText(p.textContent).then(()=>c.textContent='Copied',()=>{});d.appendChild(c);
-  box.appendChild(d);
-  const said=hist.filter(m=>m.r==='user').map(m=>m.t).join(' ');
-  if(sample&&said&&s.cat!=='abuse'){p.textContent=t+'\n\n(Making this fit your situation...)';
-    try{const r=await sample(`Write a short, polite phone script (under 70 words) a London resident can read out when contacting "${s.name}". Their situation in their own words: "${said.slice(0,600)}". ${borough?'They live in '+borough+'.':''} Use the same language they wrote in. Plain words, first person, no names, addresses or private details, no promises about what they will get. Return only the script text.`,{cache:false});t=(r.text||'').trim()||t}catch(e){}
-    p.textContent=t}}
+SCRIPTS.access="Hello, I'm calling for advice about disability support{B}. I may need things explained slowly, or written down. Can you tell me what help I could get?";
+SCRIPTS.skills="Hello, I'm interested in training or an apprenticeship{B}. What courses or jobs with training are there for someone my age, and how do I apply?";
+const TIPS="Tips: have a pen ready. Write down who you spoke to and any reference number. It's fine to say 'Can you say that again, more slowly?'";
 
-/* chat */
-const QUICK=[["Single mum, hours cut","I'm a single mum with two kids. My hours at work got cut and I'm behind on rent and bills."],["Pensioner, cold home","I'm 72 and live alone. My heating bills are too high and I've only got my state pension."],["I'm 15 and bored","I'm 15, I'm bored after school and want somewhere to hang out with my friends and learn music."],["19, no job","I'm 19, I left college and I've had no job for months."],["No food today","We have no food in the house today and I get paid next week."],["Someone sleeping rough","There's a man sleeping in the doorway near my flat and it's freezing tonight. How can I help him?"],["Caring for mum","I look after my mum who has dementia and I'm exhausted."],["Feeling low at Christmas","Christmas is really hard for me this year. I feel lonely and low."],["Partner checks my phone","My partner checks my phone, takes my money and won't let me see my friends."],["Yoruba example","Mo n gbe ni London, owo mi ti tan, mi o le ra ounje fun awon omo mi."]];
-const log=$('log'),form=$('form'),inp=$('inp'),mic=$('mic');
-const hist=[];let shown=new Set(),sample=null,busy=false,simple=false;
-const remote={nebius:false,luxor:false,model:''};
-function setMode(on){$('modeText').textContent=on?(on==='nebius'?`AI on: ${remote.model.split('/').pop()} via Nebius`:"Ready to help, in any language"):"Ready to help (built-in matching)";$('modeDot').style.background=on?"#7CFC9A":"#f2a516"}
-async function api(path,body,ms){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(ms)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j}
-async function liveCheck(d,c,btn){
-  const old=c.querySelector('.live');if(old){old.remove();return}
-  const box=el('div','live');box.setAttribute('aria-live','polite');box.appendChild(el('b','','Checking the website live...'));box.appendChild(el('span','','An agent is opening this page on its own computer in a Luxor Sandbox. This takes a few seconds.'));c.appendChild(box);btn.disabled=true;
-  try{const j=await api('/api/check',{id:d.id,borough},70000);box.innerHTML='';
-    box.appendChild(el('b','',(j.up?'Live check: website is up':'Live check: website did not load')));
-    box.appendChild(el('span','',j.summary));
-    if(j.snippets&&j.snippets.length){const ul=el('ul');j.snippets.forEach(t=>ul.appendChild(el('li','',t)));box.appendChild(ul)}
-    box.appendChild(el('small','',`Checked ${new Date(j.checkedAt).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})} in a Luxor Sandbox (${(j.sandbox.totalMs/1000).toFixed(1)} s, only ${j.sandbox.allowedDomains[0]} allowed)${j.ai?` · summary by ${j.ai.model.split('/').pop()} on Nebius in ${(j.ai.ms/1000).toFixed(1)} s`:''}. Always check times before you travel.`))}
-  catch(e){box.innerHTML='';box.appendChild(el('b','',"Couldn't run a live check right now"));box.appendChild(el('span','','Please use the website or phone number on this card.'))}
-  btn.disabled=false}
-setMode(false);
-function scroll(){log.scrollTop=log.scrollHeight}
-function say(role,text,extra){const m=el('div','msg '+(role==='user'?'me':'bot')+(extra?' '+extra:''),text);if(extra==='urgent')m.setAttribute('role','alert');log.appendChild(m);scroll();return m}
+/* ---------- cards ---------- */
+let sample=null,simple=false,busy=false;const remote={nebius:false,luxor:false,model:''};
+async function api(path,body,ms){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(ms)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'HTTP '+r.status);return j}
+async function showScript(s,box,btn){let old=box.querySelector('.script');if(old){old.remove();btn.setAttribute('aria-pressed','false');return}btn.setAttribute('aria-pressed','true');
+  let t=(SCRIPTS[s.cat]||SCRIPTS.help).replace('{B}',borough?`, and I live in ${borough}`:'').replace('{B2}','').replace('{N}',borough||'London');
+  const d=el('div','script');d.appendChild(el('b','','What you could say'));const p=el('span','',t);d.appendChild(p);d.appendChild(el('p','extra',TIPS)).style.cssText='margin:8px 0 0;font-size:14px';
+  const c=el('button','btn alt sm','Copy');c.type='button';c.style.marginTop='8px';c.onclick=()=>navigator.clipboard.writeText(p.textContent).then(()=>c.textContent='Copied',()=>{});d.appendChild(c);box.appendChild(d);speak(t);
+  const said=hist.filter(m=>m.r==='user').map(m=>m.t).join(' ');
+  if(sample&&said&&s.cat!=='abuse'){p.textContent=t+'\n\n(Making this fit you...)';try{const r=await sample(`Write a short, polite phone script (under 70 words) a London resident can read out when contacting "${s.name}". Their situation in their own words: "${said.slice(0,600)}". ${borough?'They live in '+borough+'.':''} Same language they wrote in. Plain words, first person, no private details, no promises. Return only the script.`,{cache:false});t=(r.text||'').trim()||t}catch(e){}p.textContent=t}}
+async function liveCheck(d,c,btn){const old=c.querySelector('.live');if(old){old.remove();return}const box=el('div','live');box.append(el('b','','Checking the website live...'));c.appendChild(box);btn.disabled=true;
+  try{const j=await api('/api/check',{id:d.id,borough},70000);box.innerHTML='';box.append(el('b','',j.up?'Live check: website is up':'Live check: website did not load'),el('span','',j.summary));if(j.snippets?.length){const ul=el('ul');j.snippets.forEach(t=>ul.appendChild(el('li','',t)));box.appendChild(ul)}box.appendChild(el('small','',`Checked in a Luxor Sandbox (${(j.sandbox.totalMs/1000).toFixed(1)} s). Always check times before you travel.`))}
+  catch(e){box.innerHTML='';box.append(el('b','',"Couldn't run a live check"),el('span','','Please use the website or phone number on this card.'))}btn.disabled=false}
 function card(d,why){
-  const c=el('article','card c-'+d.cat);
-  c.appendChild(el('div','tag',CAT[d.cat]));c.appendChild(el('h3','',d.name));
-  if(why)c.appendChild(el('p','why',why));
-  const dl=el('dl');const row=(k,v)=>{if(!v)return;dl.appendChild(el('dt','',k));dl.appendChild(el('dd','',v))};
-  row('What',d.what);row('Who',d.for);row('Where',d.where);row('When',d.when);row('Bring',d.bring);row('Phone',d.phone);c.appendChild(dl);
+  const c=el('article','card c-'+d.cat);const r1=el('div','row1');const ib=el('span','cb tint');ib.innerHTML=svg(CATICON[d.cat]||'info');
+  const t=el('div');t.append(el('div','tag',CAT[d.cat]||''),el('h3','',d.name));if(why)t.appendChild(el('p','why',why));r1.append(ib,t);c.appendChild(r1);
+  const ul=el('ul','facts');const f=(ic,v,cls)=>{if(!v)return;const li=el('li',cls||'');li.innerHTML=svg(ic);li.appendChild(el('span','',v));ul.appendChild(li)};
+  f('info',d.what);f('who',d.for,'extra');f('pin',d.where,'extra');f('clock',d.when);f('bag',d.bring,'extra');f('phone',d.phone);c.appendChild(ul);
   const r=el('div','acts2');
   if(d.link&&d.link.startsWith('https://')){const a=el('a','go','Open website');a.href=d.link;a.target='_blank';a.rel='noopener';r.appendChild(a)}
   if(d.id!=='emergency'){const s=el('button','btn sm',inPlan(d.id)?'Saved':'Save to my plan');s.type='button';s.dataset.save=d.id;s.setAttribute('aria-pressed',inPlan(d.id));s.onclick=()=>togglePlan(d.id);r.appendChild(s);
     const w=el('button','btn alt sm','What do I say?');w.type='button';w.setAttribute('aria-pressed','false');w.onclick=()=>showScript(d,c,w);r.appendChild(w);
-    if(remote.luxor&&d.link&&d.link.startsWith('https://')){const lc=el('button','btn alt sm','Live check');lc.type='button';lc.title='An agent checks this website right now';lc.onclick=()=>liveCheck(d,c,lc);r.appendChild(lc)}}
+    if(remote.luxor&&d.link&&d.link.startsWith('https://')){const lc=el('button','btn alt sm','Live check');lc.type='button';lc.onclick=()=>liveCheck(d,c,lc);r.appendChild(lc)}}
   c.appendChild(r);return c}
-function cards(picks){const box=el('div','cards');for(const p of picks){const d=svc(p.id);if(!d)continue;shown.add(p.id);box.appendChild(card(d,p.why))}log.appendChild(box);scroll()}
-const dirText=D.map(d=>`${d.id} | ${d.name} | for: ${d.for} | ${d.what}`).join('\n');
-function prompt(){
-return `You are "London Help Finder", a warm, plain-speaking helper for anyone living in London (32 boroughs or the City).${borough?` The resident has said they live in ${borough}. Include my_council (their ${borough} Council card) whenever council help fits, and refer to it by name.`:''}
-Today is ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}. Near Christmas, mention that some services change hours and that Samaritans and NHS 111 stay open.
-RULES:
-- Reply in the SAME language the resident writes in. Keep "reply" under 60 words, kind and simple.
-- Pick 2 to 5 services ONLY from the DIRECTORY by id${borough?' (plus my_council)':''}. Never invent services, amounts or facts.
-- Say "you may be able to get", never promise money or decide eligibility.
-- Money worries: benefits_check, council or my_council, citizens; also ctr, social_tariff, water where bills are mentioned. Families on Universal Credit with school-age children: fsm.
-- Food today: foodbank (referral usually needed), council, citizens. Pregnant or child under 4: healthy_start.
-- Children or teens bored or wanting free days out: youthzones, museums, jparkrun, coderdojo, library, free_travel, scratch, haf, saturday_club.
-- Ages 16 to 25 wanting work: apprentice. Older people: ageuk; lonely: silverline; money: pension_credit, attendance; travel: freedom_pass. Carers: carers and carers_allowance. Disability or long-term illness: pip.
-- Someone sleeping rough or about to tonight: streetlink and shelter, urgent true.
-- Low mood: adults talking, goodthinking, shout, samaritans; under 18 kooth, goodthinking, camhs. Crisis: mh_crisis and emergency, urgent true.
-- Health: nhs111; not registered: gp; cost worries: prescriptions.
-- ABUSE: people often never say 'abuse' (being hurt, threatened, controlled, money taken, phone checked, cut off from friends). Believe them, never blame them. If in danger now set urgent true with emergency first. Women da_helpline, men mens_line, LGBT+ lgbt_da, sexual violence rape_line, forced marriage karma, stalking stalking, money control sea, child childline and nspcc, older person hourglass.
-- Debt: stepchange, moneyhelper. One-off costs: turn2us. Scams: reportfraud, spam_report, online_safety, ca_consumer, scam_bank if money involved.
-- If one short question would clearly improve the match, put it in "question"; otherwise "".
-- "why": under 18 words, in their language, saying why it fits THEM.
-${simple?'- SIMPLE WORDS MODE: very short sentences and easy words.\n':''}- Start reply by gently acknowledging how they feel.
-- Do not repeat services already shown: ${[...shown].join(', ')||'none'}.
-DIRECTORY (id | name | for | what):
-${dirText}
 
+/* ---------- chat ---------- */
+const QUICK=[["Single mum, hours cut","I'm a single mum with two kids. My hours at work got cut and I'm behind on rent and bills."],["Pensioner, cold home","I'm 72 and live alone. My heating bills are too high and I've only got my state pension."],["I'm 15 and bored","I'm 15, I'm bored after school and want somewhere to hang out with my friends and learn music."],["19, no job","I'm 19, I left college and I've had no job for months."],["No food today","We have no food in the house today and I get paid next week."],["Someone sleeping rough","There's a man sleeping in the doorway near my flat and it's freezing tonight. How can I help him?"],["Caring for mum","I look after my mum who has dementia and I'm exhausted."],["Feeling low at Christmas","Christmas is really hard for me this year. I feel lonely and low."],["Partner checks my phone","My partner checks my phone, takes my money and won't let me see my friends."],["Yoruba example","Mo n gbe ni London, owo mi ti tan, mi o le ra ounje fun awon omo mi."]];
+QUICK.push(["I'm 16, want a trade","I'm 16 and I want to learn a trade like electrician or carpentry. How do I start?"],["Autistic, need support","I'm autistic and finding work and forms really hard. What support is there?"]);
+const log=$('log'),form=$('form'),inp=$('inp'),mic=$('mic');const hist=[];let shown=new Set();
+function setMode(on){$('modeText').textContent=on?(on==='nebius'?'AI on (Nebius)':'Ready, any language'):'Ready to help';$('modeDot').style.background=on?"#7CFC9A":"#f2a516"}
+setMode(false);
+const scroll=()=>{log.scrollTop=log.scrollHeight};
+function say(role,text,extra){const m=el('div','msg '+(role==='user'?'me':'bot')+(extra?' '+extra:''),text);if(extra==='urgent')m.setAttribute('role','alert');log.appendChild(m);scroll();if(role!=='user')speak(text);return m}
+function cards(picks){const box=el('div','cards');for(const p of picks){const d=svc(p.id);if(!d)continue;shown.add(p.id);box.appendChild(card(d,p.why))}log.appendChild(box);scroll()}
+const dirText=()=>D.map(d=>`${d.id} | ${d.name} | for: ${d.for} | ${d.what}`).join('\n');
+function prompt(){return `You are "London Help Finder", a warm, plain-speaking helper for anyone in London.${borough?` They live in ${borough}; include my_council when council help fits.`:''}
+RULES: Reply in the SAME language they write in. "reply" under 50 words, kind, simple. Pick 2 to 5 services ONLY from the DIRECTORY by id. Never invent facts. Say "you may be able to get". Money: benefits_check, council, citizens. Food today: foodbank, council. Young people wanting a trade, skills, apprenticeship or work: foundation_app, tlevels, kings_trust, bootcamps (19+), fcfj (19+), lifeskills. Disabled, autistic, ADHD, dyslexic or with a health condition: scope, pip, access_to_work, autism, adhd. Low mood: talking, goodthinking, samaritans; under 18 kooth, youngminds. Abuse (even if not named): emergency first, then da_helpline, mens_line, lgbt_da, childline, nspcc as fits; urgent true. Energy debt: energy_funds. If one short question would help, put it in "question".${simple?' EASY READ: very short sentences, easy words.':''} Don't repeat: ${[...shown].join(', ')||'none'}.
+DIRECTORY:
+${dirText()}
 CONVERSATION:
 ${hist.map(m=>(m.r==='user'?'Resident: ':'Helper: ')+m.t).join('\n')}
-
 Return ONLY JSON: {"reply":"...","urgent":false,"question":"","picks":[{"id":"...","why":"..."}]}`}
-function parse(t){const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw new Error('no json');return JSON.parse(t.slice(a,b+1))}
+const parse=t=>{const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw 0;return JSON.parse(t.slice(a,b+1))};
 const KW=[
 [/scam|fraud|phishing|hacked|deepfake|clicked (a|the|on a) link|gave (them )?my (bank|card|password|pin)|pretending to be|password|crypto/i,['scam_bank','reportfraud','spam_report','online_safety']],
 [/suicid|kill myself|self.?harm|hurt myself|abus|unsafe|in danger/i,['emergency','samaritans','citizens'],true],
@@ -582,19 +726,25 @@ const KW=[
 [/disab|long.?term (illness|condition)/i,['pip']],
 [/\bsad\b|lonely|anxi|stress|depress|\blow\b|panic|grief|christmas is (hard|tough)/i,['talking','goodthinking','samaritans','shout']],
 [/injur|burn|fever|\bill\b|in pain|doctor|\bgp\b|hospital|prescription/i,['nhs111','gp','prescriptions']]];
+KW.unshift(
+[/autis|adhd|dyslex|dyspraxi|neurodiver|learning disab|disab|wheelchair|deaf|blind|sight loss|hearing loss|chronic (illness|pain)/i,['scope','access_to_work','autism','adhd','pip']],
+[/trade|apprentic|electrician|plumb|carpent|bricklay|plaster|mechanic|builder|construction|t ?level|bootcamp|learn (a )?(skill|trade)|course|training|career/i,['foundation_app','tlevels','kings_trust','bootcamps','lifeskills']],
+[/energy debt|gas bill|electric(ity)? bill|behind on (my )?(energy|gas|electric)/i,['energy_funds','warm_home']]);
 function offline(text){
   text=text.replace(/hit me up|hits? the (gym|shops|road)|kick(s|ed)? off/gi,'');
   const age=(text.match(/\b(?:i'?m|i am|aged?)\s*(\d{1,2})\b/i)||text.match(/\b(\d{1,2})\s*(?:yo|years? old)\b/i)||[])[1];
-  let ids=[],urgent=false;
-  for(const [re,list,u] of KW)if(re.test(text)){ids.push(...list);if(u)urgent=true}
-  if(age&&+age<19&&!ids.some(i=>byId[i]&&byId[i].cat==='youth'))ids.push('youthzones','museums');
+  let ids=[],urgent=false;for(const [re,list,u] of KW)if(re.test(text)){ids.push(...list);if(u)urgent=true}
+  if(age&&+age<19&&!ids.some(i=>byId[i]&&['youth','skills'].includes(byId[i].cat)))ids.push('youthzones','museums');
+  if(age&&+age<16)ids=ids.filter(i=>!['foundation_app','bootcamps','fcfj','kings_trust','tlevels'].includes(i)).concat(ids.some(i=>byId[i]?.cat==='skills')?['lifeskills','coderdojo','saturday_club']:[]);
+  if(age&&+age<19)ids=ids.filter(i=>!['bootcamps','fcfj'].includes(i));
+  if(age&&+age>=19)ids=ids.filter(i=>!['saturday_club','haf','kooth','camhs','jparkrun','coderdojo','scratch','tlevels'].includes(i));
   if(age&&+age<18){if(ids.includes('talking'))ids.push('kooth');ids=ids.map(i=>i==='talking'?'camhs':i).filter(i=>!['ageuk','silverline','apprentice','attendance','carers_allowance'].includes(i))}
   if(age&&+age>=60&&!ids.includes('ageuk'))ids.unshift('ageuk');
   if(ids.includes('streetlink'))ids=ids.filter(i=>!['pension_credit','warm_home','ageuk'].includes(i));
   if(borough&&ids.includes('council'))ids=ids.map(i=>i==='council'?'my_council':i);
-  ids=[...new Set(ids)].filter(i=>!shown.has(i)||urgent).slice(0,5);
-  if(!ids.length)return{reply:"Thanks for telling me. Could you say a bit more? Is it about money, food, housing, your health, or something for a young person to do?",picks:[],question:"",urgent:false};
-  return{reply:urgent?"I'm really sorry you're going through this. You don't have to face it alone. Please reach out right now:":(simple?"Thank you for telling me. Here are places that can help you.":"Thank you for telling me. That sounds hard, and you've done the right thing by asking. Here's where you may be able to get help. Tap \"What do I say?\" if you're nervous about calling."),urgent,question:"",picks:ids.map(id=>({id}))}}
+  ids=[...new Set(ids)].filter(i=>svc(i)&&(!shown.has(i)||urgent)).slice(0,5);
+  if(!ids.length)return{reply:"Thanks for telling me. Can you say a bit more? Is it about money, food, home, health, a disability, or learning a skill?",picks:[],question:"",urgent:false};
+  return{reply:urgent?"I'm really sorry. You don't have to face this alone. Please reach out now:":(simple?"Thank you. Here are places that can help.":"Thank you for telling me. Here's where you may be able to get help. Tap \"What do I say?\" if calling feels hard."),urgent,question:"",picks:ids.map(id=>({id}))}}
 const AB={
 sexual:/\b(rap(e|ed|ing)\b|sexual(ly)? (assault|abus)|forced me to have sex|shar(e|ed|ing) my (nudes|naked) (photos|pictures|pics)|sextort)/i,
 honour:/\b(forced (marriage|to marry)|make me marry|honou?r[- ]based)/i,
@@ -605,79 +755,91 @@ economic:/\b(takes?|took|controls?) (all )?(my|our) (money|wages|benefits|bank c
 physical:/\b(hits? me|beats? me|punch(es|ed)? me|slap(s|ped)? me|kick(s|ed)? me|chok(es|ed|ing)|strangl|push(es|ed)? me|hurts? me|attack(s|ed) me)/i,
 control:/(won'?t|doesn'?t) let me (go out|see|leave|work|have friends)|checks? my (phone|messages)|track(s|ing)? my (location|phone)|calls? me (names|stupid|worthless)|walking on eggshells|(scared|afraid|frightened) of (him|her|my (husband|wife|partner|boyfriend|girlfriend|ex))|threaten(s|ed)? (me|to)|controlling|coercive|domestic (abuse|violence)|\babus(e|ive)\b|not safe at home/i};
 function abuseCheck(raw,age){const t=raw.replace(/hit me up|hits? the gym/gi,'');const m=k=>AB[k].test(t);let ids=[],kind='adult';
+  if(!Object.keys(AB).some(m))return null; // age alone is never a sign of abuse
   if(m('sexual'))ids.push('rape_line');if(m('honour'))ids.push('karma');if(m('stalking'))ids.push('stalking');
   const young=(age&&+age<18)||m('child');if(young){ids.push('childline','nspcc');kind='child'}
   if((age&&+age>=60)||m('elder'))ids.push('hourglass');if(m('economic'))ids.push('sea');
   if(!young&&(m('physical')||m('control')||m('economic')))ids.push('da_helpline','mens_line','lgbt_da');
   if(!ids.length)return null;return{ids:['emergency',...new Set(ids)],kind}}
-function safetyNote(kind){return kind==='child'?"It is not your fault. You can talk to Childline any time on 0800 1111. If you are in danger right now, call 999. To leave this page fast, tap Quick exit.":"You are not to blame, and you deserve to be safe. If you are in danger, call 999. If you can't speak, call 999 from a mobile, listen, then press 55. Tap Quick exit to leave fast. If someone checks your phone, don't save these services to your plan, and use a private browser window."}
-async function send(text){
-  text=text.trim();if(!text||busy)return;busy=true;
-  say('user',text);hist.push({r:'user',t:text});inp.value='';$('tiles').classList.add('small');
-  let res;
-  if(sample){const t=el('div','msg bot think');t.setAttribute('aria-label','Finding help');t.innerHTML='<i></i><i></i><i></i>';log.appendChild(t);scroll();
-    try{res=parse((await sample(prompt(),{cache:false})).text)}catch(e){if(e&&e.code==='not_granted'){sample=null;setMode(false)}res=offline(text)}t.remove()}
-  else if(remote.nebius){const t=el('div','msg bot think');t.setAttribute('aria-label','Finding help');t.innerHTML='<i></i><i></i><i></i>';log.appendChild(t);scroll();
-    try{res=await api('/api/match',{history:hist,borough,simple,shown:[...shown]},30000)}catch(e){res=offline(text)}t.remove()}
+const safetyNote=k=>k==='child'?"It is not your fault. You can talk to Childline any time on 0800 1111. If you are in danger now, call 999. Tap Quick exit to leave fast.":"You are not to blame, and you deserve to be safe. If you are in danger, call 999. If you can't speak, call 999 from a mobile, listen, then press 55. Tap Quick exit to leave fast. If someone checks your phone, don't save these to your plan.";
+async function send(text){text=text.trim();if(!text||busy)return;busy=true;if(location.hash!=='#chat')location.hash='#chat';
+  say('user',text);hist.push({r:'user',t:text});inp.value='';
+  let res;const think=()=>{const t=el('div','msg bot think');t.setAttribute('aria-label','Finding help');t.innerHTML='<i></i><i></i><i></i>';log.appendChild(t);scroll();return t};
+  if(sample){const t=think();try{res=parse((await sample(prompt(),{cache:false})).text)}catch(e){if(e&&e.code==='not_granted'){sample=null;setMode(false)}res=offline(text)}t.remove()}
+  else if(remote.nebius){const t=think();try{res=await api('/api/match',{history:hist,borough,simple,shown:[...shown]},30000)}catch(e){res=offline(text)}t.remove()}
   else res=offline(text);
-  const ageM=(text.match(/\b(?:i'?m|i am|aged?)\s*(\d{1,2})\b/i)||[])[1];
-  const ab=abuseCheck(text,ageM);
+  const ageM=(text.match(/\b(?:i'?m|i am|aged?)\s*(\d{1,2})\b/i)||[])[1];const ab=abuseCheck(text,ageM);
   let picks=(res.picks||[]).filter(p=>svc(p.id));const startAt=log.scrollHeight;
-  if(ab){res.urgent=true;if(!sample)picks=[];const have=new Set(picks.map(p=>p.id));picks=[...ab.ids.filter(i=>!have.has(i)).map(id=>({id})),...picks].filter((p,i,a)=>a.findIndex(x=>x.id===p.id)===i);if(ab.kind==='child')picks=picks.filter(p=>!['da_helpline','mens_line','lgbt_da'].includes(p.id));picks=picks.slice(0,7);if(!res.reply||!sample)res.reply=ab.kind==='child'?"Thank you for telling me. That was brave. Here are people who can help you:":"Thank you for telling me. What you're describing is not okay, and help is here. These services are free and confidential:"}
-  if(res.urgent&&!picks.some(p=>p.id==='emergency')&&!picks.some(p=>p.id==='streetlink'))picks.unshift({id:'emergency'});
+  if(ab){res.urgent=true;if(!sample)picks=[];const have=new Set(picks.map(p=>p.id));picks=[...ab.ids.filter(i=>!have.has(i)).map(id=>({id})),...picks].filter((p,i,a)=>a.findIndex(x=>x.id===p.id)===i);if(ab.kind==='child')picks=picks.filter(p=>!['da_helpline','mens_line','lgbt_da'].includes(p.id));picks=picks.slice(0,7);if(!res.reply||!sample)res.reply=ab.kind==='child'?"Thank you for telling me. That was brave. These people can help you:":"Thank you for telling me. What you're describing is not okay. These services are free and confidential:"}
+  if(res.urgent&&!picks.some(p=>p.id==='emergency'||p.id==='streetlink'))picks.unshift({id:'emergency'});
   say('bot',res.reply||"Here's what I found.",res.urgent?'urgent':'');
-  if(res.meta){const mt=el('div','meta',`Answered by ${res.meta.model} on ${res.meta.provider} in ${(res.meta.ms/1000).toFixed(1)} s`);log.appendChild(mt)}
-  if(picks.length)cards(picks);
-  if(ab)say('bot',safetyNote(ab.kind),'urgent');
-  if(res.question)say('bot',res.question);
-  if(picks.some(p=>svc(p.id).cat==='youth')){const b=el('button','btn sm','See all free things to do');b.type='button';b.style.alignSelf='flex-start';b.onclick=()=>$('free').scrollIntoView({behavior:'smooth'});log.appendChild(b)}
-  if(!ab&&picks.some(p=>svc(p.id).cat==='money')){const b=el('button','btn alt sm','Check for money I might be missing');b.type='button';b.style.alignSelf='flex-start';b.onclick=()=>$('check').scrollIntoView({behavior:'smooth'});log.appendChild(b)}
+  if(res.meta)log.appendChild(el('div','meta',`Answered by ${res.meta.model} in ${(res.meta.ms/1000).toFixed(1)} s`));
+  if(picks.length)cards(picks);if(ab)say('bot',safetyNote(ab.kind),'urgent');if(res.question)say('bot',res.question);
+  const link=(txt,h)=>{const b=el('a','btn alt sm',txt);b.href=h;b.style.alignSelf='flex-start';log.appendChild(b)};
+  if(picks.some(p=>svc(p.id).cat==='skills'))link('See the skills route map','#skills');
+  if(picks.some(p=>svc(p.id).cat==='access'))link('More disability support','#access');
+  if(!ab&&picks.some(p=>svc(p.id).cat==='money'))link('Check for money I might be missing','#check');
   log.scrollTop=Math.max(0,startAt-90);
-  speakReply(res.reply,picks);
-  hist.push({r:'bot',t:(res.reply||'')+' '+(res.question||'')+' [shown: '+picks.map(p=>p.id).join(', ')+']'});
-  busy=false}
+  hist.push({r:'bot',t:(res.reply||'')+' [shown: '+picks.map(p=>p.id).join(', ')+']'});busy=false}
 form.addEventListener('submit',e=>{e.preventDefault();send(inp.value)});
 inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send(inp.value)}});
 QUICK.forEach(([l,t])=>{const b=el('button','',l);b.type='button';b.onclick=()=>send(t);$('quick').appendChild(b)});
-const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="#173230" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const TILES=[
-["Money worries","#d8f3e6",'<circle cx="12" cy="12" r="8"/><path d="M14.5 9a2.5 2.5 0 0 0-5 0c0 3 5 2 5 5a2.5 2.5 0 0 1-5 0M12 5.5v2M12 16.5v2"/>',"I'm worried about money and paying my bills."],
-["Food","#ffe3cc",'<path d="M5 11h14l-1.5 8h-11z"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',"I need help getting food."],
-["Home and rent","#dde6ff",'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>',"I'm worried about my home or paying rent."],
-["Cold home","#e4f0ff",'<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/>',"My home is cold and I can't afford to heat it."],
-["Feeling worried or sad","#ece3ff",'<circle cx="12" cy="12" r="8"/><path d="M9 10h.01M15 10h.01M9 15.5q3-2 6 0"/>',"I've been feeling worried and sad and I'd like someone to talk to."],
-["Health","#d6eef3",'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',"I have a health problem and I don't know where to go."],
-["Things to do (young people)","#ffdff4",'<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>',"I'm a young person and I want somewhere to hang out and learn new skills."],
-["Older people and carers","#fff1c7",'<circle cx="12" cy="7" r="3"/><path d="M8 21v-5a4 4 0 0 1 8 0v5"/>',"I'm an older person or a carer and I'd like some help."],
-["Feeling unsafe at home","#ffe0e6",'<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/>',"I don't feel safe at home or in my relationship."],
-["Scams and online safety","#e6e0ff",'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',"I think I've been targeted by a scam."]];
-TILES.forEach(([l,c,d,t],i)=>{const b=document.createElement('button');b.type='button';b.className=i>=8?'tile wide':'tile';b.style.setProperty('--t',c);b.innerHTML=ic(d);b.appendChild(el('span','',l));b.onclick=()=>send(t);$('grid').appendChild(b)});
+const TILES=[["Money","#d8f3e6","money","I'm worried about money and paying my bills."],["Food","#ffe3cc","food","I need help getting food."],["Home and rent","#dde6ff","home","I'm worried about my home or paying rent."],["Cold home","#e4f0ff","cold","My home is cold and I can't afford to heat it."],["Feeling low","#ece3ff","mind","I've been feeling worried and low and I'd like someone to talk to."],["Health","#d6eef3","health","I have a health problem and I don't know where to go."],["Disability or condition","#dbeafe","access","I'm disabled or neurodivergent and I need support."],["Learn a trade","#ffe8d9","tools","I'm a young person and I want to learn a trade or skill."],["Older people and carers","#fff1c7","older","I'm an older person or a carer and I'd like some help."],["Things to do","#ffdff4","star","I'm a young person and I want free things to do."],["Not safe at home","#ffe0e6","shield","I don't feel safe at home or in my relationship."],["Scams","#e6e0ff","lock","I think I've been targeted by a scam."]];
+TILES.forEach(([l,c,ic,t])=>{const b=el('button','tile tint');b.type='button';b.style.setProperty('--t',c);b.innerHTML=svg(ic);b.appendChild(el('span','',l));b.onclick=()=>send(t);$('grid').appendChild(b);
+  const ch=el('button','tint');ch.type='button';ch.style.setProperty('--t',c);ch.innerHTML=svg(ic);ch.appendChild(el('span','',l));ch.onclick=()=>send(t);$('chips').appendChild(ch)});
+const EXPLORE=[["check","Money check","Help you might be missing","#0d7a5f","#d8f3e6","money"],["skills","Learn a trade","Route map by age","#d9480f","#ffe8d9","tools"],["who","Who helps","Government, councils, charities, companies","#3b5bdb","#dde6ff","who"],["access","Disability and conditions","Autism, ADHD, mental health and more","#1864ab","#dbeafe","access"],["plan","My help plan","Saved help and reminders","#7a5c00","#fff1c7","plan"],["winter","Winter help","Warmth, food and Christmas","#1971c2","#e4f0ff","cold"],["free","Free things to do","For kids and teens","#a61e8c","#ffdff4","star"],["words","Jargon buster","Hard words made simple","#6741d9","#ece3ff","book"],["give","Help others","Give, volunteer, feedback","#2b8a3e","#e2f5d6","heart"]];
+EXPLORE.forEach(([v,t,s,c,bg,ic])=>{const a=el('a','xcard');a.href='#'+v;a.style.setProperty('--c',c);const b=el('span','blob tint');b.style.setProperty('--t',bg);b.style.color=c;b.innerHTML=svg(ic);const tx=el('div');tx.append(el('b','',t),el('span','extra',s));a.append(b,tx);$('explore').appendChild(a)});
+boroSel.onchange=()=>{borough=boroSel.value;store.set('lhf2-boro',borough);drawWinter();if(borough&&hist.length)say('bot',`Got it, you're in ${borough}. I'll include ${borough} Council's own help.`)};
 
-/* money check */
-const QS=[["uc","I get Universal Credit or another means-tested benefit"],["kids","I have children at school"],["little","I'm pregnant or have a child under 4"],["pension","I'm over State Pension age"],["disab","I or someone I live with has a long-term illness or disability"],["carer","I care for someone 35+ hours a week"],["rent","I pay council tax and money is tight"],["bills","My broadband, phone or water bills are hard to pay"],["young","I have children aged 11 to 15"]];
-QS.forEach(([k,l])=>{const lb=el('label');const i=el('input');i.type='checkbox';i.id='q_'+k;i.value=k;lb.append(i,document.createTextNode(l));$('qs').appendChild(lb)});
-const RULES=[["uc",["benefits_check"]],["kids",["fsm"]],["uc",["social_tariff","ctr","warm_home"]],["little",["healthy_start","child_benefit"]],["pension",["pension_credit","attendance","freedom_pass","warm_home"]],["disab",["pip","prescriptions"]],["carer",["carers_allowance","carers"]],["rent",["ctr","benefits_check"]],["bills",["social_tariff","water"]],["young",["free_travel"]],["uc",["prescriptions"]]];
+/* ---------- money check ---------- */
+const QS=[["uc","I get Universal Credit or a low-income benefit","money"],["kids","I have children at school","book"],["little","Pregnant, or a child under 4","heart"],["pension","Over State Pension age","older"],["disab","Disability or long-term condition","access"],["carer","I care for someone 35+ hours a week","care"],["ctax","Council tax is hard to pay","home"],["bills","Broadband, phone or water bills are hard","plug"],["energy","Behind on gas or electricity","cold"],["young","Children aged 11 to 15","bus"],["work","Want training or a better job (19+)","tools"]];
+QS.forEach(([k,l,ic])=>{const lb=el('label');const i=el('input');i.type='checkbox';i.id='q_'+k;i.value=k;lb.innerHTML=svg(ic);lb.prepend(i);lb.appendChild(el('span','',l));$('qs').appendChild(lb)});
+const RULES=[["uc",["benefits_check","social_tariff","ctr","warm_home","prescriptions"]],["kids",["fsm"]],["little",["healthy_start","child_benefit"]],["pension",["pension_credit","attendance","freedom_pass","warm_home"]],["disab",["pip","scope","access_to_work","railcard","blue_badge"]],["carer",["carers_allowance","carers"]],["ctax",["ctr","benefits_check"]],["bills",["social_tariff","water"]],["energy",["energy_funds","warm_home"]],["young",["free_travel"]],["work",["bootcamps","fcfj"]]];
 $('checkBtn').onclick=()=>{const on=new Set([...$('qs').querySelectorAll('input:checked')].map(i=>i.value));let ids=[];RULES.forEach(([k,l])=>{if(on.has(k))ids.push(...l)});
-  if(on.has('pension'))ids=ids.filter(i=>i!=='pip');ids=[...new Set(ids)];
-  const box=$('checkRes');box.innerHTML='';
-  if(!ids.length){$('checkTotal').textContent=on.size?'Nothing extra matched, but a full benefits check may still find something.':'Tick at least one box above.';if(on.size)box.appendChild(card(byId.benefits_check));return}
-  $('checkTotal').textContent=`${ids.length} things you may be able to get`;
-  ids.forEach(i=>box.appendChild(card(byId[i])));if(borough){const cc=councilCard();box.appendChild(card(cc))}};
+  if(on.has('pension'))ids=ids.filter(i=>i!=='pip');ids=[...new Set(ids)].filter(i=>byId[i]);const box=$('checkRes'),tot=$('checkTotal');box.innerHTML='';tot.innerHTML='';
+  if(!ids.length){tot.textContent=on.size?'Nothing extra matched, but a full benefits check may find something.':'Tap at least one picture above.';if(on.size)box.appendChild(card(byId.benefits_check));return}
+  const big=el('div','big',String(ids.length));tot.append(big,el('p','',`things you may be able to get`));tot.querySelector('p').style.cssText='margin:4px 0 0;font-weight:700';
+  ids.forEach(i=>box.appendChild(card(byId[i])));if(borough)box.appendChild(card(councilCard()));speak(`${ids.length} things you may be able to get.`);box.scrollIntoView({behavior:'smooth',block:'start'})};
 
-/* winter */
-const W=[
-["Warm spaces","#dcecff","Most London councils run free warm spaces in libraries, community centres and places of worship, often with a hot drink and wifi.","Find your council","council"],
-["Help with heating bills","#ffe8d6","The Warm Home Discount, Pension Credit and your council's crisis fund can all help. Your energy supplier must also offer a payment plan if you're struggling.","Warm Home Discount","https://www.gov.uk/the-warm-home-discount-scheme"],
-["Someone sleeping rough?","#e9e2ff","Tell StreetLink where they are so outreach workers can find them. In freezing weather, London opens extra emergency beds. If they are in danger, call 999.","Use StreetLink","https://thestreetlink.org.uk"],
-["Food over Christmas","#ffefc2","Many food banks close or change hours between Christmas and New Year. Ask for a referral early, and check opening times first.","Find a food bank","https://www.trussell.org.uk/emergency-food/find-a-food-bank"],
-["Lonely or low at Christmas","#dff5ea","Samaritans (116 123) and the Silver Line (0800 4 70 80 90) are open every day of the year, including Christmas Day.","Samaritans","https://www.samaritans.org"],
-["Ill over the holidays","#d9f0f4","GP surgeries close on bank holidays. NHS 111 is open 24/7 and can book you into an urgent treatment centre. Order repeat prescriptions early.","NHS 111 online","https://111.nhs.uk"]];
-W.forEach(([t,c,p,l,h])=>{const d=el('article','wcard');d.style.setProperty('--w',c);d.append(el('h3','',t),el('p','',p));const a=el('a','',l);a.target='_blank';a.rel='noopener';a.href=h==='council'?(councilCard()?councilCard().link:'https://www.gov.uk/find-local-council'):h;if(h==='council')a.dataset.council=1;d.appendChild(a);$('wgrid').appendChild(d)});
-boroSel.addEventListener('change',()=>{const a=document.querySelector('[data-council]');const cc=councilCard();a.href=cc?cc.link:'https://www.gov.uk/find-local-council';a.textContent=cc?'Visit '+cc.name:'Find your council'});
-boroSel.dispatchEvent(new Event('change'));
-const mo=new Date().getMonth();if(mo>=10||mo<=2)$('winterbar').classList.add('on');
+/* ---------- skills ---------- */
+const ROUTE=[
+["7 to 13","Try it","Have a go for free, at home or at a club.","#2b8a3e",[["Code clubs","https://codeclub.org"],["Scratch","https://scratch.mit.edu"],["Barclays LifeSkills","https://barclayslifeskills.com"],["Your library","https://www.gov.uk/find-local-council"]]],
+["13 to 16","Explore","Find what you love. Try work experience online.","#1971c2",[["National Saturday Club","https://www.saturday-club.org"],["Virtual work experience (LifeSkills)","https://barclayslifeskills.com"],["Careers advice","https://nationalcareers.service.gov.uk"]]],
+["16 to 18","Train","Learn a trade and get paid, or study at college for free.","#d9480f",[["Foundation apprenticeships","https://www.findapprenticeship.service.gov.uk"],["T Levels","https://www.tlevels.gov.uk"],["King's Trust (16 to 30)","https://www.kingstrust.org.uk"]]],
+["19 +","Level up","Free short courses and help to switch career.","#6741d9",[["Skills Bootcamps for Londoners","https://www.london.gov.uk/skills-bootcamps"],["Free courses for jobs","https://www.gov.uk/free-courses-for-jobs"],["Apprenticeships","https://www.findapprenticeship.service.gov.uk"]]]];
+ROUTE.forEach(([a,h,p,c,links])=>{const li=el('li');li.style.setProperty('--c',c);const ag=el('div','age',a);const b=el('div');b.append(el('h3','',h),el('p','',p));const pl=el('div','pills');links.forEach(([t,u])=>{const x=el('a','',t);x.href=u;x.target='_blank';x.rel='noopener';pl.appendChild(x)});b.appendChild(pl);li.append(ag,b);$('route').appendChild(li)});
+const TRADES=[
+["build","Building","brick","#d9480f",["Watch free videos and build models at home. Try a Saturday Club in design or making.","Foundation apprenticeship in onsite trades: bricklaying, carpentry, plastering. Paid from day one.","Free construction courses (Free courses for jobs) or a Skills Bootcamp."]],
+["elec","Electrician and engineering","plug","#e67700",["Build simple circuits with a kit, or try coding robots at a code club.","Engineering and manufacturing foundation apprenticeship, or an engineering T Level.","Free level 2 engineering courses for adults earning under £25,750, or a Skills Bootcamp."]],
+["care","Health and care","care","#c2255c",["Learn first aid online, help a neighbour, volunteer with your family.","Health and social care foundation apprenticeship, or a health T Level.","King's Trust health and care programme (to 30), or care jobs with training."]],
+["code","Coding and digital","code","#1971c2",["Make games on Scratch. Join a free code club.","Digital foundation apprenticeship, or a digital T Level.","Free digital Skills Bootcamps for Londoners."]],
+["chef","Cooking and hospitality","chef","#2b8a3e",["Cook family meals, try simple recipes, help at a community kitchen.","Hospitality and catering foundation apprenticeship.","Kitchen and hospitality courses at college, often free for adults on low pay."]]];
+let tradeSel=null;
+TRADES.forEach(([k,t,ic,c,steps])=>{const b=el('button','trade');b.type='button';b.style.setProperty('--c',c);b.setAttribute('aria-pressed','false');b.innerHTML=svg(ic);b.appendChild(el('span','',t));
+  b.onclick=()=>{tradeSel=k;$('trades').querySelectorAll('.trade').forEach(x=>x.setAttribute('aria-pressed',x===b));const tp=$('tpath');tp.innerHTML='';
+    [["Start now (free)",steps[0]],["At 16 to 21",steps[1]],["At 19 or older",steps[2]]].forEach(([h,p])=>{const s=el('div','tstep');s.style.setProperty('--c',c);s.append(el('b','',h),el('p','',p));tp.appendChild(s)});
+    const a=el('a','btn sm','Find apprenticeships near me');a.href='https://www.findapprenticeship.service.gov.uk';a.target='_blank';a.rel='noopener';a.style.marginTop='4px';tp.lastChild.appendChild(a);speak(t+'. '+steps.join(' '))};
+  $('trades').appendChild(b)});
+$('trades').firstChild.click();
 
-/* kids */
+/* ---------- who helps ---------- */
+const WHO=[
+["UK Government","Sets the rules and pays for most help","gov","#3b5bdb",[["money","Universal Credit and Pension Credit","Money each month on a low income","uc"],["food","Free school meals","All Universal Credit families, from Sept 2026","fsm"],["access","Access to Work and PIP","Disability support, at work and at home","access_to_work"],["tools","Foundation apprenticeships","Paid training for 16 to 21 year olds","foundation_app"],["bag","Jobs Guarantee","Paid job for 18 to 24s on Universal Credit 18 months","jobs_guarantee"]]],
+["Mayor and councils","Run local help and spend the government's money","city","#1f7a74",[["money","Crisis and Resilience Fund","Emergency money from your council (replaced Household Support Fund)","council"],["bus","Free travel for young people","Zip Oyster from TfL","free_travel"],["mind","Good Thinking","London's free NHS mental wellbeing service","goodthinking"],["tools","Skills Bootcamps for Londoners","Free courses for 19+","bootcamps"],["cold","Warm spaces and holiday clubs","Run by your borough","haf"]]],
+["Charities","Free advice, food and someone to talk to","heart","#c2255c",[["phone","Citizens Advice","Benefits, debt, housing, work","citizens"],["food","Trussell food banks","Emergency food with a referral","foodbank"],["home","Shelter","Housing help","shelter"],["access","Scope","Disability helpline","scope"],["star","King's Trust","Free courses for 16 to 30s","kings_trust"]]],
+["Companies","Discounts, hardship funds and free skills","building","#e67700",[["plug","Broadband and phone social tariffs","Cheaper deals if you get benefits","social_tariff"],["cold","Energy supplier hardship funds","Grants for energy debt, some open to all","energy_funds"],["money","Water company schemes","Cheaper tariffs and payment plans","water"],["book","Barclays LifeSkills","Free work skills and virtual work experience","lifeskills"],["lock","Banks: call 159","Safely reach your bank if you think it's a scam","scam_bank"]]]];
+WHO.forEach(([h,s,ic,c,items])=>{const col=el('section','wcol');col.style.setProperty('--c',c);const top=el('div','wtop');const b=el('span','blob tint');b.innerHTML=svg(ic);const tx=el('div');tx.append(el('h2','',h),el('span','',s));top.append(b,tx);col.appendChild(top);
+  const ul=el('ul');items.forEach(([iic,t,sub,id])=>{const li=el('li');const a=el('a');a.href='#';a.innerHTML=svg(iic);const w=el('div');w.append(el('span','',t),el('small','extra',sub));a.appendChild(w);a.onclick=e=>{e.preventDefault();const old=li.querySelector('.card');if(old){old.remove();return}const d=svc(id);if(d)li.appendChild(card(d))};li.appendChild(a);ul.appendChild(li)});col.appendChild(ul);$('who').appendChild(col)});
+
+/* ---------- access ---------- */
+['scope','pip','access_to_work','autism','adhd','youngminds','mind','blue_badge','railcard','dfg','freedom_pass','carers'].forEach(id=>{if(byId[id])$('accessCards').appendChild(card(byId[id]))});
+
+/* ---------- winter ---------- */
+const W=[["Warm spaces","#dcecff","home","Most councils run free warm spaces in libraries and community centres, often with a hot drink and wifi.","council"],["Heating bills","#ffe8d6","cold","Warm Home Discount, Pension Credit, your council's crisis fund, and energy supplier hardship funds can help.","energy_funds"],["Someone sleeping rough?","#e9e2ff","who","Tell StreetLink where they are. In freezing weather London opens extra emergency beds. In danger: call 999.","streetlink"],["Food over Christmas","#ffefc2","food","Many food banks close or change hours. Ask for a referral early.","foodbank"],["Lonely at Christmas","#dff5ea","mind","Samaritans (116 123) and the Silver Line (0800 4 70 80 90) are open every day, Christmas Day too.","samaritans"],["Ill over the holidays","#d9f0f4","health","GPs close on bank holidays. NHS 111 is open 24/7. Order repeat prescriptions early.","nhs111"]];
+function drawWinter(){const g=$('wgrid');g.innerHTML='';W.forEach(([t,c,ic,p,id])=>{const d=el('article','wcard tint');d.style.setProperty('--w',c);const i=el('span','wi');i.innerHTML=svg(ic);d.append(i,el('h3','',t),el('p','',p));const s=id==='council'?(councilCard()||byId.council):byId[id];const a=el('a','',s.id==='my_council'?'Visit '+s.name:'Open '+s.name.split('(')[0].trim());a.href=s.link;a.target='_blank';a.rel='noopener';d.appendChild(a);g.appendChild(d)})}
+drawWinter();const mo=new Date().getMonth();if(mo>=10||mo<=2)$('winterbar').classList.add('on');
+
+/* ---------- free fun ---------- */
 const ACT=[
 {n:"Natural History Museum",t:["out","fun","skills"],a:[0,99],c:"#7bc96f",w:"Dinosaurs, a giant blue whale skeleton and volcanoes.",p:"South Kensington",cost:"Free entry",l:"https://www.nhm.ac.uk"},
 {n:"Science Museum",t:["out","fun","skills"],a:[0,99],c:"#5bb4c9",w:"Hands-on science, space rockets and flying machines.",p:"South Kensington",cost:"Free entry",l:"https://www.sciencemuseum.org.uk"},
@@ -697,74 +859,60 @@ const ACT=[
 {n:"Khan Academy",t:["home","skills"],a:[6,19],c:"#14bf96",w:"Learn maths, science and coding at your own pace.",p:"Online",cost:"Free",l:"https://www.khanacademy.org"},
 {n:"Good Thinking (13 to 18s)",t:["home","calm"],a:[13,19],c:"#a79cf0",w:"Free NHS apps for stress, worry, sleep and low mood.",p:"Online",cost:"Free",l:"https://www.good-thinking.uk"}];
 const BORED=[["Make","Paper plane contest","Fold three paper planes. Which flies furthest? Measure in footsteps."],["Make","Comic in 4 boxes","Draw 4 boxes: a start, a problem, a twist and an ending."],["Make","Build a den","Use chairs, blankets and cushions. Give it a name and a password."],["Skills","Learn 5 new words","Learn hello, thank you, friend, food and goodbye in a new language."],["Skills","Sink or float?","Guess which of 8 safe things will float, then test them in a bowl of water."],["Move","10-minute dance party","Put on 3 songs and make up a move for each."],["Move","Animal moves challenge","Move like a frog, a crab, a bear and a penguin. Which is hardest?"],["Fun","Scavenger hunt","Find something round, soft, blue, older than you and noisy."],["Fun","Invent a board game","Draw a board, use bottle tops as counters, write 3 rules."],["Calm","Breathing star","Trace a star with your finger: breathe in going up, out going down."],["Calm","Kind note","Write a kind note and leave it where someone will find it."],["Make","Winter window art","Draw snowflakes or stars on paper and stick them in your window for neighbours to see."],["Make","Junk model city","Use boxes and tubes to build a mini London with the Shard and a bus."],["Fun","Would you rather","Ask everyone at home 5 'would you rather' questions you made up."],["Move","Kitchen olympics","Set 3 safe challenges, like sock throwing into a bucket. Give paper medals."]];
-const TYPES=[["all","Everything"],["out","Go out"],["home","At home"],["fun","Fun"],["skills","Skills"],["move","Move"],["make","Make"],["calm","Calm"]];
-let fType="all";const chipsBox=$('chips'),actsBox=$('acts'),ageSel=$('ageSel');
-TYPES.forEach(([k,l])=>{const b=el('button','chip',l);b.type='button';b.setAttribute('aria-pressed',k==='all');b.onclick=()=>{fType=k;chipsBox.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));drawActs()};chipsBox.appendChild(b)});
-function actCard(x){const c=el('article','act');c.style.setProperty('--a',x.c);c.append(el('h3','',x.n),el('p','',x.w));const b=el('div','badges');b.appendChild(el('span','free',x.cost));if(x.a)b.appendChild(el('span','',x.a[1]>=99?'All ages':'Ages '+x.a[0]+' to '+x.a[1]));if(x.when)b.appendChild(el('span','',x.when));c.appendChild(b);if(x.p)c.appendChild(el('p','',x.p));const a=el('a','',x.lt||'Find out more');a.href=x.l;a.target='_blank';a.rel='noopener';c.appendChild(a);return c}
-function drawActs(){const age=ageSel.value?+ageSel.value:null;const list=ACT.filter(x=>(fType==='all'||x.t.includes(fType))&&(age==null||(age>=x.a[0]&&age<=x.a[1])));actsBox.innerHTML='';if(!list.length){actsBox.appendChild(el('p','empty','Nothing for that choice. Try another filter, or tap "I\'m bored!".'));return}list.forEach(x=>actsBox.appendChild(actCard(x)))}
+const TYPES=[["all","Everything"],["out","Go out"],["home","At home"],["skills","Skills"],["move","Move"],["make","Make"],["calm","Calm"]];
+let fType="all";const fchips=$('fchips'),actsBox=$('acts'),ageSel=$('ageSel');
+TYPES.forEach(([k,l])=>{const b=el('button','chip',l);b.type='button';b.setAttribute('aria-pressed',k==='all');b.onclick=()=>{fType=k;fchips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));drawActs()};fchips.appendChild(b)});
+function actCard(x){const c=el('article','act');c.style.setProperty('--a',x.c);c.append(el('h3','',x.n),el('p','',x.w));const b=el('div','badges');b.appendChild(el('span','free',x.cost));if(x.a)b.appendChild(el('span','',x.a[1]>=99?'All ages':'Ages '+x.a[0]+' to '+x.a[1]));if(x.when)b.appendChild(el('span','',x.when));c.appendChild(b);if(x.p)c.appendChild(el('p','extra',x.p));const a=el('a','',x.lt||'Find out more');a.href=x.l;if(!x.l.startsWith('#')){a.target='_blank';a.rel='noopener'}c.appendChild(a);return c}
+function drawActs(){const age=ageSel.value?+ageSel.value:null;const list=ACT.filter(x=>(fType==='all'||x.t.includes(fType))&&(age==null||(age>=x.a[0]&&age<=x.a[1])));actsBox.innerHTML='';if(!list.length){actsBox.appendChild(el('p','empty','Nothing for that choice. Try another, or tap "I\'m bored!".'));return}list.forEach(x=>actsBox.appendChild(actCard(x)))}
 ageSel.onchange=drawActs;drawActs();
-let lastIdea=-1,done=store.get('lhf-done',0);
-const showStreak=()=>{$('streak').textContent=done?`Ideas done: ${done}`:''};showStreak();
-function newIdea(){let i;do{i=Math.floor(Math.random()*BORED.length)}while(i===lastIdea);lastIdea=i;const [k,t,p]=BORED[i];$('ideaK').textContent=k+' · Free · At home';$('ideaT').textContent=t;$('ideaP').textContent=p;const box=$('idea');box.classList.remove('on');void box.offsetWidth;box.classList.add('on')}
-$('boredBtn').onclick=newIdea;$('againBtn').onclick=newIdea;
-$('doneBtn').onclick=()=>{done++;store.set('lhf-done',done);showStreak();newIdea()};
+let lastIdea=-1,done=store.get('lhf-done',0);const showStreak=()=>{$('streak').textContent=done?`Ideas done: ${done}`:''};showStreak();
+function newIdea(){let i;do{i=Math.floor(Math.random()*BORED.length)}while(i===lastIdea);lastIdea=i;const [k,t,p]=BORED[i];$('ideaK').textContent=k+' · Free';$('ideaT').textContent=t;$('ideaP').textContent=p;$('idea').classList.add('on');speak(t+'. '+p)}
+$('boredBtn').onclick=newIdea;$('againBtn').onclick=newIdea;$('doneBtn').onclick=()=>{done++;store.set('lhf-done',done);showStreak();newIdea()};
 
-/* glossary */
+/* ---------- words ---------- */
 const G=[["Universal Credit (UC)","A monthly benefit for people of working age on a low income or out of work. It can include money for rent and children."],["PIP","Personal Independence Payment. Money to help with the extra costs of a long-term illness or disability. It is not based on income."],["Pension Credit","Extra weekly money for people over State Pension age on a low income. It also unlocks other help."],["Council Tax Reduction","A discount on your council tax if you're on a low income. Your borough council runs it."],["Referral","When one service (like Citizens Advice or your GP) passes you on to another, such as a food bank. Many services need one."],["Food bank voucher","A referral that lets you collect emergency food from a food bank. Ask Citizens Advice, your council, GP or a support worker."],["Crisis and Resilience Fund","Emergency help from your council for things like food, energy bills or essential furniture."],["HAF","Holiday Activities and Food. Free holiday clubs with a meal, for children on benefit-related free school meals."],["Free school meals (FSM)","A free lunch at school. From September 2026, all children in England whose household gets Universal Credit can get them. You still need to apply."],["Social tariff","A cheaper broadband, phone or water deal for people on certain benefits."],["CAMHS","Child and Adolescent Mental Health Services. NHS mental health support for under 18s."],["NHS Talking Therapies","Free NHS help for anxiety, depression and stress. Adults can refer themselves."],["Urgent treatment centre","A walk-in NHS centre for injuries or illness that aren't life-threatening. NHS 111 can book you in."],["Carer's assessment","A free check by your council of what support you need as a carer."],["Advocate","Someone who helps you say what you want and makes sure you're listened to, for example in meetings with services."],["Safeguarding","What services do to protect children and adults at risk of harm or abuse."],["Eligibility","Whether you meet the rules to get something. Councils and advisors decide this, not this website."],["Means-tested","A benefit or help that depends on your income and savings."],["Arrears","Money you owe because a payment was missed, like rent or council tax. Getting advice early helps."],["Zip Oyster photocard","A TfL card that gives 11 to 15 year olds free bus and tram travel in London."],["Freedom Pass","Free London travel for people of State Pension age or with an eligible disability."],["SWEP","Severe Weather Emergency Protocol. When it's freezing, London councils open extra emergency beds for people sleeping rough."]];
-function drawG(){const q=$('gq').value.trim().toLowerCase();const gl=$('gl');gl.innerHTML='';const list=G.filter(([t,d])=>!q||t.toLowerCase().includes(q)||d.toLowerCase().includes(q));if(!list.length){gl.appendChild(el('p','empty','No match. Try asking in the chat, for example "What does arrears mean?"'));return}list.forEach(([t,d])=>{const x=el('details');x.append(el('summary','',t),el('p','',d));if(q&&list.length<4)x.open=true;gl.appendChild(x)})}
+G.push(["Foundation apprenticeship","A paid job with training for 16 to 21 year olds (or up to 24 with an EHC plan, or if you've been in care). No qualifications needed to start."],["T Level","A 2-year course for 16 to 19 year olds, equal to 3 A levels, with a long work placement."],["EHC plan","Education, Health and Care plan. A legal document for children and young people up to 25 with extra needs, saying what support they must get."],["Access to Work","A government grant that pays for support at work if you have a disability or health condition, including mental health."],["Neurodivergent","When your brain works in a different way, for example autism, ADHD, dyslexia or dyspraxia."],["Reasonable adjustments","Changes an employer, school or service must make so disabled people aren't at a disadvantage, like extra time or a quiet room."],["Easy Read","Information written in short, simple sentences with pictures, so more people can understand it."]);
+function drawG(){const q=$('gq').value.trim().toLowerCase();const gl=$('gl');gl.innerHTML='';const list=G.filter(([t,d])=>!q||t.toLowerCase().includes(q)||d.toLowerCase().includes(q));if(!list.length){gl.appendChild(el('p','empty','No match. Try asking in the chat.'));return}list.forEach(([t,d])=>{const x=el('details');x.append(el('summary','',t),el('p','',d));if(q&&list.length<4)x.open=true;x.ontoggle=()=>{if(x.open)speak(t+'. '+d)};gl.appendChild(x)})}
 $('gq').oninput=drawG;drawG();
 
-/* give */
-const GIVE=[{n:"Donate to a food bank",c:"#ffb347",w:"Find your nearest food bank and see what they're short of this week.",cost:"Any amount",l:"https://www.trussell.org.uk/emergency-food/find-a-food-bank"},{n:"Report someone sleeping rough",c:"#a79cf0",w:"Send StreetLink a location so outreach workers can reach them, especially on freezing nights.",cost:"Takes 2 minutes",l:"https://thestreetlink.org.uk"},{n:"Volunteer near you",c:"#5bb4c9",w:"Find volunteering in your borough: befriending, food banks, youth clubs and more.",cost:"Give your time",l:"https://doit.life"},{n:"Phone a lonely older person",c:"#8fd16a",w:"Age UK's Telephone Friendship service matches volunteers with older people for a weekly chat.",cost:"30 minutes a week",l:"https://www.ageuk.org.uk/get-involved/volunteer/"},{n:"Share this page",c:"#ff6b9d",w:"Someone you know might be struggling quietly. Sending them this page could help.",cost:"Free",l:"#chat",lt:"Back to the chat"}];
-GIVE.forEach(x=>{const c=actCard(x);if(x.l==='#chat'){const a=c.querySelector('a');a.removeAttribute('target')}$('giveGrid').appendChild(c)});
+/* ---------- give ---------- */
+const GIVE=[{n:"Donate to a food bank",c:"#ffb347",w:"See what your nearest food bank needs this week.",cost:"Any amount",l:"https://www.trussell.org.uk/emergency-food/find-a-food-bank"},{n:"Report someone sleeping rough",c:"#a79cf0",w:"Send StreetLink a location so outreach workers can reach them.",cost:"2 minutes",l:"https://thestreetlink.org.uk"},{n:"Volunteer near you",c:"#5bb4c9",w:"Befriending, food banks, youth clubs and more.",cost:"Your time",l:"https://doit.life"},{n:"Share your trade",c:"#ff8c42",w:"Offer a taster day or talk about your job at a local school or youth club.",cost:"Your time",l:"https://doit.life"}];
+GIVE.forEach(x=>$('giveGrid').appendChild(actCard(x)));
 
-/* aids */
-const tog=(b,f)=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);f(on)};
-$('simpleBtn').onclick=()=>tog($('simpleBtn'),on=>{simple=on});
-$('bigBtn').onclick=()=>tog($('bigBtn'),on=>{document.documentElement.classList.toggle('big',on);store.set('lhf2-big',on)});
-if(store.get('lhf2-big',false)){$('bigBtn').setAttribute('aria-pressed','true');document.documentElement.classList.add('big')}
-$('hcBtn').onclick=()=>tog($('hcBtn'),on=>document.documentElement.classList.toggle('hc',on));
+/* ---------- breathe, exit, reset ---------- */
 const br=$('breathe'),ball=$('ball'),bw=$('bword');let bt=null;
-function cycle(inh){ball.classList.toggle('in',inh);bw.textContent=inh?'Breathe in':'Breathe out';bt=setTimeout(()=>cycle(!inh),4000)}
+function cycle(i){ball.classList.toggle('in',i);bw.textContent=i?'Breathe in':'Breathe out';speak(bw.textContent);bt=setTimeout(()=>cycle(!i),4000)}
 $('breatheBtn').onclick=()=>{br.classList.add('on');clearTimeout(bt);setTimeout(()=>cycle(true),50);$('bclose').focus()};
 const closeB=()=>{br.classList.remove('on');clearTimeout(bt);ball.classList.remove('in')};$('bclose').onclick=closeB;
-let tts=null,readOn=false;const readBtn=$('readBtn');
-readBtn.onclick=()=>tog(readBtn,on=>{readOn=on;if(!on&&tts)tts.stop()});
-function speakReply(reply,picks){if(!readOn||!tts)return;const names=(picks||[]).map(p=>svc(p.id)&&svc(p.id).name).filter(Boolean);tts.speak(((reply||'')+(names.length?' Places that can help: '+names.join('. ')+'.':'')).slice(0,1900)).catch(()=>{})}
-function welcome(){log.innerHTML='';say('bot',"Hello, I'm glad you're here. Take your time. Tap a picture above, type, or speak, in any language. Save anything useful to your plan, and tap \"What do I say?\" if you're nervous about calling.")}
-welcome();
-function wipe(){hist.length=0;shown=new Set();inp.value='';$('tiles').classList.remove('small');$('sum').classList.remove('on');welcome();$('plist').innerHTML='';$('planNotes').value='';window.scrollTo(0,0)}
+function welcome(){log.innerHTML='';say('bot',"Hello, I'm glad you're here. Take your time. Tap a picture above, type, or speak, in any language.")}
+function wipe(){hist.length=0;shown=new Set();inp.value='';$('sum').classList.remove('on');welcome();$('plist').innerHTML='';planNotes.value='';stopSpeak();location.hash='#home'}
 $('qexit').addEventListener('click',wipe);
 let escAt=0;document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(br.classList.contains('on')){closeB();return}const n=Date.now();if(n-escAt<800){wipe();location.replace('https://www.bbc.co.uk/weather')}escAt=n});
-$('resetBtn').onclick=()=>{hist.length=0;shown=new Set();$('tiles').classList.remove('small');$('sum').classList.remove('on');welcome()};
+$('resetBtn').onclick=()=>{hist.length=0;shown=new Set();$('sum').classList.remove('on');welcome()};
 $('sumBtn').onclick=()=>{const said=hist.filter(m=>m.r==='user').map(m=>'- '+m.t).join('\n')||'- (nothing yet)';const sv=[...shown].map(i=>'- '+svc(i).name).join('\n')||'- (none yet)';
-  $('sumText').textContent=`My situation (in my words):\n${said}\n${borough?'\nI live in: '+borough+'\n':''}\nSupport I may be able to get:\n${sv}\n\nPlease help me check what I can apply for and how.\nMade with London Help Finder on ${new Date().toLocaleDateString('en-GB')}.`;
-  $('sum').classList.add('on');$('sum').scrollIntoView({behavior:'smooth'})};
+  $('sumText').textContent=`My situation (in my words):\n${said}\n${borough?'\nI live in: '+borough+'\n':''}\nSupport I may be able to get:\n${sv}\n\nPlease help me check what I can apply for.\nMade with London Help Finder on ${new Date().toLocaleDateString('en-GB')}.`;$('sum').classList.add('on');$('sum').scrollIntoView({behavior:'smooth'})};
 $('copyBtn').onclick=()=>navigator.clipboard.writeText($('sumText').textContent).then(()=>$('copyMsg').textContent='Copied',()=>$('copyMsg').textContent='Select the text and copy it');
 
-/* feedback */
+/* ---------- feedback ---------- */
 let fdb=null,fuser=null;const fbMsg=$('fbMsg');
-$('fbForm').addEventListener('submit',async e=>{e.preventDefault();
-  const r=(document.querySelector('input[name=r]:checked')||{}).value||'';
-  const entry={rating:r,good:$('fbGood').value.trim(),better:$('fbBetter').value.trim(),who:$('fbWho').value,contact:$('fbContact').value.trim(),version:'2.0',at:new Date().toLocaleString('en-GB')};
-  if(!entry.rating&&!entry.good&&!entry.better){fbMsg.textContent='Please choose a rating or write a comment first.';return}
+$('fbForm').addEventListener('submit',async e=>{e.preventDefault();const r=(document.querySelector('input[name=r]:checked')||{}).value||'';
+  const entry={rating:r,better:$('fbBetter').value.trim(),who:$('fbWho').value,contact:$('fbContact').value.trim(),version:'3.0',at:new Date().toLocaleString('en-GB')};
+  if(!entry.rating&&!entry.better){fbMsg.textContent='Please choose a rating or write a comment first.';return}
   const btn=$('fbSend');btn.disabled=true;
-  try{if(!fdb||!fuser)throw new Error('offline');const id=await fuser.id();const ref=fdb.doc('feedback/'+id);const snap=await ref.get();const old=snap.exists?((snap.data()||{}).entries||[]):[];await ref.set({entries:[...old,entry].slice(-20)});fbMsg.textContent='Thank you! Your feedback has been sent to Mosope.';e.target.reset()}
-  catch(err){const txt=`Feedback for London Help Finder 2.0\nRating: ${entry.rating}\nWorked well: ${entry.good}\nImprove: ${entry.better}\nI am: ${entry.who}\nContact: ${entry.contact}`;fbMsg.textContent="Sorry, I couldn't save it here. Please email it to mosopedada@gmail.com. ";const c=el('button','btn alt sm','Copy my feedback');c.type='button';c.onclick=()=>navigator.clipboard.writeText(txt).then(()=>c.textContent='Copied',()=>{});fbMsg.appendChild(c)}
+  try{if(!fdb||!fuser)throw 0;const id=await fuser.id();const ref=fdb.doc('feedback/'+id);const snap=await ref.get();const old=snap.exists?((snap.data()||{}).entries||[]):[];await ref.set({entries:[...old,entry].slice(-20)});fbMsg.textContent='Thank you! Sent to Mosope.';e.target.reset()}
+  catch(err){const txt=`Feedback for London Help Finder\nRating: ${entry.rating}\nImprove: ${entry.better}\nI am: ${entry.who}\nContact: ${entry.contact}`;fbMsg.textContent="Couldn't save it here. Please email mosopedada@gmail.com. ";const c=el('button','btn alt sm','Copy my feedback');c.type='button';c.onclick=()=>navigator.clipboard.writeText(txt).then(()=>c.textContent='Copied',()=>{});fbMsg.appendChild(c)}
   btn.disabled=false});
 
+/* ---------- start ---------- */
+Object.keys(prefs).forEach(k=>{if(prefs[k])applyMode(k,true)});
+welcome();show();
 if(location.protocol.startsWith('http')){fetch('/api/health',{signal:AbortSignal.timeout(6000)}).then(r=>r.ok?r.json():null).then(h=>{if(!h)return;remote.nebius=!!h.nebius;remote.luxor=!!h.luxor;remote.model=h.model||'';if(remote.nebius&&!sample)setMode('nebius')}).catch(()=>{})}
 if(window.claude&&claude.use){
-  claude.use('db').then(d=>{fdb=d}).catch(()=>{});
-  claude.use('user').then(u=>{fuser=u}).catch(()=>{});
+  claude.use('db').then(d=>{fdb=d}).catch(()=>{});claude.use('user').then(u=>{fuser=u}).catch(()=>{});
   claude.use('downloads').then(d=>{downloads=d}).catch(()=>{});
-  claude.use('tts').then(t=>{if(t){tts=t;readBtn.hidden=false}}).catch(()=>{});
+  claude.use('tts').then(t=>{if(t)tts=t}).catch(()=>{});
   claude.use('sample').then(s=>{if(s){sample=s;setMode(true)}}).catch(()=>{});
-  claude.use('dictation').then(d=>{if(!d)return;mic.hidden=false;let base='';
-    d.onPartial(({text})=>{inp.value=base+text});d.onFinal(({text})=>{base+=text+' ';inp.value=base});
-    d.onState(({state})=>{mic.classList.toggle('rec',state==='listening');if(state!=='listening')base=''});
-    mic.onclick=()=>{if(mic.classList.contains('rec')){d.stop().catch(()=>{});return}base=inp.value?inp.value+' ':'';d.start().catch(e=>{if(e&&e.code==='not_granted')mic.hidden=true})};
-  }).catch(()=>{});
+  claude.use('dictation').then(d=>{if(!d)return;mic.hidden=false;let base='';d.onPartial(({text})=>{inp.value=base+text});d.onFinal(({text})=>{base+=text+' ';inp.value=base});d.onState(({state})=>{mic.classList.toggle('rec',state==='listening');if(state!=='listening')base=''});mic.onclick=()=>{if(mic.classList.contains('rec')){d.stop().catch(()=>{});return}base=inp.value?inp.value+' ':'';d.start().catch(e=>{if(e&&e.code==='not_granted')mic.hidden=true})}}).catch(()=>{});
 }
 }
 </script>

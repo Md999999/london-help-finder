@@ -28,19 +28,30 @@ Both need paid accounts, so the Merry Shipmas demo doesn't use them. Without key
 
 ## All features
 
+The app shows **one thing at a time**: a picture-led home screen, then one focused view per topic, with a tab bar at the bottom. Long details sit behind "Tell me more".
+
 | Feature | What it gives people |
 |---|---|
+| Picture tiles | Tap a picture (Money, Food, Disability, Learn a trade...) instead of typing. |
 | Chat in any language | Type or speak your situation; get matched services with reasons. |
-| Borough picker | All 32 boroughs and the City, with your council's own website. |
-| My help plan | Save cards, tick steps off, notes, copy or send on WhatsApp. |
-| Reminders | A calendar file (.ics) with a 15 minute alert. |
+| Make it easier | Easy Read, calm mode, dyslexia-friendly spacing, bigger text, high contrast, read aloud. Remembered on the device. |
+| Learn a trade or skill | A route map by age (7 to 13, 13 to 16, 16 to 18, 19+) and a trade picker (building, electrics, health and care, coding, cooking) showing how to start at home, at 16 and at 19+. |
+| Who helps, and how | An infographic of how the UK Government, the Mayor and councils, charities and companies each help, with tap-to-open service cards. |
+| Disability, neurodiversity and mental health | Scope, PIP, Access to Work, National Autistic Society, ADHD Foundation, YoungMinds, Blue Badge, Disabled Persons Railcard, Disabled Facilities Grant. |
+| Money you might be missing | Tap-the-picture checker covering benefits, free school meals, social tariffs, energy hardship funds, disability support and free courses. |
+| My help plan | Save cards, a progress ring, notes, WhatsApp sharing, calendar reminders. |
 | "What do I say?" | A short phone script for each service. |
-| Money you might be missing | Tick-box checker: free school meals (all Universal Credit families from September 2026), social tariffs, Council Tax Reduction, free prescriptions, PIP, Attendance Allowance, Carer's Allowance, Freedom Pass. |
-| Winter and Christmas help | Warm spaces, heating bills, StreetLink, food banks over Christmas, helplines open on Christmas Day. |
-| Jargon buster | 22 confusing words explained in plain English. |
-| Free things for kids | "I'm bored!" button and free activities with filters. |
-| Help others | Donate, volunteer, befriend or report someone sleeping rough. |
-| Accessibility | Simple words, bigger text, high contrast, read aloud, breathing exercise. |
+| Winter help, free things to do, jargon buster, help others | Each on its own simple screen. |
+
+## Designed for disabled and neurodivergent people
+
+- **Less on screen:** one view at a time, short headings that say what to do, details hidden until asked for.
+- **Pictures with words:** every topic has an icon and a plain label, never an icon alone.
+- **Easy Read mode** hides extra detail and enlarges text; the chat answers in very short sentences.
+- **Calm mode** softens colours and stops all movement. Motion also stops automatically if the device asks for reduced motion.
+- **Dyslexia-friendly mode** adds letter and word spacing, with no italics. The body font, Atkinson Hyperlegible, is designed for readability.
+- **Read aloud** speaks page titles, replies and scripts.
+- **Large touch targets** (44px+), visible focus, keyboard and screen reader labels, no timers, and a breathing exercise for overwhelming moments.
 
 ## Safety by design
 

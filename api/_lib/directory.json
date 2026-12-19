@@ -515,6 +515,137 @@
    "for": "If you or someone else is in danger",
    "what": "Call 999 in an emergency. Mental health crisis: 111 option 2. Samaritans, any time: 116 123. Childline for under 19s: 0800 1111.",
    "phone": "999 / 111 option 2 / 116 123 / 0800 1111"
+  },
+  {
+   "id": "scope",
+   "cat": "access",
+   "name": "Scope disability helpline",
+   "for": "Disabled people and their families",
+   "what": "Free, independent advice on benefits, energy bills, grants, work and more. Video calls with a BSL interpreter, and interpreters for other languages.",
+   "phone": "0808 800 3333",
+   "link": "https://www.scope.org.uk/helpline"
+  },
+  {
+   "id": "access_to_work",
+   "cat": "access",
+   "name": "Access to Work",
+   "for": "People with a disability or physical or mental health condition who are working or about to start",
+   "what": "A government grant that pays for support at work, like special equipment, software, a job coach, a BSL interpreter or travel help. You don't pay it back.",
+   "phone": "0800 121 7479 (Relay UK: 18001 then 0800 121 7479)",
+   "link": "https://www.gov.uk/access-to-work"
+  },
+  {
+   "id": "autism",
+   "cat": "access",
+   "name": "National Autistic Society",
+   "for": "Autistic people of all ages, and their families",
+   "what": "Information, a helpline and a directory of local autism services and support groups.",
+   "link": "https://www.autism.org.uk"
+  },
+  {
+   "id": "adhd",
+   "cat": "access",
+   "name": "ADHD Foundation",
+   "for": "People with ADHD, autism, dyslexia and other neurodivergent conditions, and their families",
+   "what": "The neurodiversity charity: information, guides and support for children and adults.",
+   "link": "https://www.adhdfoundation.org.uk"
+  },
+  {
+   "id": "youngminds",
+   "cat": "mind",
+   "name": "YoungMinds",
+   "for": "Young people and parents worried about a young person's mental health",
+   "what": "Practical advice and tips for young people, and support for parents and carers.",
+   "link": "https://www.youngminds.org.uk"
+  },
+  {
+   "id": "blue_badge",
+   "cat": "access",
+   "name": "Blue Badge parking",
+   "for": "People with a disability or health condition that affects how they get around",
+   "what": "Lets you park closer to where you need to go. Apply through your council.",
+   "link": "https://www.gov.uk/apply-blue-badge"
+  },
+  {
+   "id": "railcard",
+   "cat": "access",
+   "name": "Disabled Persons Railcard",
+   "for": "People with a disability that makes travelling by train difficult",
+   "what": "A third off most rail fares for you and an adult travelling with you.",
+   "link": "https://www.disabledpersons-railcard.co.uk"
+  },
+  {
+   "id": "dfg",
+   "cat": "access",
+   "name": "Disabled Facilities Grant",
+   "for": "Disabled people who need changes to their home",
+   "what": "Money from your council for adaptations like ramps, stairlifts or an accessible bathroom.",
+   "link": "https://www.gov.uk/disabled-facilities-grants"
+  },
+  {
+   "id": "energy_funds",
+   "cat": "money",
+   "name": "Energy supplier hardship funds",
+   "for": "Anyone behind on gas or electricity bills",
+   "what": "Most big suppliers have grant funds for customers in energy debt. The British Gas Energy Trust is open to customers of any supplier. You may need debt advice first.",
+   "link": "https://www.britishgasenergytrust.org.uk"
+  },
+  {
+   "id": "foundation_app",
+   "cat": "skills",
+   "name": "Foundation apprenticeships",
+   "for": "Anyone aged 16 to 21, or 22 to 24 with an EHC plan, a care leaver, or in or leaving prison",
+   "what": "Entry-level paid jobs with training. No qualifications needed. Areas include construction, engineering, health and care, digital and hospitality.",
+   "link": "https://www.findapprenticeship.service.gov.uk"
+  },
+  {
+   "id": "tlevels",
+   "cat": "skills",
+   "name": "T Levels",
+   "for": "16 to 19 year olds",
+   "what": "Two-year courses equal to 3 A levels, with a long industry placement. Free at college for under 19s.",
+   "link": "https://www.tlevels.gov.uk"
+  },
+  {
+   "id": "kings_trust",
+   "cat": "skills",
+   "name": "The King's Trust",
+   "for": "Young people aged 16 to 30",
+   "what": "Free courses, mentoring and funding to build confidence, get into work or start a business.",
+   "phone": "0800 842 842",
+   "link": "https://www.kingstrust.org.uk"
+  },
+  {
+   "id": "bootcamps",
+   "cat": "skills",
+   "name": "Skills Bootcamps for Londoners",
+   "for": "Londoners aged 19 and over, working or not",
+   "what": "Free, short training courses in in-demand skills, made with employers.",
+   "link": "https://www.london.gov.uk/skills-bootcamps"
+  },
+  {
+   "id": "fcfj",
+   "cat": "skills",
+   "name": "Free courses for jobs",
+   "for": "Adults 19+ earning below £25,750 or unemployed",
+   "what": "A free qualification, including level 2 courses in construction, engineering and manufacturing.",
+   "link": "https://www.gov.uk/free-courses-for-jobs"
+  },
+  {
+   "id": "jobs_guarantee",
+   "cat": "skills",
+   "name": "Jobs Guarantee",
+   "for": "18 to 24 year olds on Universal Credit who have been looking for work for 18 months",
+   "what": "A paid, 6-month job for 25 hours a week. Ask your Jobcentre work coach.",
+   "link": "https://www.gov.uk/contact-jobcentre-plus"
+  },
+  {
+   "id": "lifeskills",
+   "cat": "skills",
+   "name": "Barclays LifeSkills",
+   "for": "Young people and adults",
+   "what": "Free lessons on work and money skills, a CV builder and virtual work experience.",
+   "link": "https://barclayslifeskills.com"
   }
  ],
  "boroughs": [
