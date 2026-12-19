@@ -5,7 +5,7 @@ A friendly, mobile-first web app that helps anyone in London find free support. 
 Built by Mosope Dada for **Merry Shipmas**, December 2026.
 **Challenge:** Open Build. No sponsor power-ups: it runs entirely in the browser, with no accounts, keys or costs.
 
-**Live link:** _add your Vercel link here once deployed_
+**Live link:** https://london-help-finder.vercel.app
 
 ![Home screen](docs/screenshots/01-home.png)
 
