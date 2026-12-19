@@ -68,7 +68,7 @@ Nothing is sent to a server. The only network requests are for fonts.
 - **Front end:** one `index.html`, plain HTML, CSS and JavaScript. No framework or build step. Fonts: Nunito and Atkinson Hyperlegible.
 - **Hosting:** Vercel (static page; optional serverless functions in `api/` are switched off without keys).
 - **Matching:** built-in keyword and safety rules in the browser, so no AI account or key is needed.
-- **Agent computer:** Luxor Agent Cloud via `@luxorai/sandbox`.
+- **Optional (off in this demo):** Luxor Agent Cloud via `@luxorai/sandbox` for Live check.
 - Also runs as a Claude artifact, where it uses Claude's page capabilities instead.
 
 ## Deploy your own (Vercel)
