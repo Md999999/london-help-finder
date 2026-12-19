@@ -82,7 +82,12 @@ export default async function handler(req, res) {
     const totalMs = Math.round(performance.now() - started);
 
     const up = page.status >= 200 && page.status < 400;
-    let summary = up ? `The website is up.` : `The website didn't load (${page.status || page.error || "no reply"}). Try phoning instead.`;
+    let summary = !up
+      ? `The website didn't load (${page.status || page.error || "no reply"}). Try phoning instead.`
+      : page.snippets?.length
+        ? `The website is up. It mentions opening times or closures, shown below. Check them before you go.`
+        : `The website is up. It didn't list opening times on its main page, so check before you go.`;
+    // Optional: if a Nebius key is set, an open model rewrites the lines as one plain sentence.
     let ai = null;
     if (up && page.snippets?.length && process.env.NEBIUS_API_KEY) {
       try {

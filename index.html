@@ -344,7 +344,7 @@ html.hc .tile{background:#fff!important;border:2px solid #000}html.hc .me{backgr
 <footer class="foot"><div class="wrap">
   <h2>How it keeps you safe</h2>
   <p>Your chat is not saved. Your plan and borough are kept only on this device, and Quick exit (or pressing Esc twice) clears them from the screen. The tool says "you may be able to get", never "you will get": councils and advisors decide. Urgent situations always point to a human first.</p>
-  <p>When hosted with its server, the chat runs on an open model through Nebius Token Factory (each reply shows the model and response time), and "Live check" sends an agent to open a service's website inside a Luxor Sandbox, locked to that one website.</p>
+  <p>When hosted with its server, "Live check" sends an agent to open a service's website inside a Luxor Sandbox, a real Linux computer in the cloud, locked to that one website.</p>
   <p>Sources: gov.uk, nhs.uk, tfl.gov.uk, ofcom.org.uk, london.gov.uk, onsideyouthzones.org, parkrun.org.uk, codeclub.org, good-thinking.uk, thestreetlink.org.uk. Details checked 19 December 2026.</p>
 </div></footer>
 
@@ -507,7 +507,7 @@ const QUICK=[["Single mum, hours cut","I'm a single mum with two kids. My hours 
 const log=$('log'),form=$('form'),inp=$('inp'),mic=$('mic');
 const hist=[];let shown=new Set(),sample=null,busy=false,simple=false;
 const remote={nebius:false,luxor:false,model:''};
-function setMode(on){$('modeText').textContent=on?(on==='nebius'?`AI on: ${remote.model.split('/').pop()} via Nebius`:"Ready to help, in any language"):"Ready to help (offline mode)";$('modeDot').style.background=on?"#7CFC9A":"#f2a516"}
+function setMode(on){$('modeText').textContent=on?(on==='nebius'?`AI on: ${remote.model.split('/').pop()} via Nebius`:"Ready to help, in any language"):"Ready to help (built-in matching)";$('modeDot').style.background=on?"#7CFC9A":"#f2a516"}
 async function api(path,body,ms){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(ms)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j}
 async function liveCheck(d,c,btn){
   const old=c.querySelector('.live');if(old){old.remove();return}
