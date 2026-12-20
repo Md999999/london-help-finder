@@ -147,7 +147,7 @@ Testers, reviewers and a design review shaped the app during the week.
 
 ## One thing I learned
 
-_Write this in your own words before submitting._
+Innovation is not always about building something new, but making what already exists accessible. Feedback taught me that my homepage was trying to do too much. The app became more effective when I simplified it around one question: “What do you need help with?”
 
 ## Earlier code this builds on
 
