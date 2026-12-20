@@ -6,9 +6,19 @@ import { readFileSync } from "node:fs";
 export const directory = JSON.parse(readFileSync(new URL("./directory.json", import.meta.url), "utf8"));
 export const byId = Object.fromEntries(directory.services.map((s) => [s.id, s]));
 
-export const NEBIUS_BASE_URL = process.env.NEBIUS_BASE_URL || "https://api.tokenfactory.nebius.com/v1/";
-// Pick a current chat model from the Token Factory catalog and set NEBIUS_MODEL.
-export const NEBIUS_MODEL = process.env.NEBIUS_MODEL || "zai-org/GLM-5.3-Flash";
+// AI providers. The first one with a key set in the hosting dashboard is used.
+// All three speak the OpenAI chat-completions format. Model names change often,
+// so each can be overridden with an environment variable.
+const PROVIDERS = [
+  { name: "Groq", keyVar: "GROQ_API_KEY", base: process.env.GROQ_BASE_URL || "https://api.groq.com/openai/v1/", model: process.env.GROQ_MODEL || "openai/gpt-oss-120b", json: true },
+  { name: "Google Gemini", keyVar: "GEMINI_API_KEY", base: process.env.GEMINI_BASE_URL || "https://generativelanguage.googleapis.com/v1beta/openai/", model: process.env.GEMINI_MODEL || "gemini-3.8-flash", json: false },
+  { name: "Nebius Token Factory", keyVar: "NEBIUS_API_KEY", base: process.env.NEBIUS_BASE_URL || "https://api.tokenfactory.nebius.com/v1/", model: process.env.NEBIUS_MODEL || "zai-org/GLM-5.3-Flash", json: true },
+];
+export function aiProvider() {
+  return PROVIDERS.find((p) => process.env[p.keyVar]) || null;
+}
+// Kept for the older Nebius-only code paths.
+export const NEBIUS_MODEL = PROVIDERS[2].model;
 
 export function councilFor(borough) {
   const b = directory.boroughs.find((x) => x.name === borough);
@@ -37,37 +47,39 @@ export function onlyPost(req, res) {
   return false;
 }
 
-// Calls Nebius Token Factory (OpenAI-compatible chat completions).
-// Returns the text, the model name Token Factory reports and the real response time.
-export async function nebiusChat(messages, { maxTokens = 700, json = false, timeoutMs = 25_000 } = {}) {
-  const key = process.env.NEBIUS_API_KEY;
-  if (!key) throw Object.assign(new Error("NEBIUS_API_KEY is not set"), { code: "no_key" });
-  const started = performance.now();
-  const r = await fetch(new URL("chat/completions", NEBIUS_BASE_URL), {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
-    body: JSON.stringify({
-      model: NEBIUS_MODEL,
-      messages,
-      temperature: 0.3,
-      max_tokens: maxTokens,
-      ...(json ? { response_format: { type: "json_object" } } : {}),
-    }),
-    signal: AbortSignal.timeout(timeoutMs),
-  });
-  const ms = Math.round(performance.now() - started);
+// Calls whichever AI provider is configured (OpenAI-compatible chat completions).
+// Returns the text, the model name the provider reports and the real response time.
+export async function aiChat(messages, { maxTokens = 900, json = false, timeoutMs = 25_000 } = {}) {
+  const p = aiProvider();
+  if (!p) throw Object.assign(new Error("No AI key is set"), { code: "no_key" });
+  const call = async (useJson) => {
+    const started = performance.now();
+    const r = await fetch(new URL("chat/completions", p.base), {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env[p.keyVar]}` },
+      body: JSON.stringify({
+        model: p.model,
+        messages,
+        temperature: 0.3,
+        max_tokens: maxTokens,
+        ...(useJson ? { response_format: { type: "json_object" } } : {}),
+      }),
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    return { r, ms: Math.round(performance.now() - started) };
+  };
+  let { r, ms } = await call(json && p.json);
+  // Some models refuse JSON mode; try once more without it.
+  if (r.status === 400 && json && p.json) ({ r, ms } = await call(false));
   if (!r.ok) {
     const detail = (await r.text()).slice(0, 300);
-    throw Object.assign(new Error(`Token Factory returned ${r.status}`), { code: "upstream", status: r.status, detail });
+    throw Object.assign(new Error(`${p.name} returned ${r.status}`), { code: "upstream", status: r.status, detail });
   }
   const data = await r.json();
-  return {
-    text: data.choices?.[0]?.message?.content || "",
-    model: data.model || NEBIUS_MODEL,
-    ms,
-    usage: data.usage || null,
-  };
+  return { text: data.choices?.[0]?.message?.content || "", model: data.model || p.model, provider: p.name, ms, usage: data.usage || null };
 }
+// Old name, so nothing else breaks.
+export const nebiusChat = aiChat;
 
 export function parseJson(text) {
   const a = text.indexOf("{");

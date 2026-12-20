@@ -1,8 +1,8 @@
-// POST /api/match
-// The resident's words go to an open model on Nebius Token Factory, which picks
-// 2 to 5 services, only from the checked directory, and explains why each fits.
-// The reply includes the live model name and the real response time.
-import { directory, byId, councilFor, limited, onlyPost, nebiusChat, parseJson } from "./_lib/common.js";
+// POST /api/match: the chatbot.
+// The conversation goes to the configured AI provider (Groq, Gemini or Nebius).
+// It replies like a helpful adviser, answers follow-up questions, and suggests
+// services ONLY from the checked directory, explaining why each fits.
+import { directory, byId, councilFor, limited, onlyPost, aiChat, parseJson } from "./_lib/common.js";
 
 const dirText = directory.services.map((d) => `${d.id} | ${d.name} | for: ${d.for} | ${d.what}`).join("\n");
 
@@ -11,9 +11,12 @@ function systemPrompt({ borough, simple, shown, today }) {
     borough ? ` The resident lives in ${borough}. Include my_council (their ${borough} Council) whenever council help fits, and name it.` : ""
   }
 Today is ${today}. Near Christmas, mention that some services change hours and that Samaritans and NHS 111 stay open.
+You are a chatbot, not a person. If asked, say so, and say a human adviser (Citizens Advice) can help too.
 RULES:
-- Reply in the SAME language the resident writes in. Keep "reply" under 60 words, kind and simple.
-- Pick 2 to 5 services ONLY from the DIRECTORY by id${borough ? " (plus my_council)" : ""}. Never invent services, amounts or facts.
+- Reply in the SAME language the resident writes in. Keep "reply" under 90 words, kind and simple.
+- Hold a real conversation. If they ask a follow-up question (how to apply, what to bring, what a word means, which one first), answer it in "reply" using only the DIRECTORY and well-known, stable facts, and return no picks or only the 1 or 2 most relevant. Never invent phone numbers, amounts, dates or opening hours: tell them to check the service's website.
+- If they say hello or thank you, reply warmly and briefly with no picks.
+- When they describe a problem, pick 2 to 5 services ONLY from the DIRECTORY by id${borough ? " (plus my_council)" : ""}. Never invent services, amounts or facts.
 - Say "you may be able to get", never promise money or decide eligibility.
 - Money worries: benefits_check, council or my_council, citizens; also ctr, social_tariff, water where bills are mentioned. Families on Universal Credit with school-age children: fsm.
 - Food today: foodbank (referral usually needed), council, citizens. Pregnant or child under 4: healthy_start.
@@ -51,7 +54,7 @@ export default async function handler(req, res) {
   const today = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
 
   try {
-    const out = await nebiusChat(
+    const out = await aiChat(
       [{ role: "system", content: systemPrompt({ borough, simple: Boolean(body.simple), shown, today }) }, ...turns],
       { json: true },
     );
@@ -66,7 +69,7 @@ export default async function handler(req, res) {
       urgent: Boolean(parsed.urgent),
       question: String(parsed.question || "").slice(0, 300),
       picks,
-      meta: { provider: "Nebius Token Factory", model: out.model, ms: out.ms, tokens: out.usage?.total_tokens ?? null },
+      meta: { provider: out.provider, model: out.model, ms: out.ms, tokens: out.usage?.total_tokens ?? null },
     });
   } catch (err) {
     console.error("match failed", err.code, err.status, err.detail || err.message);

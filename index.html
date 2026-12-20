@@ -158,6 +158,9 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 .urgbox{background:light-dark(#fdecee,#3a1a22);border:2px solid #D62839;border-radius:18px;padding:14px 16px}.urgblob{color:#D62839!important;background:light-dark(#fdecee,#3a1a22)!important}
 .foot .fname{font:800 22px "Plus Jakarta Sans",sans-serif;color:var(--hd);margin:0 0 4px}.foot .ftag{font-size:19px;margin:0 0 10px}.foot .fnote{color:var(--mute);margin:0 0 12px}.f999{font:800 20px "Plus Jakarta Sans",sans-serif;color:var(--red);margin:0 0 12px}.f999 a{color:inherit}
 .flinks{display:flex;gap:18px;flex-wrap:wrap;margin:0}.flinks a{font-weight:800;color:var(--lk);text-decoration:none}
+.botnote{margin:-4px 0 12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:15px;color:var(--mute)}.botnote a{color:var(--red);font-weight:800}.botdot{width:10px;height:10px;border-radius:50%;background:#2563A6;flex:none}.botdot.ai{background:#1f9d55}
+.fab{position:fixed;right:14px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:35;display:inline-flex;align-items:center;gap:8px;background:#2563A6;color:#fff!important;border-radius:99px;padding:0 18px 0 14px;min-height:54px;font:800 17px "Plus Jakarta Sans",sans-serif;text-decoration:none;box-shadow:0 10px 24px -8px rgba(37,99,166,.75)}.fab svg{width:24px;height:24px}.fab[hidden]{display:none}
+html.hc .fab{background:#000;border:2px solid #fff}
 .map3d{margin:0}.map3d svg{width:100%;height:auto;display:block}
 .marks{list-style:none;counter-reset:m;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:6px 10px}
 .marks li{counter-increment:m;display:grid;grid-template-columns:28px 1fr;column-gap:8px;align-items:center;font-size:14px;color:var(--mute);line-height:1.25}.marks li b,.marks li span{grid-column:2}
@@ -320,7 +323,8 @@ html.hc .d999{background:#000;color:#fff;box-shadow:none}
 </style>
 <section class="view wrap" id="v-chat" data-view="chat" aria-labelledby="chatH" hidden>
   <button class="back" type="button" data-home>← Home</button>
-  <div class="vhead"><span class="blob tint" style="background:#d0e5fb" data-icon="chat"></span><h1 id="chatH">Tell me what's happening</h1></div>
+  <div class="vhead"><span class="blob tint" style="background:#d0e5fb" data-icon="chat"></span><h1 id="chatH">Chat with our helper</h1></div>
+  <p class="botnote"><span class="botdot" id="botDot"></span><span id="botLabel">Automated helper, not a person.</span> In danger? <a href="tel:999">Call 999</a>.</p>
   <div class="chat">
     <div class="chips" id="chips" aria-label="Quick topics"></div>
     <div class="log" id="log" aria-live="polite"></div>
@@ -589,6 +593,7 @@ html.hc .d999{background:#000;color:#fff;box-shadow:none}
   <div class="abox"><h2>Your privacy and safety</h2>
     <p>No account and no sign-up. Your chat is not saved. Your plan and settings stay on this device only, and you can clear them any time.</p>
     <p><b>Quick exit</b> (or pressing Esc twice) clears this page, opens BBC Weather and swaps this page for a search page. It cannot remove this site from your browser history. If someone may check your phone or computer, use a private or incognito window, and clear your history afterwards.</p>
+    <p>The chat helper is automated, not a person. On the live site it can be switched on to use an AI service (Groq or Google Gemini). Then the words you type in the chat are sent to that service so it can understand them, so please do not include your name, address or bank details.</p>
     <p>If you type a postcode, only the postcode is sent to postcodes.io, a free public service, to find your borough. Choosing a language opens this page through Google Translate, so the page text is sent to Google.</p>
     <p>If you are in danger now, call 999. If you can't speak, call 999 and press 55 when asked.</p></div>
   <div class="abox"><h2>Where the information comes from</h2>
@@ -605,6 +610,7 @@ html.hc .d999{background:#000;color:#fff;box-shadow:none}
   <p class="flinks"><a href="#about">About</a><a href="#about">Privacy and safety</a><a href="#browse">All topics</a></p>
 </div></footer>
 
+<a class="fab" id="chatFab" href="#chat" aria-label="Chat with our helper"><span data-icon="chat"></span>Chat</a>
 <nav class="tabs" aria-label="Main">
   <a href="#home" data-tab="home"><span data-icon="home"></span>Home</a>
   <a href="#browse" data-tab="browse"><span data-icon="search"></span>Browse help</a>
@@ -801,7 +807,7 @@ function svc(id){return id==='my_council'?councilCard():byId[id]}
 
 /* ---------- routing: one thing at a time ---------- */
 const VIEWS=['home','chat','plan','check','skills','who','access','winter','free','words','give','about','browse','urgent'];
-function show(){let v=(location.hash||'#home').slice(1);if(!VIEWS.includes(v))v='home';if(v==='urgent')drawUrgent();
+function show(){let v=(location.hash||'#home').slice(1);if(!VIEWS.includes(v))v='home';{const f=document.getElementById('chatFab');if(f)f.hidden=(v==='chat'||v==='urgent')}if(v==='urgent')drawUrgent();
   document.querySelectorAll('.view').forEach(s=>s.hidden=s.dataset.view!==v);
   document.querySelectorAll('.tabs [data-tab]').forEach(a=>{if(a.dataset.tab===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   window.scrollTo(0,0);const h=document.querySelector(`#v-${v} h1`);if(h){h.tabIndex=-1;h.focus({preventScroll:true});speak(h.textContent)}}
@@ -899,7 +905,7 @@ function card(d,why){
 const QUICK=[["Single mum, hours cut","I'm a single mum with two kids. My hours at work got cut and I'm behind on rent and bills."],["Pensioner, cold home","I'm 72 and live alone. My heating bills are too high and I've only got my state pension."],["I'm 15 and bored","I'm 15, I'm bored after school and want somewhere to hang out with my friends and learn music."],["19, no job","I'm 19, I left college and I've had no job for months."],["No food today","We have no food in the house today and I get paid next week."],["Someone sleeping rough","There's a man sleeping in the doorway near my flat and it's freezing tonight. How can I help him?"],["Caring for mum","I look after my mum who has dementia and I'm exhausted."],["Feeling low at Christmas","Christmas is really hard for me this year. I feel lonely and low."],["Partner checks my phone","My partner checks my phone, takes my money and won't let me see my friends."],["Yoruba example","Mo n gbe ni London, owo mi ti tan, mi o le ra ounje fun awon omo mi."]];
 QUICK.push(["I'm 16, want a trade","I'm 16 and I want to learn a trade like electrician or carpentry. How do I start?"],["Autistic, need support","I'm autistic and finding work and forms really hard. What support is there?"]);
 const log=$('log'),form=$('form'),inp=$('inp'),mic=$('mic');const hist=[];let shown=new Set();
-function setMode(on){$('modeText').textContent=on?(on==='nebius'?'AI on (Nebius)':'Ready, any language'):'Ready to help';$('modeDot').style.background=on?"#94bbe4":"#ffc209"}
+function setMode(on){$('modeText').textContent=on?(on==='nebius'?'AI on':'Ready, any language'):'Ready to help';$('modeDot').style.background=on?"#94bbe4":"#ffc209"}
 setMode(false);
 const scroll=()=>{log.scrollTop=log.scrollHeight};
 function say(role,text,extra){const m=el('div','msg '+(role==='user'?'me':'bot')+(extra?' '+extra:''),text);if(extra==='urgent')m.setAttribute('role','alert');log.appendChild(m);scroll();if(role!=='user')speak(text);return m}
@@ -937,7 +943,18 @@ KW.unshift(
 [/autis|adhd|dyslex|dyspraxi|neurodiver|learning disab|disab|wheelchair|deaf|blind|sight loss|hearing loss|chronic (illness|pain)/i,['scope','access_to_work','autism','adhd','pip']],
 [/trade|apprentic|electrician|plumb|carpent|bricklay|plaster|mechanic|builder|construction|t ?level|bootcamp|learn (a )?(skill|trade)|course|training|career/i,['foundation_app','tlevels','kings_trust','bootcamps','lifeskills']],
 [/energy debt|gas bill|electric(ity)? bill|behind on (my )?(energy|gas|electric)/i,['energy_funds','warm_home']]);
-function offline(text){
+function smalltalk(text){const t=text.trim().toLowerCase().replace(/[!.?]+$/,'');const words=t.split(/\s+/).length;
+  if(words<=4&&/^(hi|hello|hey|hiya|good (morning|afternoon|evening)|yo)\b/.test(t))return{reply:"Hello! I'm here to help you find free support in London. What's going on? You can tell me in your own words, or ask me what a word means.",picks:[],question:"",urgent:false};
+  if(words<=6&&/\b(thank(s| you)|cheers|ta)\b/.test(t))return{reply:"You're welcome. Take care of yourself. I'm here if anything else comes up.",picks:[],question:"",urgent:false};
+  if(/\b(are you (a )?(real|human|person|robot|bot|ai)|who are you|am i talking to)\b/.test(t))return{reply:"I'm an automated helper, not a person. I can point you to free services. If you'd like to talk to a real adviser, Citizens Advice can help.",picks:[{id:'citizens'}],question:"",urgent:false};
+  const q=t.match(/^(?:what(?:'s| is| are| does)|explain|meaning of|define|tell me about)\s+(?:an?\s+|the\s+)?(.+?)(?:\s+mean)?$/);
+  if(q){const term=q[1].replace(/\?/g,'').trim();
+    const hit=G.find(([k])=>{const base=k.toLowerCase().replace(/\s*\(.*\)/,''),ab=(k.match(/\(([^)]+)\)/)||[])[1];return term===base||term.includes(base)||(base.includes(term)&&term.length>3)||(ab&&new RegExp('\\b'+ab.toLowerCase()+'\\b').test(term))});
+    if(hit){let ids=[];for(const [re,list] of KW)if(re.test(hit[0]+' '+term))ids.push(...list);const own=(hit[0].match(/\(([^)]+)\)/)||[])[1]||hit[0];[own,term].forEach(x=>{const k=String(x).toLowerCase().replace(/\s+/g,'_');if(svc(k))ids.unshift(k)});ids=[...new Set(ids)].filter(i=>svc(i)).slice(0,3);
+      return{reply:`${hit[0]}: ${hit[1]}`+(ids.length?" Here's where you can find out more:":""),picks:ids.map(id=>({id})),question:"",urgent:false}}}
+  if(/\bhow (do|can) i (apply|claim|get it|sign up|contact)|what do i (say|need|bring)\b/.test(t)&&shown.size)return{reply:"Each card above shows who it's for and what to bring. Tap \"Open website\" to apply, or tap \"What do I say?\" for a short script you can read out when you call. If it feels a lot, save it to your plan and do one step at a time.",picks:[],question:"",urgent:false};
+  return null}
+function offline(text){const st=smalltalk(text);if(st)return st;
   text=text.replace(/hit me up|hits? the (gym|shops|road)|kick(s|ed)? off/gi,'');
   const age=(text.match(/\b(?:i'?m|i am|aged?)\s*(\d{1,2})\b/i)||text.match(/\b(\d{1,2})\s*(?:yo|years? old)\b/i)||[])[1];
   let ids=[],urgent=false;for(const [re,list,u] of KW)if(re.test(text)){ids.push(...list);if(u)urgent=true}
@@ -988,7 +1005,7 @@ async function send(text){text=text.trim();if(!text||busy)return;busy=true;if(lo
   if(ab){res.urgent=true;if(!sample)picks=[];const have=new Set(picks.map(p=>p.id));picks=[...ab.ids.filter(i=>!have.has(i)).map(id=>({id})),...picks].filter((p,i,a)=>a.findIndex(x=>x.id===p.id)===i);if(ab.kind==='child')picks=picks.filter(p=>!['da_helpline','mens_line','lgbt_da'].includes(p.id));picks=picks.slice(0,7);if(!res.reply||!sample)res.reply=ab.kind==='child'?"Thank you for telling me. That was brave. These people can help you:":"Thank you for telling me. What you're describing is not okay. These services are free and confidential:"}
   if(res.urgent&&!picks.some(p=>p.id==='emergency'||p.id==='streetlink'))picks.unshift({id:'emergency'});
   say('bot',res.reply||"Here's what I found.",res.urgent?'urgent':'');
-  if(res.meta)log.appendChild(el('div','meta',`Answered by ${res.meta.model} in ${(res.meta.ms/1000).toFixed(1)} s`));
+  if(res.meta)log.appendChild(el('div','meta',`AI answer (${res.meta.provider||'AI'}) in ${(res.meta.ms/1000).toFixed(1)} s. Check details with each service.`));
   if(picks.length)cards(picks);if(ab)say('bot',safetyNote(ab.kind),'urgent');if(res.question)say('bot',res.question);
   const link=(txt,h)=>{const b=el('a','btn alt sm',txt);b.href=h;b.style.alignSelf='flex-start';log.appendChild(b)};
   const savable=picks.map(p=>p.id).filter(i=>i!=='emergency'&&svc(i));if(savable.length>1){const sa=el('button','btn sm','Save all to my plan');sa.type='button';sa.style.alignSelf='flex-start';sa.onclick=()=>{savable.forEach(i=>{if(!inPlan(i))togglePlan(i)});sa.textContent='Saved. Open my plan';sa.onclick=()=>{location.hash='#plan'}};log.appendChild(sa)}
@@ -1134,7 +1151,7 @@ function phase(inhale){clearInterval(tick);const len=inhale?4:6;let n=len;
 function openB(){br.classList.add('on');round=0;dots();$('bagain').hidden=true;$('bclose').textContent="I'm done";clearInterval(tick);ball.classList.remove('in','out');setTimeout(()=>phase(true),60);$('bclose').focus()}
 $('bagain').onclick=openB;
 const closeB=()=>{br.classList.remove('on');clearInterval(tick);ball.classList.remove('in','out');};$('bclose').onclick=closeB;
-function welcome(){log.innerHTML='';say('bot',"Hello, I'm glad you're here. Take your time. Tap a picture above, type, or speak, in any language.")}
+function welcome(){log.innerHTML='';say('bot',"Hello, I'm the London Help Finder helper. Tell me what's going on, or ask me a question, like \"What is PIP?\" or \"How do I get a food bank referral?\" You can type, speak or tap a topic above.")}
 function wipe(){hist.length=0;shown=new Set();inp.value='';$('sum').classList.remove('on');welcome();$('plist').innerHTML='';planNotes.value='';stopSpeak();location.hash='#home'}
 $('qexit').addEventListener('click',e=>{e.preventDefault();wipe();try{window.open('https://www.bbc.co.uk/weather','_blank','noopener')}catch(_){}try{location.replace('https://www.google.co.uk')}catch(_){}});
 let escAt=0;document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(br.classList.contains('on')){closeB();return}const n=Date.now();if(n-escAt<800){wipe();location.replace('https://www.bbc.co.uk/weather')}escAt=n});
@@ -1156,12 +1173,12 @@ $('fbForm').addEventListener('submit',async e=>{e.preventDefault();const r=(docu
 /* ---------- start ---------- */
 Object.keys(prefs).forEach(k=>{if(prefs[k])applyMode(k,true)});
 welcome();show();
-if(location.protocol.startsWith('http')){fetch('/api/health',{signal:AbortSignal.timeout(6000)}).then(r=>r.ok?r.json():null).then(h=>{if(!h)return;remote.nebius=!!h.nebius;remote.luxor=!!h.luxor;remote.model=h.model||'';if(remote.nebius&&!sample)setMode('nebius')}).catch(()=>{})}
+if(location.protocol.startsWith('http')){fetch('/api/health',{signal:AbortSignal.timeout(6000)}).then(r=>r.ok?r.json():null).then(h=>{if(!h)return;remote.nebius=!!(h.ai||h.nebius);remote.provider=h.provider||'';remote.luxor=!!h.luxor;remote.model=h.model||'';if(remote.nebius&&!sample){setMode('nebius');$('botLabel').textContent='AI helper ('+(remote.provider||'AI')+'), not a person.';$('botDot').classList.add('ai')}}).catch(()=>{})}
 if(window.claude&&claude.use){
   claude.use('db').then(d=>{fdb=d}).catch(()=>{});claude.use('user').then(u=>{fuser=u}).catch(()=>{});
   claude.use('downloads').then(d=>{downloads=d}).catch(()=>{});
   claude.use('tts').then(t=>{if(t)tts=t}).catch(()=>{});
-  claude.use('sample').then(s=>{if(s){sample=s;setMode(true)}}).catch(()=>{});
+  claude.use('sample').then(s=>{if(s){sample=s;setMode(true);$('botLabel').textContent='AI helper (Claude), not a person.';$('botDot').classList.add('ai')}}).catch(()=>{});
   claude.use('dictation').then(d=>{if(!d)return;mic.hidden=false;let base='';d.onPartial(({text})=>{inp.value=base+text});d.onFinal(({text})=>{base+=text+' ';inp.value=base});d.onState(({state})=>{mic.classList.toggle('rec',state==='listening');if(state!=='listening')base=''});mic.onclick=()=>{if(mic.classList.contains('rec')){d.stop().catch(()=>{});return}base=inp.value?inp.value+' ':'';d.start().catch(e=>{if(e&&e.code==='not_granted')mic.hidden=true})}}).catch(()=>{});
 }
 /* Voice input in ordinary browsers (Chrome, Edge, Safari) when Claude dictation isn't available */

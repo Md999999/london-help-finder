@@ -33,14 +33,28 @@ Built by Mosope Dada for **Merry Shipmas**, December 2026.
 
 Anyone can try it without an account. Nothing they type is stored.
 
-## Optional extras already in the code (not used in this entry)
+## The chatbot
 
-The repo also contains two switched-off server features, for anyone who deploys it with their own keys:
+A **Chat** button sits on every page. The helper always says it is automated, not a person, and shows "Call 999" at the top.
 
-- **Live check** ([`api/check.js`](api/check.js)): an agent opens a service's website in a Luxor Sandbox and reports whether it's up and what it says about opening hours.
-- **AI chat** ([`api/match.js`](api/match.js)): matching with an open model on Nebius Token Factory, showing the model name and response time.
+**It works in two modes:**
 
-Both need paid accounts, so the Merry Shipmas demo doesn't use them. Without keys, their buttons simply don't appear.
+| Mode | When | What it does |
+|---|---|---|
+| Built-in helper | Always, with no key and no cost | Matches your words to services, spots your borough, answers "What is PIP?" style questions from the jargon buster, handles hello, thanks, "how do I apply?" and "are you a real person?" |
+| AI helper | When one free AI key is set on Vercel | Holds a real conversation in any language and answers follow-up questions, but may only suggest services from the checked directory. Any service the AI invents is thrown away by the server. |
+
+Safety rules run in the browser in both modes: words about abuse, danger or self-harm always show human help first.
+
+**Switch on the AI helper (free):**
+
+1. Create a free key at [console.groq.com](https://console.groq.com) (recommended; Groq says it does not train on your data) or [Google AI Studio](https://aistudio.google.com) (on Google's free tier, prompts may be used to improve Google's products).
+2. In Vercel, open the project, then **Settings > Environment Variables**, and add `GROQ_API_KEY` (or `GEMINI_API_KEY`). Never put the key in the code or in GitHub.
+3. Redeploy. The chat page then says "AI helper (Groq), not a person".
+
+Model names change often. If the provider retires the default model, set `GROQ_MODEL` or `GEMINI_MODEL` to a current one. The server code is in [`api/match.js`](api/match.js) and [`api/_lib/common.js`](api/_lib/common.js); it is rate-limited per visitor.
+
+**Also in the code, switched off:** Live check ([`api/check.js`](api/check.js)), where an agent opens a service's website in a Luxor Sandbox to see if it's up. It needs a paid Luxor account.
 
 ## All features
 
@@ -53,7 +67,7 @@ The app shows **one thing at a time**: a picture-led home screen, then one focus
 | Need urgent help? | A red link on every page to 999 (and 55 if you can't speak), NHS 111, Samaritans, Shout, the domestic abuse helpline, Childline and StreetLink. |
 | Language | A language picker that opens the live site through Google Translate. Chat replies match the language you write in when the AI is on. |
 | Sources on every service | Each card shows its source website and the date it was last checked, and says the provider decides who can get help. |
-| Chat in any language | Type or speak your situation; get matched services with reasons. |
+| Chatbot | A Chat button on every page. Type or speak your situation or ask a question; get matched services with reasons. Optional free AI for real conversations in any language. |
 | Accessibility toolbar | Read aloud and Easy Read at the top of every page; the settings button adds bigger text, calm mode, dyslexia-friendly spacing and high contrast. Remembered on the device. |
 | Learn a trade or skill | A route map by age (7 to 13, 13 to 16, 16 to 18, 19+) and a trade picker (building, electrics, health and care, coding, cooking) showing how to start at home, at 16 and at 19+. |
 | Who helps, and how (in About) | An infographic of how the UK Government, the Mayor and councils, charities and companies each help, with tap-to-open service cards. |
@@ -86,19 +100,23 @@ The app shows **one thing at a time**: a picture-led home screen, then one focus
 Person types, speaks or taps a picture
       |
       v
-Built-in matcher (keywords, ages, borough) + safety rules, all in the browser
+Safety rules (in the browser, always)
       |
+      v
+Built-in helper (keywords, ages, borough, jargon)   or   AI helper (/api/match, if a key is set)
+      |                                                    picks only from the checked directory
       v
 Service cards  ->  Save to plan  ->  Phone script / reminder / share / advisor summary
 ```
 
-Nothing is sent to a server. The only network requests are for fonts.
+With no AI key, chat stays in the browser. A typed postcode is sent only to postcodes.io. With an AI key, chat messages go to that AI provider.
 
 ## Tech stack
 
-- **Front end:** one `index.html`, plain HTML, CSS and JavaScript. No framework or build step. Fonts: Nunito and Atkinson Hyperlegible.
+- **Front end:** one `index.html`, plain HTML, CSS and JavaScript. No framework or build step. Fonts: Plus Jakarta Sans and Atkinson Hyperlegible.
 - **Hosting:** Vercel (static page; optional serverless functions in `api/` are switched off without keys).
 - **Matching:** built-in keyword and safety rules in the browser, so no AI account or key is needed.
+- **Chatbot AI (optional, free tier):** Groq or Google Gemini through their OpenAI-compatible APIs, from a Vercel serverless function (`api/match.js`). Nebius also supported.
 - **Optional (off in this demo):** Luxor Agent Cloud via `@luxorai/sandbox` for Live check.
 - Also runs as a Claude artifact, where it uses Claude's page capabilities instead.
 
@@ -106,7 +124,7 @@ Nothing is sent to a server. The only network requests are for fonts.
 
 1. Import this GitHub repo at vercel.com/new. No build settings needed.
 2. Environment variables:
-   - None are needed. Optional: `LUXOR_API_KEY` switches on Live check, and `NEBIUS_API_KEY` (with `NEBIUS_MODEL`) switches on AI chat.
+   - None are needed. Optional: `GROQ_API_KEY` or `GEMINI_API_KEY` switches on the AI chatbot (see [The chatbot](#the-chatbot)); `LUXOR_API_KEY` switches on Live check. See `.env.example`.
 3. Deploy.
 
  To run locally without a server, just open `index.html`.
@@ -128,7 +146,7 @@ Screenshots from the live prototype on a phone, 20 December 2026.
 
 ## What I built this week
 
-Starting from my earlier prototypes, this week I rebuilt the home page around one search box (with postcode lookup), added the urgent help page, language picker, voice input, the borough picker, help plan with reminders and WhatsApp sharing, phone scripts, the money checker, winter help, jargon buster and help-others section. I also built optional server features (Luxor live checks and Nebius AI chat) that switch on with keys, but kept the demo free to run.
+Starting from my earlier prototypes, this week I rebuilt the home page around one search box (with postcode lookup), added the urgent help page, a chatbot (built-in, with optional free AI), language picker, voice input, the borough picker, help plan with reminders and WhatsApp sharing, phone scripts, the money checker, winter help, jargon buster and help-others section. I also built optional server features (Luxor live checks and Nebius AI chat) that switch on with keys, but kept the demo free to run.
 
 ## What changed after feedback
 
@@ -158,7 +176,8 @@ Innovation is not always about building something new, but making what already e
 
 ## Limits and what's next
 
-- The built-in matcher uses keywords, so it can miss unusual wording. The optional AI chat fixes this when switched on.
+- The built-in helper uses keywords, so it can miss unusual wording. The free AI helper fixes this when a key is set.
+- AI answers can be wrong. The helper says it is automated, suggests only checked services, and tells people to check details with each service.
 - Service details were checked on 19 December 2026 and need regular review.
 - Coverage is national and London-wide services plus a link to each council's help pages. Local services are not yet listed borough by borough.
 - Results are matches, not promises: providers decide eligibility.
