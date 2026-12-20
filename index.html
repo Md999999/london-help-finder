@@ -10,7 +10,7 @@
 <style>
 /* Calm riverside picture book. One thing at a time. Big pictures, few words. */
 /* Palette. London blue #2563A6: buttons and headings. London red #D62839: urgent help and landmark accents. Sunshine yellow #FFD05A: hope and seasonal highlights. Sky blue #E5F2FC: hero and icon backgrounds. Warm ivory #FAF7F0: page. White: cards and search. */
-:root{color-scheme:light dark;--blue:#2563A6;--navy:light-dark(#2563A6,#9cc4ef);--bg:light-dark(#FAF7F0,#0f1826);--panel:light-dark(#FFFFFF,#172336);--ink:light-dark(#1b2536,#f2efe8);--mute:light-dark(#556070,#b3bdcb);--teal:light-dark(#2563A6,#9cc4ef);--hd:light-dark(#2563A6,#cfe3f7);--lk:light-dark(#1f5a98,#9cc4ef);--soft:light-dark(#E5F2FC,#1b2c45);--sky:light-dark(#E5F2FC,#14233a);--peach:light-dark(#fdeef0,#3a1a22);--sun:#FFD05A;--line:light-dark(#e6e1d6,#2a3a55);--red:light-dark(#D62839,#ff8a96)}
+:root{color-scheme:light dark;--blue:light-dark(#2563A6,#9cc4ef);--navy:light-dark(#2563A6,#9cc4ef);--bg:light-dark(#FAF7F0,#0f1826);--panel:light-dark(#FFFFFF,#172336);--ink:light-dark(#1b2536,#f2efe8);--mute:light-dark(#556070,#b3bdcb);--teal:light-dark(#2563A6,#9cc4ef);--hd:light-dark(#2563A6,#cfe3f7);--lk:light-dark(#1f5a98,#9cc4ef);--soft:light-dark(#E5F2FC,#1b2c45);--sky:light-dark(#E5F2FC,#14233a);--peach:light-dark(#fdeef0,#3a1a22);--sun:#FFD05A;--line:light-dark(#e6e1d6,#2a3a55);--red:light-dark(#D62839,#ff8a96)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;padding-bottom:86px}
@@ -158,7 +158,7 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 .urgbox{background:light-dark(#fdecee,#3a1a22);border:2px solid #D62839;border-radius:18px;padding:14px 16px}.urgblob{color:#D62839!important;background:light-dark(#fdecee,#3a1a22)!important}
 .foot .fname{font:800 22px "Plus Jakarta Sans",sans-serif;color:var(--hd);margin:0 0 4px}.foot .ftag{font-size:19px;margin:0 0 10px}.foot .fnote{color:var(--mute);margin:0 0 12px}.f999{font:800 20px "Plus Jakarta Sans",sans-serif;color:var(--red);margin:0 0 12px}.f999 a{color:inherit}
 .flinks{display:flex;gap:18px;flex-wrap:wrap;margin:0}.flinks a{font-weight:800;color:var(--lk);text-decoration:none}
-.botnote{margin:-4px 0 12px;display:flex;align-items:flex-start;gap:8px;font-size:15px;line-height:1.4;color:var(--mute)}.botnote .botdot{margin-top:6px}.chips[hidden]{display:none}.chips:not([hidden])~.log{height:clamp(220px,calc(100dvh - 540px),60vh)}
+.botnote{margin:-4px 0 12px;display:flex;align-items:flex-start;gap:8px;font-size:15px;line-height:1.4;color:var(--mute)}.botnote .botdot{margin-top:6px}.chips[hidden]{display:none}.chips:not([hidden])~.log{height:clamp(200px,calc(100dvh - 600px),60vh)}
 .acts{display:flex;flex-wrap:wrap;gap:8px;align-self:stretch}.acts:empty{display:none}.botnote a{color:var(--red);font-weight:800}.botdot{width:10px;height:10px;border-radius:50%;background:#2563A6;flex:none}.botdot.ai{background:#1f9d55}
 .fab svg{width:24px;height:24px}
 html.hc .fab{background:#000;border:2px solid #fff}
@@ -193,16 +193,17 @@ html.hc .fab{background:#000;border:2px solid #fff}
 .xcard .blob svg{width:32px;height:32px}
 .xcard b{display:block;font:900 18px "Plus Jakarta Sans",sans-serif}.xcard span{font-size:14px;color:var(--mute)}
 .xcard:hover{border-color:var(--c)}
+@media(max-width:400px){.a11y .ab{font-size:13.5px;padding:0 3px}.ab svg{margin-right:3px}.lang select{font-size:14px;width:76px;max-width:76px}}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.lang{flex:none;display:flex;align-items:center;gap:4px;color:var(--blue)}.lang svg{width:22px;height:22px}.lang select{border:0;background:transparent;color:var(--blue);font:700 15px "Atkinson Hyperlegible",sans-serif;min-height:40px;max-width:72px;padding:0;cursor:pointer}
+.lang{flex:none;display:flex;align-items:center;gap:4px;color:var(--blue)}.lang svg{width:22px;height:22px}.lang select{border:0;background:transparent;color:var(--blue);font:700 15px "Atkinson Hyperlegible",sans-serif;min-height:40px;max-width:80px;padding:0;cursor:pointer}
 .ab svg{width:18px;height:18px;margin-right:5px;vertical-align:-3px;color:var(--blue)}.ab[aria-pressed=true] svg{color:#fff}
 .ab.more{padding:0 4px;min-width:40px}.ab.more svg{margin:0;width:22px;height:22px}.a11y .ab{white-space:nowrap}.danger{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin-top:0;min-width:0}
 .d999{flex:999 1 220px;min-width:0;white-space:normal;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;background:#D62839;color:#fff!important;border-radius:14px;min-height:50px;padding:0 12px;text-decoration:none;font:700 17px "Atkinson Hyperlegible",sans-serif;box-shadow:0 3px 0 #a51d2b}.d999 b{font:800 19px "Plus Jakarta Sans",sans-serif}.d999 svg{width:22px;height:22px}
 .durg{flex:1 1 auto;justify-content:center;white-space:nowrap;min-height:44px;display:flex;align-items:center;gap:4px;border:2px solid #D62839;color:var(--red);border-radius:14px;padding:0 12px;font-weight:800;font-size:15px;text-decoration:none;background:var(--panel)}
 html.hc .d999{background:#000;color:#fff;box-shadow:none}
 
-.a11y{display:flex;flex-wrap:wrap;gap:0;justify-content:space-between;width:100%;min-width:0;align-items:center;scrollbar-width:none;padding:2px 0}.a11y::-webkit-scrollbar{display:none}.a11yl{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--sky);color:var(--blue)}.a11yl svg{width:20px;height:20px}
-.ab{flex:none;border:0;background:transparent;color:var(--blue);border-radius:99px;padding:0 7px;min-height:40px;font:700 14px "Atkinson Hyperlegible",sans-serif;cursor:pointer}.ab[aria-pressed=true]{background:#2563A6;border-color:#2563A6;color:#fff}.ab[aria-expanded=true]{border-color:#2563A6;color:var(--blue)}
+.a11y{display:flex;flex-wrap:wrap;gap:0;justify-content:space-between;align-items:center;width:100%;min-width:0;align-items:center;scrollbar-width:none;padding:2px 0}.a11y::-webkit-scrollbar{display:none}.a11yl{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--sky);color:var(--blue)}.a11yl svg{width:20px;height:20px}
+.ab{flex:none;border:0;background:transparent;color:var(--blue);border-radius:99px;padding:0 6px;min-height:40px;font:700 14px "Atkinson Hyperlegible",sans-serif;cursor:pointer}.ab[aria-pressed=true]{background:#2563A6;border-color:#2563A6;color:#fff}.ab[aria-expanded=true]{border-color:#2563A6;color:var(--blue)}
 .easybtn{gap:6px}.easybtn .aa{background:#0d1c2d;color:#FFD05A;border-radius:8px;padding:0 6px;font-weight:900;font-size:14px}
 @media(min-width:640px){}
 .tool{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--t);color:var(--ink);border:2px solid transparent;border-radius:20px;padding:14px;min-height:118px;cursor:pointer;text-decoration:none;font:inherit;box-shadow:0 4px 0 rgba(0,0,0,.07)}
@@ -214,7 +215,7 @@ html.hc .d999{background:#000;color:#fff;box-shadow:none}
 .tool[aria-pressed=true]::after{content:"On";position:absolute;top:10px;right:10px;background:#367fcd;color:#fff;border-radius:99px;padding:1px 9px;font-size:13px;font-weight:800}
 
 @keyframes pulse{0%,100%{transform:scale(.6);opacity:.7}50%{transform:scale(1.15);opacity:1}}
-.fab{position:fixed;right:14px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:35;display:inline-flex;align-items:center;gap:10px;background:#367fcd;color:#fff;border:0;border-radius:99px;padding:10px 18px 10px 12px;min-height:52px;font:800 16px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 24px -8px rgba(15,118,110,.7)}
+.fab{text-decoration:none!important;position:fixed;right:14px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:35;display:inline-flex;align-items:center;gap:10px;background:#367fcd;color:#fff;border:0;border-radius:99px;padding:10px 18px 10px 12px;min-height:52px;font:800 16px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 24px -8px rgba(15,118,110,.7)}
 
 .fab[hidden]{display:none}
 
@@ -283,9 +284,9 @@ html.hc .d999{background:#000;color:#fff;box-shadow:none}
 <style>
 .chat{background:var(--panel);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 18px 40px -26px rgba(0,50,50,.4)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:14px 14px 4px}
-.chips button{flex:none;border:2px solid var(--line);background:var(--t,var(--bg));color:#102439;border-radius:99px;padding:6px 12px;min-height:44px;cursor:pointer;font-weight:700;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+.chips button{flex:none;border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;padding:6px 12px;min-height:44px;cursor:pointer;font-weight:700;font-size:14px;display:inline-flex;gap:6px;align-items:center}
 .chips svg{width:20px;height:20px}
-.log{padding:16px;display:flex;flex-direction:column;gap:14px;height:clamp(260px,calc(100dvh - 470px),64vh);overflow-y:auto}
+.log{padding:16px;display:flex;flex-direction:column;gap:14px;height:clamp(240px,calc(100dvh - 530px),64vh);overflow-y:auto}
 .msg{max-width:88%;padding:12px 16px;border-radius:22px;white-space:pre-wrap}
 .bot{background:light-dark(#fff5d6,#1d3f63);border-bottom-left-radius:6px;align-self:flex-start}
 .me{background:linear-gradient(135deg,#367fcd,#27609c);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
@@ -298,7 +299,7 @@ html.hc .d999{background:#000;color:#fff;box-shadow:none}
 .card .row1{display:flex;gap:12px;align-items:flex-start}
 .card .cb{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
 .card .cb svg{width:26px;height:26px}
-.card .tag{font-size:13px;font-weight:700;color:var(--c)}
+.card .tag{font-size:13px;font-weight:700;color:var(--c)}@media (prefers-color-scheme:dark){.card .tag,.route h3{color:color-mix(in srgb,var(--c) 40%,#fff)}}
 .card h3{font-size:19px;margin:1px 0 4px}.card .why{margin:0 0 4px}
 .facts{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none;font-size:15px}
 .facts li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px;align-items:start}
@@ -316,7 +317,7 @@ html.hc .d999{background:#000;color:#fff;box-shadow:none}
 
 .inbar{display:flex;gap:8px;padding:12px;background:var(--bg)}
 .inbar textarea{flex:1;resize:none;border:2px solid var(--line);border-radius:18px;padding:11px 12px;font-size:16px;background:var(--panel);color:var(--ink);min-height:48px;max-height:140px}
-.tools{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 12px;background:var(--panel)}
+.tools{display:flex;flex-wrap:wrap;gap:6px 16px;padding:2px 16px 12px;background:var(--panel)}.tools .btn{background:none!important;box-shadow:none!important;border:0;min-height:40px;padding:0;color:var(--lk);text-decoration:underline;text-underline-offset:3px;font-size:15px}
 .ex{background:var(--bg);padding:0 12px 14px}.ex summary{cursor:pointer;font-weight:700;padding:10px 6px;min-height:44px;color:var(--hd)}
 
 
@@ -324,7 +325,7 @@ html.hc .d999{background:#000;color:#fff;box-shadow:none}
 </style>
 <section class="view wrap" id="v-chat" data-view="chat" aria-labelledby="chatH" hidden>
   <button class="back" type="button" data-home>← Home</button>
-  <div class="vhead"><span class="blob tint" style="background:#d0e5fb" data-icon="chat"></span><h1 id="chatH">Chat with our helper</h1></div>
+  <div class="vhead"><span class="blob tint" style="background:var(--sky);color:var(--blue)" data-icon="chat"></span><h1 id="chatH">Chat with our helper</h1></div>
   <p class="botnote"><span class="botdot" id="botDot"></span><span><span id="botLabel">Automated helper, not a person.</span> <span id="privNote">Please don't share names, addresses or bank details.</span></span></p>
   <div class="chat">
     <div class="chips" id="chips" aria-label="Quick topics"></div>
@@ -395,7 +396,7 @@ html.hc .d999{background:#000;color:#fff;box-shadow:none}
 </style>
 <section class="view wrap" id="v-check" data-view="check" aria-labelledby="checkH" hidden>
   <button class="back" type="button" data-home>← Home</button>
-  <div class="vhead"><span class="blob tint" style="background:#d0e5fb" data-icon="money"></span><h1 id="checkH">Money you might be missing</h1></div>
+  <div class="vhead"><span class="blob tint" style="background:var(--sky);color:var(--blue)" data-icon="money"></span><h1 id="checkH">Money you might be missing</h1></div>
   <p class="lead">Tap the pictures that are true for you. Nothing is saved or sent.</p>
   <fieldset class="qs" id="qs"><legend style="position:absolute;left:-9999px">Your situation</legend></fieldset>
   <div class="prow"><button class="btn" id="checkBtn" type="button">Show what I might get</button></div>
@@ -491,7 +492,7 @@ html.hc .d999{background:#000;color:#fff;box-shadow:none}
 .idea .k{font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--soft)}.idea h3{font-size:24px;margin:8px 0 6px}.idea p{margin:0 0 12px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 10px}
 .chip{border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:44px;font-weight:700;cursor:pointer;font-size:15px}
-.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.chip[aria-pressed=true]{background:#2563A6;border-color:#2563A6;color:#fff}
 .filters select{border:2px solid var(--line);border-radius:99px;padding:8px 14px;min-height:44px;background:var(--panel);color:var(--ink);font-weight:700;font-size:15px}
 .acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .act{background:var(--panel);border-radius:20px;padding:14px 16px;border:1px solid var(--line);border-top:8px solid var(--a);display:flex;flex-direction:column;gap:6px}
@@ -536,7 +537,7 @@ html.hc .d999{background:#000;color:#fff;box-shadow:none}
 </style>
 <section class="view wrap" id="v-give" data-view="give" aria-labelledby="giveH" hidden>
   <button class="back" type="button" data-home>← Home</button>
-  <div class="vhead"><span class="blob tint" style="background:#d0e5fb" data-icon="heart"></span><h1 id="giveH">Help others, and tell me what you think</h1></div>
+  <div class="vhead"><span class="blob tint" style="background:var(--sky);color:var(--blue)" data-icon="heart"></span><h1 id="giveH">Help others, and tell me what you think</h1></div>
   <div class="acts" id="giveGrid"></div>
   <div class="panel" style="margin-top:18px">
     <h2 style="font-size:21px">Help me make this better</h2>
