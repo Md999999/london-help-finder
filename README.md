@@ -35,7 +35,7 @@ Anyone can try it without an account. Nothing they type is stored.
 
 ## The chatbot
 
-A **Chat** button sits on every page. The helper always says it is automated, not a person, and shows "Call 999" at the top.
+A **Chat** button sits on every page. The chat page is kept simple: one short note ("Automated helper, not a person. Please don't share names, addresses or bank details."), topic buttons that disappear once you start, and a message box that stays on screen. After each answer, any follow-up actions (save all to my plan, money check, breathing exercise) sit together in one row. The red "Call 999" button stays at the top of every page.
 
 **It works in two modes:**
 

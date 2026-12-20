@@ -101,7 +101,7 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:center;margin-top:10px}
 @media(max-width:620px){.hero{grid-template-columns:1fr}}
-.ckey{margin:16px 0 4px;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.ckey p{margin:0;display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.4}.ckey b{color:var(--ink)}.ckey .sw{flex:none;width:30px;height:30px;border-radius:10px;margin-top:2px;box-shadow:0 0 0 2px var(--panel),0 0 0 3px var(--mute)}
+
 .hero2{background:var(--sky);border-radius:28px;padding:22px 18px 0;margin-top:14px;display:grid;gap:8px;overflow:hidden}
 .hero2{padding:16px 18px 22px}.hero2 .map3d svg{max-width:460px;margin:0 auto}@media(min-width:820px){.hero2{padding:24px 40px 30px}.htext{max-width:640px;margin:0 auto;width:100%}}
 .hero2 h1{margin:4px 0 6px;font-size:clamp(28px,7.4vw,44px);line-height:1.12;color:var(--hd)}.status[hidden]{display:none!important}.lead{margin:0 0 14px;font-size:17px;max-width:34em}
@@ -113,14 +113,14 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 .area{display:flex;align-items:center;gap:4px;font-weight:700;font-size:15px;color:var(--mute)}.area svg{width:18px;height:18px;color:#D62839}
 .srow select{flex:1 1 140px;min-width:0;border:2px solid var(--line);border-radius:14px;padding:8px 10px;min-height:48px;background:var(--panel);color:var(--ink);font-size:16px}
 .srow .btn{flex:1 1 100%;min-height:54px;font-size:18px}.srow .fh{background:#D62839;box-shadow:0 3px 0 #a51d2b}.srow select{flex:1 1 160px}.area{flex:1 1 100%}
-.how{margin:10px 0 0;font-size:14px;color:var(--mute);font-weight:700}
+
 .go2{font-weight:800;color:var(--lk);white-space:nowrap}
-.mcheck{display:flex;align-items:center;gap:12px;margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;color:var(--ink);text-decoration:none}.mcheck:hover{border-color:#2563A6}
-.mcheck .mi{width:44px;height:44px;border-radius:14px;background:var(--sky);color:var(--blue);display:grid;place-items:center;flex:none}.mcheck .mi svg{width:24px;height:24px}.mcheck .ar{margin-left:auto;font-size:22px;color:var(--blue)}
+
+
 .grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:420px){.grid.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .more{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.ml{font-weight:700;color:var(--mute);font-size:15px}
 .mt{border:1.5px solid var(--line);background:var(--panel);color:var(--lk);border-radius:99px;padding:0 14px;min-height:42px;font:700 15px "Atkinson Hyperlegible",sans-serif;cursor:pointer}.mt.urg{color:var(--red);border-color:color-mix(in srgb,#D62839 45%,transparent)}
-.everyone{margin:16px 0 4px;background:var(--sky);border-radius:18px;padding:18px;font-weight:800;color:var(--hd);font-size:17px}
+
 .abox{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-top:12px}.abox h2{font-size:19px;margin:0 0 6px}.abox p{margin:0 0 8px}.caps{margin:0;padding-left:1.2em;display:grid;gap:6px}
 .src{margin:10px 0 0;font-size:13px;color:var(--mute)}
 .hero2{background:var(--sky);border-radius:0 0 28px 28px;margin:0 -16px;padding:22px 16px 24px;display:block}
@@ -158,15 +158,16 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 .urgbox{background:light-dark(#fdecee,#3a1a22);border:2px solid #D62839;border-radius:18px;padding:14px 16px}.urgblob{color:#D62839!important;background:light-dark(#fdecee,#3a1a22)!important}
 .foot .fname{font:800 22px "Plus Jakarta Sans",sans-serif;color:var(--hd);margin:0 0 4px}.foot .ftag{font-size:19px;margin:0 0 10px}.foot .fnote{color:var(--mute);margin:0 0 12px}.f999{font:800 20px "Plus Jakarta Sans",sans-serif;color:var(--red);margin:0 0 12px}.f999 a{color:inherit}
 .flinks{display:flex;gap:18px;flex-wrap:wrap;margin:0}.flinks a{font-weight:800;color:var(--lk);text-decoration:none}
-.botnote{margin:-4px 0 12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:15px;color:var(--mute)}.botnote a{color:var(--red);font-weight:800}.botdot{width:10px;height:10px;border-radius:50%;background:#2563A6;flex:none}.botdot.ai{background:#1f9d55}
-.fab{position:fixed;right:14px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:35;display:inline-flex;align-items:center;gap:8px;background:#2563A6;color:#fff!important;border-radius:99px;padding:0 18px 0 14px;min-height:54px;font:800 17px "Plus Jakarta Sans",sans-serif;text-decoration:none;box-shadow:0 10px 24px -8px rgba(37,99,166,.75)}.fab svg{width:24px;height:24px}.fab[hidden]{display:none}
+.botnote{margin:-4px 0 12px;display:flex;align-items:flex-start;gap:8px;font-size:15px;line-height:1.4;color:var(--mute)}.botnote .botdot{margin-top:6px}.chips[hidden]{display:none}.chips:not([hidden])~.log{height:clamp(220px,calc(100dvh - 540px),60vh)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-self:stretch}.acts:empty{display:none}.botnote a{color:var(--red);font-weight:800}.botdot{width:10px;height:10px;border-radius:50%;background:#2563A6;flex:none}.botdot.ai{background:#1f9d55}
+.fab svg{width:24px;height:24px}
 html.hc .fab{background:#000;border:2px solid #fff}
 .map3d{margin:0}.map3d svg{width:100%;height:auto;display:block}
-.marks{list-style:none;counter-reset:m;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:6px 10px}
-.marks li{counter-increment:m;display:grid;grid-template-columns:28px 1fr;column-gap:8px;align-items:center;font-size:14px;color:var(--mute);line-height:1.25}.marks li b,.marks li span{grid-column:2}
-.marks li::before{content:counter(m);grid-row:1/3;grid-column:1;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font-weight:900;font-size:14px;display:grid;place-items:center}
-.marks b{color:var(--ink);font-size:15px}
-.map3d figcaption{margin-top:8px;font-weight:800;color:var(--hd);font-size:15px;text-align:center}
+
+
+
+
+
 .eye{transform-origin:205px 92px;animation:spin 90s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 
 
@@ -199,11 +200,11 @@ html.hc .fab{background:#000;border:2px solid #fff}
 .d999{flex:999 1 220px;min-width:0;white-space:normal;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;background:#D62839;color:#fff!important;border-radius:14px;min-height:50px;padding:0 12px;text-decoration:none;font:700 17px "Atkinson Hyperlegible",sans-serif;box-shadow:0 3px 0 #a51d2b}.d999 b{font:800 19px "Plus Jakarta Sans",sans-serif}.d999 svg{width:22px;height:22px}
 .durg{flex:1 1 auto;justify-content:center;white-space:nowrap;min-height:44px;display:flex;align-items:center;gap:4px;border:2px solid #D62839;color:var(--red);border-radius:14px;padding:0 12px;font-weight:800;font-size:15px;text-decoration:none;background:var(--panel)}
 html.hc .d999{background:#000;color:#fff;box-shadow:none}
-.urglink{flex:1 1 100%;width:100%;display:flex;justify-content:center;align-items:center;gap:6px;border-top:1px solid var(--line);margin-top:0;padding-top:8px;color:var(--red);font-weight:800;text-decoration:none;font-size:16px}.urglink svg{width:22px;height:22px}
+
 .a11y{display:flex;flex-wrap:wrap;gap:0;justify-content:space-between;width:100%;min-width:0;align-items:center;scrollbar-width:none;padding:2px 0}.a11y::-webkit-scrollbar{display:none}.a11yl{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--sky);color:var(--blue)}.a11yl svg{width:20px;height:20px}
 .ab{flex:none;border:0;background:transparent;color:var(--blue);border-radius:99px;padding:0 7px;min-height:40px;font:700 14px "Atkinson Hyperlegible",sans-serif;cursor:pointer}.ab[aria-pressed=true]{background:#2563A6;border-color:#2563A6;color:#fff}.ab[aria-expanded=true]{border-color:#2563A6;color:var(--blue)}
 .easybtn{gap:6px}.easybtn .aa{background:#0d1c2d;color:#FFD05A;border-radius:8px;padding:0 6px;font-weight:900;font-size:14px}
-.qtools{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:6px}@media(min-width:640px){.qtools{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:640px){}
 .tool{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--t);color:var(--ink);border:2px solid transparent;border-radius:20px;padding:14px;min-height:118px;cursor:pointer;text-decoration:none;font:inherit;box-shadow:0 4px 0 rgba(0,0,0,.07)}
 .tool:hover{border-color:var(--teal);transform:translateY(-2px)}
 .tool b{font-size:17px;line-height:1.2;margin-top:6px}.tool small{font-size:14px;color:var(--mute)}
@@ -211,13 +212,13 @@ html.hc .d999{background:#000;color:#fff;box-shadow:none}
 .tool .aa2{font-weight:900;font-size:20px;color:var(--navy)}
 .tool[aria-pressed=true]{border-color:#367fcd;box-shadow:0 0 0 3px #367fcd inset}
 .tool[aria-pressed=true]::after{content:"On";position:absolute;top:10px;right:10px;background:#367fcd;color:#fff;border-radius:99px;padding:1px 9px;font-size:13px;font-weight:800}
-.tbreath{position:relative}.tbreath::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--navy);animation:pulse 4s ease-in-out infinite}
+
 @keyframes pulse{0%,100%{transform:scale(.6);opacity:.7}50%{transform:scale(1.15);opacity:1}}
 .fab{position:fixed;right:14px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:35;display:inline-flex;align-items:center;gap:10px;background:#367fcd;color:#fff;border:0;border-radius:99px;padding:10px 18px 10px 12px;min-height:52px;font:800 16px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 24px -8px rgba(15,118,110,.7)}
-.fab .fd{width:26px;height:26px;border-radius:50%;background:#bbd9f9;animation:pulse 4s ease-in-out infinite}
+
 .fab[hidden]{display:none}
-.calmbox{margin-top:22px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--soft);border-radius:20px;padding:14px 16px}
-.calmbox p{margin:0;flex:1 1 220px}
+
+
 .winterbar{display:none;margin-top:14px;background:var(--panel);border:1px solid var(--line);border-left:6px solid #FFD05A;border-radius:14px;padding:10px 14px;gap:10px;align-items:center;flex-wrap:wrap}
 .winterbar.on{display:flex}.winterbar p{margin:0;flex:1 1 220px;font-size:15px}
 </style>
@@ -284,7 +285,7 @@ html.hc .d999{background:#000;color:#fff;box-shadow:none}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:14px 14px 4px}
 .chips button{flex:none;border:2px solid var(--line);background:var(--t,var(--bg));color:#102439;border-radius:99px;padding:6px 12px;min-height:44px;cursor:pointer;font-weight:700;font-size:14px;display:inline-flex;gap:6px;align-items:center}
 .chips svg{width:20px;height:20px}
-.log{padding:16px;display:flex;flex-direction:column;gap:14px;min-height:220px;max-height:64vh;overflow-y:auto}
+.log{padding:16px;display:flex;flex-direction:column;gap:14px;height:clamp(260px,calc(100dvh - 470px),64vh);overflow-y:auto}
 .msg{max-width:88%;padding:12px 16px;border-radius:22px;white-space:pre-wrap}
 .bot{background:light-dark(#fff5d6,#1d3f63);border-bottom-left-radius:6px;align-self:flex-start}
 .me{background:linear-gradient(135deg,#367fcd,#27609c);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
@@ -311,32 +312,30 @@ html.hc .d999{background:#000;color:#fff;box-shadow:none}
 .script{background:var(--soft)}.live{border:2px solid #d6a100;background:light-dark(#fff9e6,#0d1d2e)}
 .script b,.live b{display:block;margin-bottom:4px}.live ul{margin:6px 0 0;padding-left:1.1em;color:var(--mute)}.live small{display:block;margin-top:6px;color:var(--mute)}
 .c-money{--c:#1e4269}.c-food{--c:#275f9b}.c-housing{--c:#4589d1}.c-youth{--c:#27609d}.c-help{--c:#2a66a7}.c-older{--c:#1b3c5f}.c-mind{--c:#498bd1}.c-health{--c:#204770}.c-abuse{--c:#2e71b9}.c-scam{--c:#357ecc}.c-local{--c:#224b77}.c-access{--c:#27609c}.c-skills{--c:#2e72ba}
-.lab{display:block;padding:12px 16px 0;font-weight:700;font-size:15px;background:var(--bg);border-top:1px solid var(--line)}
-.priv{margin:0;padding:4px 16px 0;font-size:14px;color:var(--mute);background:var(--bg)}
+
+
 .inbar{display:flex;gap:8px;padding:12px;background:var(--bg)}
 .inbar textarea{flex:1;resize:none;border:2px solid var(--line);border-radius:18px;padding:11px 12px;font-size:16px;background:var(--panel);color:var(--ink);min-height:48px;max-height:140px}
-.tools{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 12px;background:var(--bg)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 12px;background:var(--panel)}
 .ex{background:var(--bg);padding:0 12px 14px}.ex summary{cursor:pointer;font-weight:700;padding:10px 6px;min-height:44px;color:var(--hd)}
-.quick{display:flex;flex-wrap:wrap;gap:8px}
-.quick button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:15px}
+
+
 .sum{display:none;margin-top:14px}.sum.on{display:block}.sum pre{white-space:pre-wrap;font:15px/1.5 "Atkinson Hyperlegible",sans-serif;margin:8px 0}
 </style>
 <section class="view wrap" id="v-chat" data-view="chat" aria-labelledby="chatH" hidden>
   <button class="back" type="button" data-home>← Home</button>
   <div class="vhead"><span class="blob tint" style="background:#d0e5fb" data-icon="chat"></span><h1 id="chatH">Chat with our helper</h1></div>
-  <p class="botnote"><span class="botdot" id="botDot"></span><span id="botLabel">Automated helper, not a person.</span> In danger? <a href="tel:999">Call 999</a>.</p>
+  <p class="botnote"><span class="botdot" id="botDot"></span><span><span id="botLabel">Automated helper, not a person.</span> <span id="privNote">Please don't share names, addresses or bank details.</span></span></p>
   <div class="chat">
     <div class="chips" id="chips" aria-label="Quick topics"></div>
     <div class="log" id="log" aria-live="polite"></div>
-    <label for="inp" class="lab">Type, in any language, or tap the microphone</label>
-    <p class="priv" id="privNote">Keep it private: no names, addresses or bank details needed. This page doesn't save your chat.</p>
+    <label for="inp" class="vh">Your message</label>
     <form class="inbar" id="form">
-      <textarea id="inp" rows="1" aria-describedby="privNote" placeholder="For example: I can't pay my rent"></textarea>
+      <textarea id="inp" rows="1" aria-describedby="privNote" placeholder="Type a message"></textarea>
       <button type="button" class="btn alt" id="mic" hidden aria-label="Speak instead of typing"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="width:22px;height:22px"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
       <button class="btn" id="send">Send</button>
     </form>
     <div class="tools"><button class="btn alt sm" id="sumBtn" type="button">Summary for an advisor</button><button class="btn alt sm" id="resetBtn" type="button">Start again</button></div>
-    <details class="ex extra"><summary>See example messages</summary><div class="quick" id="quick"></div></details>
   </div>
   <div class="panel sum" id="sum" aria-live="polite"><h3 style="font-size:18px">Show this to Citizens Advice, your council or a support worker</h3><pre id="sumText"></pre><button class="btn" id="copyBtn" type="button">Copy summary</button> <span id="copyMsg" style="color:var(--mute);font-size:14px"></span></div>
 </section>
@@ -902,8 +901,6 @@ function card(d,why){
   c.appendChild(r);return c}
 
 /* ---------- chat ---------- */
-const QUICK=[["Single mum, hours cut","I'm a single mum with two kids. My hours at work got cut and I'm behind on rent and bills."],["Pensioner, cold home","I'm 72 and live alone. My heating bills are too high and I've only got my state pension."],["I'm 15 and bored","I'm 15, I'm bored after school and want somewhere to hang out with my friends and learn music."],["19, no job","I'm 19, I left college and I've had no job for months."],["No food today","We have no food in the house today and I get paid next week."],["Someone sleeping rough","There's a man sleeping in the doorway near my flat and it's freezing tonight. How can I help him?"],["Caring for mum","I look after my mum who has dementia and I'm exhausted."],["Feeling low at Christmas","Christmas is really hard for me this year. I feel lonely and low."],["Partner checks my phone","My partner checks my phone, takes my money and won't let me see my friends."],["Yoruba example","Mo n gbe ni London, owo mi ti tan, mi o le ra ounje fun awon omo mi."]];
-QUICK.push(["I'm 16, want a trade","I'm 16 and I want to learn a trade like electrician or carpentry. How do I start?"],["Autistic, need support","I'm autistic and finding work and forms really hard. What support is there?"]);
 const log=$('log'),form=$('form'),inp=$('inp'),mic=$('mic');const hist=[];let shown=new Set();
 function setMode(on){$('modeText').textContent=on?(on==='nebius'?'AI on':'Ready, any language'):'Ready to help';$('modeDot').style.background=on?"#94bbe4":"#ffc209"}
 setMode(false);
@@ -994,7 +991,7 @@ function findBorough(t){const low=' '+t.toLowerCase().replace(/[^a-z ]/g,' ')+' 
   for(const [n] of BOROUGHS){const first=n.toLowerCase().split(' ')[0];if(first.length>4&&!['city','barking','hammersmith','kensington','kingston','richmond'].includes(first)&&low.includes(' '+first+' '))return n}
   return null}
 async function send(text){text=text.trim();if(!text||busy)return;busy=true;if(location.hash!=='#chat')location.hash='#chat';
-  say('user',text);hist.push({r:'user',t:text});inp.value='';
+  say('user',text);hist.push({r:'user',t:text});inp.value='';$('chips').hidden=true;
   const found=findBorough(text);if(found&&found!==borough){shown.delete('my_council');borough=found;boroSel.value=found;store.set('lhf2-boro',found);$('hloc').value=found;drawWinter();say('bot',`I've set your borough to ${found}, so you'll see ${found} Council's own help too. You can change it on the home page under "Where in London?".`)}
   let res;const think=()=>{const t=el('div','msg bot think');t.setAttribute('aria-label','Finding help');t.innerHTML='<i></i><i></i><i></i>';log.appendChild(t);scroll();return t};
   if(sample){const t=think();try{res=parse((await sample(prompt(),{cache:false})).text)}catch(e){if(e&&e.code==='not_granted'){sample=null;setMode(false)}res=offline(text)}t.remove()}
@@ -1007,9 +1004,10 @@ async function send(text){text=text.trim();if(!text||busy)return;busy=true;if(lo
   say('bot',res.reply||"Here's what I found.",res.urgent?'urgent':'');
   if(res.meta)log.appendChild(el('div','meta',`AI answer (${res.meta.provider||'AI'}) in ${(res.meta.ms/1000).toFixed(1)} s. Check details with each service.`));
   if(picks.length)cards(picks);if(ab)say('bot',safetyNote(ab.kind),'urgent');if(res.question)say('bot',res.question);
-  const link=(txt,h)=>{const b=el('a','btn alt sm',txt);b.href=h;b.style.alignSelf='flex-start';log.appendChild(b)};
-  const savable=picks.map(p=>p.id).filter(i=>i!=='emergency'&&svc(i));if(savable.length>1){const sa=el('button','btn sm','Save all to my plan');sa.type='button';sa.style.alignSelf='flex-start';sa.onclick=()=>{savable.forEach(i=>{if(!inPlan(i))togglePlan(i)});sa.textContent='Saved. Open my plan';sa.onclick=()=>{location.hash='#plan'}};log.appendChild(sa)}
-  if(!ab&&picks.some(p=>['mind','health'].includes(svc(p.id).cat))){const bb=el('button','btn alt sm','Feeling overwhelmed? Breathe with me for 1 minute');bb.type='button';bb.style.alignSelf='flex-start';bb.onclick=openB;log.appendChild(bb)}
+  const acts=el('div','acts');log.appendChild(acts);
+  const link=(txt,h)=>{const b=el('a','btn alt sm',txt);b.href=h;acts.appendChild(b)};
+  const savable=picks.map(p=>p.id).filter(i=>i!=='emergency'&&svc(i));if(savable.length>1){const sa=el('button','btn sm','Save all to my plan');sa.type='button';sa.onclick=()=>{savable.forEach(i=>{if(!inPlan(i))togglePlan(i)});sa.textContent='Saved. Open my plan';sa.onclick=()=>{location.hash='#plan'}};acts.appendChild(sa)}
+  if(!ab&&picks.some(p=>['mind','health'].includes(svc(p.id).cat))){const bb=el('button','btn alt sm','Feeling overwhelmed? Breathe with me for 1 minute');bb.type='button';bb.onclick=openB;acts.appendChild(bb)}
   if(picks.some(p=>svc(p.id).cat==='skills'))link('See the skills route map','#skills');
   if(picks.some(p=>svc(p.id).cat==='access'))link('More disability support','#access');
   if(!ab&&picks.some(p=>svc(p.id).cat==='money'))link('Check for money I might be missing','#check');
@@ -1036,7 +1034,7 @@ $('hsearch').addEventListener('submit',async e=>{e.preventDefault();const q=$('h
 $('hq').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('hsearch').requestSubmit()}});
 $('lang').onchange=e=>{const v=e.target.value;if(!v)return;window.open('https://london--help--finder-vercel-app.translate.goog/?_x_tr_sl=en&_x_tr_tl='+encodeURIComponent(v)+'&_x_tr_hl='+encodeURIComponent(v),'_blank','noopener');e.target.value=''};
 inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send(inp.value)}});
-QUICK.forEach(([l,t])=>{const b=el('button','',l);b.type='button';b.onclick=()=>send(t);$('quick').appendChild(b)});
+
 const TILES=[["Money", "var(--panel)", "wallet", "Bills, benefits and debt", "I'm worried about money and paying my bills."], ["Food", "var(--panel)", "fork", "Food banks and free meals", "I need help getting food."], ["Home and rent", "var(--panel)", "home", "Housing, homelessness and heating", "I'm worried about my home or paying rent."], ["Health", "var(--panel)", "heartpulse", "Healthcare and health advice", "I have a health problem and I don't know where to go."], ["Wellbeing", "var(--panel)", "handheart", "Feeling low, loneliness and friendship", "I've been feeling worried, low and lonely and I'd like someone to talk to."], ["Jobs and skills", "var(--panel)", "briefcase", "Training, courses and work", "I want to find work or learn a skill or trade."], ["Disability", "var(--panel)", "access", "Access, disability and conditions", "I'm disabled or neurodivergent and I need support."], ["Older people and carers", "var(--panel)", "people2", "Care, benefits and companionship", "I'm an older person or a carer and I'd like some help."], ["Children and families", "var(--panel)", "family", "Childcare, family support and activities", "I'm a parent and I need help with my children: free meals, childcare or free activities."]];
 TILES.forEach(([l,c,ic,lm,t],ti)=>{const mk=()=>{const b=el('button','tile tint'+(ti>5?' xt':''));b.type='button';b.style.setProperty('--t',c);b.innerHTML=svg(ic);b.appendChild(el('span','',l));b.appendChild(el('small','tlm',lm));b.onclick=()=>send(t);return b};$('grid').appendChild(mk());$('grid2').appendChild(mk());
   const ch=el('button','tint');ch.type='button';ch.style.setProperty('--t',c);ch.innerHTML=svg(ic);ch.appendChild(el('span','',l));ch.onclick=()=>send(t);$('chips').appendChild(ch)});
@@ -1151,7 +1149,7 @@ function phase(inhale){clearInterval(tick);const len=inhale?4:6;let n=len;
 function openB(){br.classList.add('on');round=0;dots();$('bagain').hidden=true;$('bclose').textContent="I'm done";clearInterval(tick);ball.classList.remove('in','out');setTimeout(()=>phase(true),60);$('bclose').focus()}
 $('bagain').onclick=openB;
 const closeB=()=>{br.classList.remove('on');clearInterval(tick);ball.classList.remove('in','out');};$('bclose').onclick=closeB;
-function welcome(){log.innerHTML='';say('bot',"Hello, I'm the London Help Finder helper. Tell me what's going on, or ask me a question, like \"What is PIP?\" or \"How do I get a food bank referral?\" You can type, speak or tap a topic above.")}
+function welcome(){log.innerHTML='';say('bot',"Hi, I'm the London Help Finder helper. What's going on? Tap a topic, or ask me something like \"What is PIP?\"");$('chips').hidden=false}
 function wipe(){hist.length=0;shown=new Set();inp.value='';$('sum').classList.remove('on');welcome();$('plist').innerHTML='';planNotes.value='';stopSpeak();location.hash='#home'}
 $('qexit').addEventListener('click',e=>{e.preventDefault();wipe();try{window.open('https://www.bbc.co.uk/weather','_blank','noopener')}catch(_){}try{location.replace('https://www.google.co.uk')}catch(_){}});
 let escAt=0;document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(br.classList.contains('on')){closeB();return}const n=Date.now();if(n-escAt<800){wipe();location.replace('https://www.bbc.co.uk/weather')}escAt=n});
