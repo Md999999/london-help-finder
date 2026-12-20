@@ -62,7 +62,7 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
       <button type="button" class="ab" data-mode="easy" aria-pressed="false"><span data-icon="textsize"></span>Easy Read</button>
       <button type="button" class="ab more" id="easierBtn" aria-expanded="false" aria-controls="easier" aria-label="More accessibility options" title="More options"><span data-icon="gear"></span></button>
     </div>
-    <a class="urglink" href="#urgent"><span data-icon="alert"></span>Need urgent help?</a>
+    <div class="danger" role="region" aria-label="Emergency"><a class="d999" href="tel:999"><span data-icon="phone"></span><span>In danger? <b>Call 999</b></span></a><a class="durg" href="#urgent" aria-label="Other urgent help">More help <span aria-hidden="true">&rsaquo;</span></a></div>
     <span class="status" hidden><span class="dot" id="modeDot"></span><span id="modeText"></span></span>
   </div>
 </div></header>
@@ -154,8 +154,10 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 .wbtn{width:100%;min-height:52px;font-size:17px;background:var(--panel)!important;border:1.5px solid var(--line)}
 .hiw{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:18px}.hiw li{display:flex;gap:16px;align-items:flex-start}.hiw b{font:800 19px "Plus Jakarta Sans",sans-serif;color:var(--hd)}.hiw p{margin:2px 0 0;color:var(--mute)}
 .hic{flex:none;width:52px;height:52px;border-radius:16px;background:var(--sky);color:var(--blue);display:grid;place-items:center}.hic svg{width:26px;height:26px}
+.d999.big{min-height:62px;font-size:20px;margin:0 0 16px}.d999.big b{font-size:24px}
 .urgbox{background:light-dark(#fdecee,#3a1a22);border:2px solid #D62839;border-radius:18px;padding:14px 16px}.urgblob{color:#D62839!important;background:light-dark(#fdecee,#3a1a22)!important}
-.foot .fname{font:800 22px "Plus Jakarta Sans",sans-serif;color:var(--hd);margin:0 0 4px}.foot .ftag{font-size:19px;margin:0 0 10px}.foot .fnote{color:var(--mute);margin:0 0 12px}.flinks{display:flex;gap:18px;flex-wrap:wrap;margin:0}.flinks a{font-weight:800;color:var(--lk);text-decoration:none}
+.foot .fname{font:800 22px "Plus Jakarta Sans",sans-serif;color:var(--hd);margin:0 0 4px}.foot .ftag{font-size:19px;margin:0 0 10px}.foot .fnote{color:var(--mute);margin:0 0 12px}.f999{font:800 20px "Plus Jakarta Sans",sans-serif;color:var(--red);margin:0 0 12px}.f999 a{color:inherit}
+.flinks{display:flex;gap:18px;flex-wrap:wrap;margin:0}.flinks a{font-weight:800;color:var(--lk);text-decoration:none}
 .map3d{margin:0}.map3d svg{width:100%;height:auto;display:block}
 .marks{list-style:none;counter-reset:m;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:6px 10px}
 .marks li{counter-increment:m;display:grid;grid-template-columns:28px 1fr;column-gap:8px;align-items:center;font-size:14px;color:var(--mute);line-height:1.25}.marks li b,.marks li span{grid-column:2}
@@ -190,7 +192,11 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .lang{flex:none;display:flex;align-items:center;gap:4px;color:var(--blue)}.lang svg{width:22px;height:22px}.lang select{border:0;background:transparent;color:var(--blue);font:700 15px "Atkinson Hyperlegible",sans-serif;min-height:40px;max-width:72px;padding:0;cursor:pointer}
 .ab svg{width:18px;height:18px;margin-right:5px;vertical-align:-3px;color:var(--blue)}.ab[aria-pressed=true] svg{color:#fff}
-.ab.more{padding:0 4px;min-width:40px}.ab.more svg{margin:0;width:22px;height:22px}.a11y .ab{white-space:nowrap}.urglink{flex:1 1 100%;width:100%;display:flex;justify-content:center;align-items:center;gap:6px;border-top:1px solid var(--line);margin-top:0;padding-top:8px;color:var(--red);font-weight:800;text-decoration:none;font-size:16px}.urglink svg{width:22px;height:22px}
+.ab.more{padding:0 4px;min-width:40px}.ab.more svg{margin:0;width:22px;height:22px}.a11y .ab{white-space:nowrap}.danger{flex:1 1 100%;display:flex;gap:8px;align-items:stretch;margin-top:2px}
+.d999{flex:1 1 auto;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:8px;background:#D62839;color:#fff!important;border-radius:14px;min-height:50px;padding:0 12px;text-decoration:none;font:700 17px "Atkinson Hyperlegible",sans-serif;box-shadow:0 3px 0 #a51d2b}.d999 b{font:800 19px "Plus Jakarta Sans",sans-serif}.d999 svg{width:22px;height:22px}
+.durg{flex:none;display:flex;align-items:center;gap:4px;border:2px solid #D62839;color:var(--red);border-radius:14px;padding:0 12px;font-weight:800;font-size:15px;text-decoration:none;background:var(--panel)}
+html.hc .d999{background:#000;color:#fff;box-shadow:none}
+.urglink{flex:1 1 100%;width:100%;display:flex;justify-content:center;align-items:center;gap:6px;border-top:1px solid var(--line);margin-top:0;padding-top:8px;color:var(--red);font-weight:800;text-decoration:none;font-size:16px}.urglink svg{width:22px;height:22px}
 .a11y{display:flex;flex-wrap:nowrap;gap:0;justify-content:space-between;width:100%;min-width:0;align-items:center;scrollbar-width:none;padding:2px 0}.a11y::-webkit-scrollbar{display:none}.a11yl{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--sky);color:var(--blue)}.a11yl svg{width:20px;height:20px}
 .ab{flex:none;border:0;background:transparent;color:var(--blue);border-radius:99px;padding:0 8px;min-height:40px;font:700 14px "Atkinson Hyperlegible",sans-serif;cursor:pointer}.ab[aria-pressed=true]{background:#2563A6;border-color:#2563A6;color:#fff}.ab[aria-expanded=true]{border-color:#2563A6;color:var(--blue)}
 .easybtn{gap:6px}.easybtn .aa{background:#0d1c2d;color:#FFD05A;border-radius:8px;padding:0 6px;font-weight:900;font-size:14px}
@@ -265,6 +271,7 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 <section class="view wrap" id="v-urgent" data-view="urgent" aria-labelledby="urgH" hidden>
   <div class="vhead"><span class="blob tint urgblob" data-icon="alert"></span><h1 id="urgH">Need urgent help?</h1></div>
   <p class="urgbox"><b>If you or someone else is in danger right now, call 999.</b> If you can't speak, call 999 and press 55 when asked.</p>
+  <a class="d999 big" href="tel:999"><span data-icon="phone"></span><span><b>Call 999</b> now</span></a>
   <div class="cards" id="urgCards"></div>
 </section>
 
@@ -593,7 +600,8 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 <footer class="foot"><div class="wrap">
   <p class="fname">London Help Finder</p>
   <p class="ftag">Help exists. Finding it shouldn't be hard.</p>
-  <p class="fnote">Prototype by Mosope Dada. Details last checked 19 December 2026. This is not an emergency service: if you are in danger, call 999.</p>
+  <p class="fnote">Prototype by Mosope Dada. Details last checked 19 December 2026. This is not an emergency service.</p>
+  <p class="f999">If you are in danger, call <a href="tel:999">999</a>.</p>
   <p class="flinks"><a href="#about">About</a><a href="#about">Privacy and safety</a><a href="#browse">All topics</a></p>
 </div></footer>
 
