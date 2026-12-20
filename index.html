@@ -9,26 +9,26 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 /* Calm riverside picture book. One thing at a time. Big pictures, few words. */
-/* Two colours only. Blue = calm, trust and safety (help you can rely on). Sunshine yellow = hope and action (your next step). Everything else is neutral. */
-:root{color-scheme:light dark;--navy:light-dark(#2f55d4,#c9d4ff);--bg:light-dark(#fffcf2,#101835);--panel:light-dark(#ffffff,#16224a);--ink:light-dark(#131e43,#fff7df);--mute:light-dark(#4a5578,#b9c3e6);--teal:#2f55d4;--hd:light-dark(#2f55d4,#99abe6);--lk:light-dark(#283f8a,#b2c0ec);--soft:light-dark(#e4eafd,#1c2d62);--sky:light-dark(#fff0c4,#1a295b);--peach:light-dark(#fff6dc,#16234d);--sun:#ffce3c;--line:light-dark(#dbe3fb,#24387b);--red:light-dark(#2a47a7,#ffe8a3)}
+/* Palette. London blue #2563A6: buttons and headings. London red #D62839: urgent help and landmark accents. Sunshine yellow #FFD05A: hope and seasonal highlights. Sky blue #E5F2FC: hero and icon backgrounds. Warm ivory #FAF7F0: page. White: cards and search. */
+:root{color-scheme:light dark;--blue:#2563A6;--navy:light-dark(#2563A6,#9cc4ef);--bg:light-dark(#FAF7F0,#0f1826);--panel:light-dark(#FFFFFF,#172336);--ink:light-dark(#1b2536,#f2efe8);--mute:light-dark(#556070,#b3bdcb);--teal:light-dark(#2563A6,#9cc4ef);--hd:light-dark(#2563A6,#cfe3f7);--lk:light-dark(#1f5a98,#9cc4ef);--soft:light-dark(#E5F2FC,#1b2c45);--sky:light-dark(#E5F2FC,#14233a);--peach:light-dark(#fdeef0,#3a1a22);--sun:#FFD05A;--line:light-dark(#e6e1d6,#2a3a55);--red:light-dark(#D62839,#ff8a96)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);background-image:radial-gradient(70vw 50vh at 100% 0,light-dark(#fff4d4,#182552),transparent);background-repeat:no-repeat;color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;padding-bottom:86px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;padding-bottom:86px}
 h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:900;line-height:1.12;text-wrap:balance;margin:0}
 a{color:inherit}button,input,textarea,select{font:inherit}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 h1[tabindex]:focus{outline:none}
 .wrap{max-width:860px;margin-inline:auto;padding-inline:max(4vw,14px)}
-.btn{border:0;border-radius:16px;min-height:46px;padding:0 18px;font-weight:700;cursor:pointer;background:var(--sun);color:#0d142d;box-shadow:0 3px 0 #e0a800;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn{border:0;border-radius:16px;min-height:46px;padding:0 18px;font-weight:700;cursor:pointer;background:#2563A6;color:#fff;box-shadow:0 3px 0 #1a4a7d;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 .btn.alt{background:var(--soft);color:var(--ink);box-shadow:none}.btn.sm{min-height:40px;font-size:15px;padding:0 12px}
-.btn[aria-pressed=true]{background:#2f55d4;color:#fff;box-shadow:none}.btn.rec{background:var(--red)}
+.btn[aria-pressed=true]{background:#367fcd;color:#fff;box-shadow:none}.btn.rec{background:var(--red)}
 .ic{width:1em;height:1em;flex:none}
 /* comfort modes */
 html.big body{font-size:20px}
 html.dys body{letter-spacing:.05em;word-spacing:.14em;line-height:1.85}html.dys em,html.dys i{font-style:normal}
 html.calm *{animation:none!important;transition:none!important}html.calm .tint{filter:saturate(.45)}
 html.easy .extra{display:none!important}html.easy body{font-size:19px;line-height:1.75}
-html.hc{--bg:#fff;--panel:#fff;--ink:#000;--mute:#000;--line:#000;--soft:#fff;--sky:#fff;--peach:#fff;--hd:#000;--lk:#2b49ab;color-scheme:light}
+html.hc{--bg:#fff;--panel:#fff;--ink:#000;--mute:#000;--line:#000;--soft:#fff;--sky:#fff;--peach:#fff;--hd:#000;--lk:#2b69ab;color-scheme:light}
 html.hc .tint{background:#fff!important;border:2px solid #000!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -39,27 +39,31 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 
 <style>
 .skip{position:absolute;left:-9999px;top:8px;z-index:50;background:var(--panel);padding:10px 14px;border-radius:12px;border:2px solid var(--teal)}.skip:focus{left:8px}
-.qexit{position:fixed;top:10px;right:10px;z-index:40;background:#0d142d;color:#fff;font-weight:700;text-decoration:none;border-radius:99px;padding:8px 14px;font-size:15px;min-height:44px;display:inline-flex;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-.top{background:linear-gradient(160deg,light-dark(#ffebae,#1d2d62),light-dark(#fff4d3,#1b2a5c) 45%,light-dark(#d7e0fc,#17244e) 80%,var(--bg));padding:14px 0 8px}
+.qexit{position:fixed;top:10px;right:10px;z-index:40;background:#0d1c2d;color:#fff;font-weight:700;text-decoration:none;border-radius:99px;padding:8px 14px;font-size:15px;min-height:44px;display:inline-flex;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.top{background:var(--panel);border-bottom:1px solid var(--line);padding:12px 0 10px}
 .bar1{display:flex;align-items:center;gap:10px;padding-right:110px}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:900 19px "Plus Jakarta Sans",sans-serif;color:var(--hd)}
 .logo svg{width:34px;height:34px}
 .status{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--sun)}
 .bar2{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
-.boro{flex:1 1 100%;display:flex;flex-direction:column;gap:4px;background:color-mix(in srgb,var(--panel) 85%,transparent);border:2px solid #2f55d4;border-radius:18px;padding:10px 12px}
-.boro label{display:flex;align-items:center;gap:6px;font-weight:900;font-size:18px;color:var(--hd)}.boro label svg{width:22px;height:22px;color:#2e4fba}
+.boro{flex:1 1 100%;display:flex;flex-direction:column;gap:4px;background:color-mix(in srgb,var(--panel) 85%,transparent);border:2px solid #367fcd;border-radius:18px;padding:10px 12px}
+.boro label{display:flex;align-items:center;gap:6px;font-weight:900;font-size:18px;color:var(--hd)}.boro label svg{width:22px;height:22px;color:#2e72ba}
 .boro select{border:2px solid var(--line);border-radius:14px;padding:10px 12px;min-height:54px;background:var(--panel);color:var(--ink);font-size:19px;font-weight:700;width:100%}
 </style>
 <header class="top"><div class="wrap">
   <div class="bar1">
-    <a class="logo" href="#home" aria-label="London Help Finder home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#2f55d4"/><path d="M16 33V16h8v17M14.5 16h11M16 16l4-9 4 9M12 33h16" fill="none" stroke="#ffce3c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="20" cy="21" r="2.6" fill="none" stroke="#ffce3c" stroke-width="2"/></svg>London Help Finder</a>
+    <a class="logo" href="#home" aria-label="London Help Finder home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34C9 26 5 20 5 14a7.5 7.5 0 0 1 15-2 7.5 7.5 0 0 1 15 2c0 6-4 12-15 20z" fill="none" stroke="#D62839" stroke-width="3" stroke-linejoin="round"/><path d="M14 21l6-5 6 5v6h-12z" fill="none" stroke="#D62839" stroke-width="2.6" stroke-linejoin="round"/></svg>London Help Finder</a>
   </div>
   <div class="bar2">
-    <div class="boro"><label for="boroSel"><span data-icon="pin"></span>My borough</label>
-    <select id="boroSel"><option value="">Choose your area (optional)</option></select></div>
-    <button class="btn sm easybtn" id="easierBtn" type="button" aria-expanded="false" aria-controls="easier"><span class="aa" aria-hidden="true">Aa</span>Make it easier</button>
-    <span class="status"><span class="dot" id="modeDot"></span><span id="modeText">Getting ready</span></span>
+    <div class="a11y" role="toolbar" aria-label="Accessibility tools">
+      <span class="a11yl" aria-hidden="true"><span data-icon="eye"></span></span>
+      <button type="button" class="ab" data-mode="easy" aria-pressed="false">Easy Read</button>
+      <button type="button" class="ab" data-mode="read" aria-pressed="false">Read aloud</button>
+      <button type="button" class="ab" data-mode="big" aria-pressed="false" aria-label="Bigger text">A+</button>
+      <button type="button" class="ab" id="easierBtn" aria-expanded="false" aria-controls="easier">More</button>
+    </div>
+    <span class="status" hidden><span class="dot" id="modeDot"></span><span id="modeText"></span></span>
   </div>
 </div></header>
 
@@ -98,157 +102,131 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 .hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:center;margin-top:10px}
 @media(max-width:620px){.hero{grid-template-columns:1fr}}
 .ckey{margin:16px 0 4px;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.ckey p{margin:0;display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.4}.ckey b{color:var(--ink)}.ckey .sw{flex:none;width:30px;height:30px;border-radius:10px;margin-top:2px;box-shadow:0 0 0 2px var(--panel),0 0 0 3px var(--mute)}
-.map3d{margin:0}.map3d svg{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 18px rgba(20,60,90,.18))}
+.hero2{background:var(--sky);border-radius:28px;padding:22px 18px 0;margin-top:14px;display:grid;gap:8px;overflow:hidden}
+.hero2{padding:16px 18px 22px}.hero2 .map3d svg{max-width:460px;margin:0 auto}@media(min-width:820px){.hero2{padding:24px 40px 30px}.htext{max-width:640px;margin:0 auto;width:100%}}
+.hero2 h1{margin:4px 0 6px;font-size:clamp(28px,7.4vw,44px);line-height:1.12;color:var(--hd)}.status[hidden]{display:none!important}.lead{margin:0 0 14px;font-size:17px;max-width:34em}
+.search{background:var(--panel);border-radius:22px;padding:14px;box-shadow:0 14px 30px -20px rgba(20,60,110,.45);display:grid;gap:10px}
+.hl{font-weight:800;font-size:17px;color:var(--ink)}
+.sbox{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:16px;padding:0 12px;background:var(--panel)}.sbox:focus-within{border-color:#2563A6}
+.sbox svg{width:22px;height:22px;color:var(--blue);flex:none}.sbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:17px;min-height:52px}
+.srow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.area{display:flex;align-items:center;gap:4px;font-weight:700;font-size:15px;color:var(--mute)}.area svg{width:18px;height:18px;color:#D62839}
+.srow select{flex:1 1 140px;min-width:0;border:2px solid var(--line);border-radius:14px;padding:8px 10px;min-height:48px;background:var(--panel);color:var(--ink);font-size:16px}
+.srow .btn{flex:1 1 100%;min-height:54px;font-size:18px}.srow .fh{background:#D62839;box-shadow:0 3px 0 #a51d2b}.srow select{flex:1 1 160px}.area{flex:1 1 100%}
+.how{margin:10px 0 0;font-size:14px;color:var(--mute);font-weight:700}
+.go2{font-weight:800;color:var(--lk);white-space:nowrap}
+.mcheck{display:flex;align-items:center;gap:12px;margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;color:var(--ink);text-decoration:none}.mcheck:hover{border-color:#2563A6}
+.mcheck .mi{width:44px;height:44px;border-radius:14px;background:var(--sky);color:var(--blue);display:grid;place-items:center;flex:none}.mcheck .mi svg{width:24px;height:24px}.mcheck .ar{margin-left:auto;font-size:22px;color:var(--blue)}
+.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:420px){.grid.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.more{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.ml{font-weight:700;color:var(--mute);font-size:15px}
+.mt{border:1.5px solid var(--line);background:var(--panel);color:var(--lk);border-radius:99px;padding:0 14px;min-height:42px;font:700 15px "Atkinson Hyperlegible",sans-serif;cursor:pointer}.mt.urg{color:var(--red);border-color:color-mix(in srgb,#D62839 45%,transparent)}
+.everyone{margin:16px 0 4px;background:var(--sky);border-radius:18px;padding:18px;font-weight:800;color:var(--hd);font-size:17px}
+.abox{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-top:12px}.abox h2{font-size:19px;margin:0 0 6px}.abox p{margin:0 0 8px}.caps{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.src{margin:10px 0 0;font-size:13px;color:var(--mute)}
+.map3d{margin:0}.map3d svg{width:100%;height:auto;display:block}
 .marks{list-style:none;counter-reset:m;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:6px 10px}
 .marks li{counter-increment:m;display:grid;grid-template-columns:28px 1fr;column-gap:8px;align-items:center;font-size:14px;color:var(--mute);line-height:1.25}.marks li b,.marks li span{grid-column:2}
 .marks li::before{content:counter(m);grid-row:1/3;grid-column:1;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font-weight:900;font-size:14px;display:grid;place-items:center}
 .marks b{color:var(--ink);font-size:15px}
 .map3d figcaption{margin-top:8px;font-weight:800;color:var(--hd);font-size:15px;text-align:center}
-.eye{transform-origin:100px 118px;animation:spin 80s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-.bus{animation:drive 22s linear infinite}@keyframes drive{from{transform:translate(-50px,197px)}to{transform:translate(420px,197px)}}
-.boat{animation:sail 30s linear infinite}@keyframes sail{from{transform:translate(400px,186px)}to{transform:translate(-40px,186px)}}
+.eye{transform-origin:205px 92px;animation:spin 90s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+
+
 .cloud{animation:bob 6s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.bus{transform:translate(60px,197px)}.boat{transform:translate(250px,186px)}}
-html.calm .bus{transform:translate(60px,197px)}html.calm .boat{transform:translate(250px,186px)}
+
+
 .hero h1{font-size:clamp(30px,6.4vw,46px);color:var(--hd)}
 .hero p{margin:8px 0 14px;font-size:1.08em}
 .hero .deco{width:100%;height:auto;max-height:210px}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 6px;padding:0;list-style:none;counter-reset:s}
 .steps li{position:relative;text-align:center;font-weight:700;font-size:15px}
-.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:46px;height:46px;margin:0 auto 6px;border-radius:50%;background:var(--c,#2f55d4);color:#fff;font:900 20px "Plus Jakarta Sans",sans-serif;position:relative;z-index:1}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:46px;height:46px;margin:0 auto 6px;border-radius:50%;background:var(--c,#367fcd);color:#fff;font:900 20px "Plus Jakarta Sans",sans-serif;position:relative;z-index:1}
 .steps li:not(:last-child)::after{content:"";position:absolute;top:23px;left:calc(50% + 26px);right:calc(-50% + 26px);height:4px;border-radius:4px;background:var(--line)}
 .steps small{display:block;font-weight:400;color:var(--mute);font-size:13px}
 .sech{font-size:22px;margin:24px 0 10px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 @media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tile{border:2px solid transparent;background:var(--t);color:#101a39;border-radius:20px;padding:12px 8px;min-height:104px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:700 15px/1.25 "Atkinson Hyperlegible",sans-serif;text-align:center}
-.tile{box-shadow:0 4px 0 rgba(0,0,0,.06)}.tile:hover{border-color:var(--teal);transform:translateY(-2px)}.tile svg{width:38px;height:38px;color:var(--navy)}.tile{color:var(--ink)}.tile .tlm{font:400 12.5px "Atkinson Hyperlegible",sans-serif;color:var(--mute);letter-spacing:.02em;text-transform:uppercase}
+.tile{border:1.5px solid var(--line);background:var(--panel);color:#102439;border-radius:20px;padding:12px 8px;min-height:104px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:700 15px/1.25 "Atkinson Hyperlegible",sans-serif;text-align:center}
+.tile{box-shadow:0 4px 0 rgba(0,0,0,.06)}.tile:hover{border-color:var(--teal);transform:translateY(-2px)}.tile svg{width:30px;height:30px;color:var(--navy);box-sizing:content-box;padding:9px;border-radius:16px;background:var(--sky)}.tile.urg svg{color:#D62839;background:light-dark(#fdecee,#3a1a22)}.tile{color:var(--ink)}.tile .tlm{font:400 13px "Atkinson Hyperlegible",sans-serif;color:var(--mute)}
 .explore{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
 .xcard{display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;align-items:center;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:20px;padding:14px}
 .xcard .blob{width:60px;height:60px;border-radius:18px;background:var(--t);display:grid;place-items:center}
 .xcard .blob svg{width:32px;height:32px}
 .xcard b{display:block;font:900 18px "Plus Jakarta Sans",sans-serif}.xcard span{font-size:14px;color:var(--mute)}
 .xcard:hover{border-color:var(--c)}
-.easybtn{gap:6px}.easybtn .aa{background:#0d142d;color:#ffce3c;border-radius:8px;padding:0 6px;font-weight:900;font-size:14px}
+.a11y{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;scrollbar-width:none;padding:2px 0}.a11y::-webkit-scrollbar{display:none}.a11yl{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--sky);color:var(--blue)}.a11yl svg{width:20px;height:20px}
+.ab{flex:none;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;padding:0 12px;min-height:40px;font:700 14px "Atkinson Hyperlegible",sans-serif;cursor:pointer}.ab[aria-pressed=true]{background:#2563A6;border-color:#2563A6;color:#fff}.ab[aria-expanded=true]{border-color:#2563A6;color:var(--blue)}
+.easybtn{gap:6px}.easybtn .aa{background:#0d1c2d;color:#FFD05A;border-radius:8px;padding:0 6px;font-weight:900;font-size:14px}
 .qtools{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:6px}@media(min-width:640px){.qtools{grid-template-columns:repeat(3,1fr)}}
 .tool{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--t);color:var(--ink);border:2px solid transparent;border-radius:20px;padding:14px;min-height:118px;cursor:pointer;text-decoration:none;font:inherit;box-shadow:0 4px 0 rgba(0,0,0,.07)}
 .tool:hover{border-color:var(--teal);transform:translateY(-2px)}
 .tool b{font-size:17px;line-height:1.2;margin-top:6px}.tool small{font-size:14px;color:var(--mute)}
 .tool .tic{width:44px;height:44px;border-radius:14px;background:var(--panel);color:var(--navy);display:grid;place-items:center}.tool .tic svg{width:26px;height:26px}
 .tool .aa2{font-weight:900;font-size:20px;color:var(--navy)}
-.tool[aria-pressed=true]{border-color:#2f55d4;box-shadow:0 0 0 3px #2f55d4 inset}
-.tool[aria-pressed=true]::after{content:"On";position:absolute;top:10px;right:10px;background:#2f55d4;color:#fff;border-radius:99px;padding:1px 9px;font-size:13px;font-weight:800}
+.tool[aria-pressed=true]{border-color:#367fcd;box-shadow:0 0 0 3px #367fcd inset}
+.tool[aria-pressed=true]::after{content:"On";position:absolute;top:10px;right:10px;background:#367fcd;color:#fff;border-radius:99px;padding:1px 9px;font-size:13px;font-weight:800}
 .tbreath{position:relative}.tbreath::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--navy);animation:pulse 4s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(.6);opacity:.7}50%{transform:scale(1.15);opacity:1}}
-.fab{position:fixed;right:14px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:35;display:inline-flex;align-items:center;gap:10px;background:#2f55d4;color:#fff;border:0;border-radius:99px;padding:10px 18px 10px 12px;min-height:52px;font:800 16px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 24px -8px rgba(15,118,110,.7)}
-.fab .fd{width:26px;height:26px;border-radius:50%;background:#bbc9f9;animation:pulse 4s ease-in-out infinite}
+.fab{position:fixed;right:14px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:35;display:inline-flex;align-items:center;gap:10px;background:#367fcd;color:#fff;border:0;border-radius:99px;padding:10px 18px 10px 12px;min-height:52px;font:800 16px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 24px -8px rgba(15,118,110,.7)}
+.fab .fd{width:26px;height:26px;border-radius:50%;background:#bbd9f9;animation:pulse 4s ease-in-out infinite}
 .fab[hidden]{display:none}
 .calmbox{margin-top:22px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--soft);border-radius:20px;padding:14px 16px}
 .calmbox p{margin:0;flex:1 1 220px}
-.winterbar{display:none;margin-top:14px;background:linear-gradient(120deg,light-dark(#e6ebfd,#121c3c),light-dark(#eaeefd,#121d40));border-radius:18px;padding:12px 14px;gap:10px;align-items:center;flex-wrap:wrap}
+.winterbar{display:none;margin-top:14px;background:var(--panel);border:1px solid var(--line);border-left:6px solid #FFD05A;border-radius:14px;padding:10px 14px;gap:10px;align-items:center;flex-wrap:wrap}
 .winterbar.on{display:flex}.winterbar p{margin:0;flex:1 1 220px;font-size:15px}
 </style>
 <section class="view wrap" id="v-home" data-view="home" aria-label="Home">
-  <div class="hero">
-    <div>
-      <h1>Free help in London, one step at a time</h1>
-      <p>Tap a picture or tell me what's going on, in any language. No forms. No wrong answers.</p>
-      <a class="btn" href="#chat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Talk to me</a>
+  <div class="hero2">
+    <figure class="map3d"><svg viewBox="0 0 400 196" role="img" aria-labelledby="mapT"><title id="mapT">London skyline: Big Ben, a red bus, the London Eye, a red phone box and Tower Bridge</title>
+<ellipse cx="62" cy="34" rx="34" ry="9" fill="#fff"/><ellipse cx="150" cy="50" rx="26" ry="8" fill="#fff"/>
+<circle cx="318" cy="66" r="36" fill="#FFD05A" opacity=".75"/>
+<rect x="14" y="128" width="20" height="54" fill="#a9c3e6"/><polygon points="14,128 24,114 34,128" fill="#a9c3e6"/><rect x="150" y="116" width="18" height="66" fill="#a9c3e6"/><rect x="246" y="124" width="14" height="58" fill="#a9c3e6"/>
+<g class="eye" fill="none" stroke="#2f5f9e" stroke-width="2.5"><circle cx="205" cy="92" r="60" stroke-width="4"/><line x1="205" y1="92" x2="265.0" y2="92.0"/><line x1="205" y1="92" x2="257.0" y2="122.0"/><line x1="205" y1="92" x2="235.0" y2="144.0"/><line x1="205" y1="92" x2="205.0" y2="152.0"/><line x1="205" y1="92" x2="175.0" y2="144.0"/><line x1="205" y1="92" x2="153.0" y2="122.0"/><line x1="205" y1="92" x2="145.0" y2="92.0"/><line x1="205" y1="92" x2="153.0" y2="62.0"/><line x1="205" y1="92" x2="175.0" y2="40.0"/><line x1="205" y1="92" x2="205.0" y2="32.0"/><line x1="205" y1="92" x2="235.0" y2="40.0"/><line x1="205" y1="92" x2="257.0" y2="62.0"/><ellipse cx="265.0" cy="92.0" rx="6" ry="4.5" fill="#fff" stroke="#2f5f9e" stroke-width="2.5"/><ellipse cx="257.0" cy="122.0" rx="6" ry="4.5" fill="#fff" stroke="#2f5f9e" stroke-width="2.5"/><ellipse cx="235.0" cy="144.0" rx="6" ry="4.5" fill="#fff" stroke="#2f5f9e" stroke-width="2.5"/><ellipse cx="205.0" cy="152.0" rx="6" ry="4.5" fill="#fff" stroke="#2f5f9e" stroke-width="2.5"/><ellipse cx="175.0" cy="144.0" rx="6" ry="4.5" fill="#fff" stroke="#2f5f9e" stroke-width="2.5"/><ellipse cx="153.0" cy="122.0" rx="6" ry="4.5" fill="#fff" stroke="#2f5f9e" stroke-width="2.5"/><ellipse cx="145.0" cy="92.0" rx="6" ry="4.5" fill="#fff" stroke="#2f5f9e" stroke-width="2.5"/><ellipse cx="153.0" cy="62.0" rx="6" ry="4.5" fill="#fff" stroke="#2f5f9e" stroke-width="2.5"/><ellipse cx="175.0" cy="40.0" rx="6" ry="4.5" fill="#fff" stroke="#2f5f9e" stroke-width="2.5"/><ellipse cx="205.0" cy="32.0" rx="6" ry="4.5" fill="#fff" stroke="#2f5f9e" stroke-width="2.5"/><ellipse cx="235.0" cy="40.0" rx="6" ry="4.5" fill="#fff" stroke="#2f5f9e" stroke-width="2.5"/><ellipse cx="257.0" cy="62.0" rx="6" ry="4.5" fill="#fff" stroke="#2f5f9e" stroke-width="2.5"/></g>
+<path d="M205 92 188 182M205 92l20 90" stroke="#2f5f9e" stroke-width="5" stroke-linecap="round"/><circle cx="205" cy="92" r="5" fill="#2f5f9e"/>
+<rect x="42" y="70" width="40" height="112" fill="#2f5f9e"/><polygon points="40,72 62,22 84,72" fill="#2f5f9e"/><circle cx="62" cy="90" r="11" fill="#fff"/><path d="M62 90v-7M62 90l5 3" stroke="#2f5f9e" stroke-width="2.4" stroke-linecap="round"/>
+<g fill="#fff"><rect x="52" y="112" width="5" height="10"/><rect x="67" y="112" width="5" height="10"/><rect x="52" y="132" width="5" height="10"/><rect x="67" y="132" width="5" height="10"/><rect x="52" y="152" width="5" height="10"/><rect x="67" y="152" width="5" height="10"/></g>
+<g class="bus"><rect x="92" y="118" width="104" height="54" rx="9" fill="#D62839"/><g fill="#fff"><rect x="102" y="126" width="18" height="12" rx="2"/><rect x="125" y="126" width="18" height="12" rx="2"/><rect x="148" y="126" width="18" height="12" rx="2"/><rect x="171" y="126" width="18" height="12" rx="2"/><rect x="102" y="146" width="18" height="12" rx="2"/><rect x="125" y="146" width="18" height="12" rx="2"/><rect x="148" y="146" width="18" height="12" rx="2"/><rect x="171" y="146" width="18" height="12" rx="2"/></g><circle cx="116" cy="176" r="9" fill="#3a4556"/><circle cx="172" cy="176" r="9" fill="#3a4556"/></g>
+<path d="M262 182v-44a14 10 0 0 1 28 0v44z" fill="#D62839"/><g fill="#fff"><rect x="267" y="146" width="7" height="6"/><rect x="278" y="146" width="7" height="6"/><rect x="267" y="156" width="7" height="6"/><rect x="278" y="156" width="7" height="6"/><rect x="267" y="166" width="7" height="6"/><rect x="278" y="166" width="7" height="6"/></g>
+<rect x="300" y="96" width="36" height="86" fill="#2f5f9e"/><polygon points="300,98 318,62 336,98" fill="#2f5f9e"/><rect x="358" y="96" width="36" height="86" fill="#2f5f9e"/><polygon points="358,98 376,62 394,98" fill="#2f5f9e"/>
+<rect x="336" y="106" width="22" height="9" fill="#2f5f9e"/><rect x="336" y="140" width="22" height="9" fill="#2f5f9e"/>
+<g fill="#fff"><rect x="312" y="110" width="12" height="16"/><rect x="370" y="110" width="12" height="16"/><rect x="312" y="144" width="12" height="16"/><rect x="370" y="144" width="12" height="16"/></g>
+<rect x="6" y="182" width="388" height="4" rx="2" fill="#a9c3e6"/></svg></figure>
+    <div class="htext">
+    <h1>Free help in London, one step at a time</h1>
+    <p class="lead">Help exists. Finding it shouldn't be hard. Tell us in your own words, in any language.</p>
+    <form class="search" id="hsearch" role="search" aria-label="Find help">
+      <label for="hq" class="hl">What do you need help with?</label>
+      <div class="sbox"><span data-icon="chat" aria-hidden="true"></span><input id="hq" type="text" placeholder="For example: I can't pay my rent" autocomplete="off" enterkeyhint="search"></div>
+      <div class="srow"><label class="area" for="boroSel"><span data-icon="pin"></span>Your borough (optional)</label><select id="boroSel"><option value="">All of London</option></select><button class="btn fh" type="submit">Find help</button></div>
+    </form>
+    <p class="how">Tell us <span aria-hidden="true">&rarr;</span> see matched help <span aria-hidden="true">&rarr;</span> save your plan</p>
     </div>
-    <figure class="map3d">
-    <svg viewBox="0 0 400 250" role="img" aria-labelledby="mapT">
-      <title id="mapT">A 3D picture of London: Big Ben, the London Eye, St Paul's Cathedral, the Shard, the Gherkin and Tower Bridge beside the River Thames, with a red bus</title>
-      <defs><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d1dbfb"/><stop offset="1" stop-color="#fff6dc"/></linearGradient>
-      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9e1fc"/><stop offset="1" stop-color="#99abe6"/></linearGradient></defs>
-      <rect width="400" height="250" rx="24" fill="url(#skyG)"/>
-      <circle cx="352" cy="42" r="20" fill="#ffce3c"/><circle cx="352" cy="42" r="30" fill="#ffce3c" opacity=".25"/>
-      <g fill="#fff" class="cloud"><ellipse cx="150" cy="40" rx="26" ry="10"/><ellipse cx="168" cy="33" rx="16" ry="10"/><ellipse cx="290" cy="62" rx="20" ry="8"/></g>
-      <!-- ground slab -->
-      <polygon points="8,198 372,198 392,182 28,182" fill="#a5b5e9"/>
-      <polygon points="8,198 372,198 372,222 8,222" fill="#5875d5"/>
-      <polygon points="372,198 392,182 392,206 372,222" fill="#3153c3"/>
-      <polygon points="24,185 389,185 382,191 17,191" fill="#6a84da"/>
-      <path class="wv2" d="M20 188h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
-      <polygon points="16,192 381,192 375,197 10,197" fill="#b8c4ed"/>
-      <!-- 1 Big Ben -->
-      <polygon points="44,84 52,79 52,179 44,184" fill="#4364d0"/>
-      <rect x="30" y="84" width="14" height="100" fill="#ffdb6e"/>
-      <g stroke="#4364d0" stroke-width="1"><line x1="33" y1="112" x2="33" y2="180"/><line x1="37" y1="112" x2="37" y2="180"/><line x1="41" y1="112" x2="41" y2="180"/></g>
-      <polygon points="46,86 54,81 54,101 46,106" fill="#4364d0"/><rect x="28" y="86" width="18" height="20" fill="#ffe084"/>
-      <circle cx="37" cy="96" r="6.5" fill="#fff" stroke="#243e92" stroke-width="1.5"/><path d="M37 96V91.5M37 96l3 2" stroke="#1e3069" stroke-width="1.4" stroke-linecap="round"/>
-      <polygon points="28,86 37,58 46,86" fill="#283e88"/><polygon points="46,86 37,58 54,81" fill="#1d2e66"/><line x1="37" y1="58" x2="37" y2="50" stroke="#e0a800" stroke-width="2"/>
-      <!-- 2 London Eye -->
-      <path d="M100 118 84 184M100 118 116 184" stroke="#6580d9" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="104" cy="115" r="48" fill="none" stroke="#a5b5e9" stroke-width="2.5"/>
-      <g class="eye"><circle cx="100" cy="118" r="48" fill="none" stroke="#f8fbff" stroke-width="3.5"/><circle cx="100" cy="118" r="42" fill="none" stroke="#dce3fc" stroke-width="1.2"/>
-      <g stroke="#dce3fc" stroke-width="1"><line x1="100" y1="118" x2="148.0" y2="118.0"/><line x1="100" y1="118" x2="141.6" y2="142.0"/><line x1="100" y1="118" x2="124.0" y2="159.6"/><line x1="100" y1="118" x2="100.0" y2="166.0"/><line x1="100" y1="118" x2="76.0" y2="159.6"/><line x1="100" y1="118" x2="58.4" y2="142.0"/><line x1="100" y1="118" x2="52.0" y2="118.0"/><line x1="100" y1="118" x2="58.4" y2="94.0"/><line x1="100" y1="118" x2="76.0" y2="76.4"/><line x1="100" y1="118" x2="100.0" y2="70.0"/><line x1="100" y1="118" x2="124.0" y2="76.4"/><line x1="100" y1="118" x2="141.6" y2="94.0"/></g><circle cx="148.0" cy="118.0" r="3.6" fill="#ffda6b" stroke="#fff" stroke-width="1"/><circle cx="144.3" cy="136.4" r="3.6" fill="#ffce3c" stroke="#fff" stroke-width="1"/><circle cx="133.9" cy="151.9" r="3.6" fill="#6a84da" stroke="#fff" stroke-width="1"/><circle cx="118.4" cy="162.3" r="3.6" fill="#6a84da" stroke="#fff" stroke-width="1"/><circle cx="100.0" cy="166.0" r="3.6" fill="#ffda6b" stroke="#fff" stroke-width="1"/><circle cx="81.6" cy="162.3" r="3.6" fill="#ffce3c" stroke="#fff" stroke-width="1"/><circle cx="66.1" cy="151.9" r="3.6" fill="#6a84da" stroke="#fff" stroke-width="1"/><circle cx="55.7" cy="136.4" r="3.6" fill="#6a84da" stroke="#fff" stroke-width="1"/><circle cx="52.0" cy="118.0" r="3.6" fill="#ffda6b" stroke="#fff" stroke-width="1"/><circle cx="55.7" cy="99.6" r="3.6" fill="#ffce3c" stroke="#fff" stroke-width="1"/><circle cx="66.1" cy="84.1" r="3.6" fill="#6a84da" stroke="#fff" stroke-width="1"/><circle cx="81.6" cy="73.7" r="3.6" fill="#6a84da" stroke="#fff" stroke-width="1"/><circle cx="100.0" cy="70.0" r="3.6" fill="#ffda6b" stroke="#fff" stroke-width="1"/><circle cx="118.4" cy="73.7" r="3.6" fill="#ffce3c" stroke="#fff" stroke-width="1"/><circle cx="133.9" cy="84.1" r="3.6" fill="#6a84da" stroke="#fff" stroke-width="1"/><circle cx="144.3" cy="99.6" r="3.6" fill="#6a84da" stroke="#fff" stroke-width="1"/></g>
-      <circle cx="100" cy="118" r="5" fill="#6580d9"/>
-      <!-- 3 St Paul's -->
-      <polygon points="200,152 208,147 208,179 200,184" fill="#ffe084"/><rect x="148" y="152" width="52" height="32" fill="#fff4d4"/>
-      <g fill="#ffe084"><rect x="153" y="160" width="4" height="20"/><rect x="161" y="160" width="4" height="20"/><rect x="183" y="160" width="4" height="20"/><rect x="191" y="160" width="4" height="20"/></g>
-      <rect x="168" y="164" width="12" height="20" rx="6" fill="#ffd75e"/>
-      <rect x="160" y="136" width="28" height="16" fill="#ffefbf"/><polygon points="188,136 194,132 194,148 188,152" fill="#ffe084"/>
-      <path d="M156 136 Q174 94 192 136Z" fill="#869be1"/><path d="M174 99 Q190 112 192 136 L184 136 Q182 114 174 99Z" fill="#5774d5"/><ellipse cx="166" cy="120" rx="3" ry="7" fill="#fff" opacity=".5"/>
-      <rect x="171.5" y="92" width="5" height="10" fill="#ffefbf"/><circle cx="174" cy="89" r="2.5" fill="#e0a800"/>
-      <!-- 4 The Shard -->
-      <polygon points="240,184 229,38 252,179" fill="#6b85da"/><polygon points="214,184 229,38 240,184" fill="url(#glass)"/>
-      <g stroke="#fff" stroke-width=".8" opacity=".7"><line x1="219" y1="150" x2="238" y2="150"/><line x1="222" y1="120" x2="236" y2="120"/><line x1="224" y1="90" x2="234" y2="90"/><line x1="227" y1="62" x2="231" y2="62"/></g>
-      <!-- 5 The Gherkin -->
-      <path d="M262 184C258 142 266 112 276 100C286 112 294 142 290 184Z" fill="#3357cc"/>
-      <path d="M276 100C286 112 294 142 290 184H280C283 150 282 122 276 100Z" fill="#253f94"/>
-      <g stroke="#c0cbef" stroke-width="1.1" opacity=".8" fill="none"><path d="M264 170 288 150M262 152 288 128M264 134 284 112M270 116 280 106"/></g>
-      <!-- 6 Tower Bridge -->
-      <rect x="296" y="160" width="92" height="6" fill="#506ed3"/><rect x="328" y="126" width="24" height="7" fill="#506ed3"/>
-      <g><polygon points="326,118 332,114 332,180 326,184" fill="#ffcd37"/><rect x="308" y="118" width="18" height="66" fill="#ffe391"/>
-      <path d="M312 184v-16a5 5 0 0 1 10 0v16" fill="#6a84da"/><rect x="313" y="130" width="8" height="10" rx="4" fill="#2c4aae"/>
-      <polygon points="306,118 317,100 328,118" fill="#283e88"/><polygon points="328,118 317,100 334,114" fill="#1d2e66"/></g>
-      <g><polygon points="370,118 376,114 376,180 370,184" fill="#ffcd37"/><rect x="352" y="118" width="18" height="66" fill="#ffe391"/>
-      <path d="M356 184v-16a5 5 0 0 1 10 0v16" fill="#6a84da"/><rect x="357" y="130" width="8" height="10" rx="4" fill="#2c4aae"/>
-      <polygon points="350,118 361,100 372,118" fill="#283e88"/><polygon points="372,118 361,100 378,114" fill="#1d2e66"/></g>
-      <path d="M296 166Q300 140 308 128M372 128Q382 140 388 166" stroke="#6580d9" stroke-width="2" fill="none"/>
-      <!-- boat and bus -->
-      <g class="boat"><path d="M0 0h22l-4 5H4z" fill="#fff" stroke="#27429c" stroke-width="1"/><rect x="6" y="-5" width="10" height="5" rx="1" fill="#ffda6b"/></g>
-      <g class="bus"><rect x="0" y="-17" width="38" height="17" rx="3" fill="#4163d0"/><rect x="2" y="-15" width="34" height="5" rx="1" fill="#d4ddfb"/><rect x="2" y="-8" width="26" height="4" rx="1" fill="#d4ddfb"/><rect x="30" y="-8" width="6" height="6" fill="#ffe8a3"/><circle cx="8" cy="0" r="3" fill="#212529"/><circle cx="30" cy="0" r="3" fill="#212529"/></g>
-      <g class="pin"><circle cx="37" cy="38" r="11" fill="#2f55d4" stroke="#ffce3c" stroke-width="2.5"/><text x="37" y="42.5" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Plus Jakarta Sans,system-ui,sans-serif">1</text></g><g class="pin"><circle cx="100" cy="56" r="11" fill="#2f55d4" stroke="#ffce3c" stroke-width="2.5"/><text x="100" y="60.5" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Plus Jakarta Sans,system-ui,sans-serif">2</text></g><g class="pin"><circle cx="174" cy="68" r="11" fill="#2f55d4" stroke="#ffce3c" stroke-width="2.5"/><text x="174" y="72.5" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Plus Jakarta Sans,system-ui,sans-serif">3</text></g><g class="pin"><circle cx="229" cy="22" r="11" fill="#2f55d4" stroke="#ffce3c" stroke-width="2.5"/><text x="229" y="26.5" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Plus Jakarta Sans,system-ui,sans-serif">4</text></g><g class="pin"><circle cx="276" cy="86" r="11" fill="#2f55d4" stroke="#ffce3c" stroke-width="2.5"/><text x="276" y="90.5" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Plus Jakarta Sans,system-ui,sans-serif">5</text></g><g class="pin"><circle cx="340" cy="92" r="11" fill="#2f55d4" stroke="#ffce3c" stroke-width="2.5"/><text x="340" y="96.5" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Plus Jakarta Sans,system-ui,sans-serif">6</text></g>
-    </svg>
-    <ol class="marks">
-      <li style="--c:#2f55d4"><b>Big Ben</b><span>Westminster</span></li>
-      <li style="--c:#2f55d4"><b>London Eye</b><span>South Bank</span></li>
-      <li style="--c:#2f55d4"><b>St Paul's</b><span>The City</span></li>
-      <li style="--c:#2f55d4"><b>The Shard</b><span>London Bridge</span></li>
-      <li style="--c:#2f55d4"><b>The Gherkin</b><span>The City</span></li>
-      <li style="--c:#2f55d4"><b>Tower Bridge</b><span>Tower Hill</span></li>
-    </ol>
-    <figcaption>Help is near you, in all 33 London areas.</figcaption>
-    </figure>
+    
   </div>
-  <ol class="steps" aria-label="How it works"><li style="--c:#2f55d4">Tell me<small>tap or type</small></li><li style="--c:#2f55d4">See help<small>picked for you</small></li><li style="--c:#2f55d4">Make a plan<small>save and tick off</small></li></ol>
-  <h2 class="sech" id="toolsH">Things that can help right now</h2>
-  <div class="qtools" role="group" aria-labelledby="toolsH">
-    <button type="button" class="tool" data-tool="breathe" style="--t:light-dark(#e2e9ff,#1c2d62)"><span class="tic tbreath" aria-hidden="true"></span><b>Breathe with me</b><small>1 minute, calms you down</small></button>
-    <button type="button" class="tool" data-tool="read" aria-pressed="false" style="--t:light-dark(#fff1bf,#3a3214)"><span data-icon="speaker" class="tic"></span><b>Read it to me</b><small>I'll speak the words</small></button>
-    <button type="button" class="tool" data-tool="easy" aria-pressed="false" style="--t:light-dark(#e2e9ff,#1c2d62)"><span class="tic aa2" aria-hidden="true">Aa</span><b>Easy Read</b><small>Fewer, bigger words</small></button>
-    <button type="button" class="tool" data-tool="calm" aria-pressed="false" style="--t:light-dark(#fff1bf,#3a3214)"><span data-icon="mind" class="tic"></span><b>Calm screen</b><small>Softer, no movement</small></button>
-    <a class="tool" href="#check" style="--t:light-dark(#e2e9ff,#1c2d62)"><span data-icon="money" class="tic"></span><b>Money check</b><small>Tap pictures, see help</small></a>
-    <a class="tool" href="#skills" style="--t:light-dark(#fff1bf,#3a3214)"><span data-icon="tools" class="tic"></span><b>Learn a skill</b><small>Trades, courses, jobs</small></a>
+  <div class="winterbar" id="winterbar"><p><strong>Winter:</strong> warm spaces, heating help and rough sleeping alerts.</p><a class="go2" href="#winter">Winter help</a></div>
+  <h2 class="sech">Or choose a topic</h2>
+  <div class="grid g3" id="grid"></div>
+  <div class="more" aria-label="More topics"><span class="ml">More:</span>
+    <button type="button" class="mt urg" data-say="I don't feel safe at home or in my relationship.">Staying safe</button>
+    <button type="button" class="mt" data-say="I'm disabled or neurodivergent and I need support.">Disability</button>
+    <button type="button" class="mt" data-say="I'm an older person or a carer and I'd like some help.">Older people and carers</button>
+    <button type="button" class="mt" data-say="I'm a young person and I want free things to do.">Young people</button>
+    <button type="button" class="mt" data-say="I think I've been targeted by a scam.">Scams</button>
   </div>
-  <div class="winterbar" id="winterbar"><p><strong>Cold weather?</strong> Warm spaces, heating help, and what to do if someone is sleeping rough.</p><a class="btn sm" href="#winter">Winter help</a></div>
-  <h2 class="sech">What do you need help with?</h2>
-  <div class="grid" id="grid"></div>
-  <h2 class="sech">Explore</h2>
-  <div class="explore" id="explore"></div>
+  <a class="mcheck" href="#check"><span class="mi" data-icon="money"></span><span><b>Not sure what you can claim?</b><br>Try the 2-minute money check</span><span aria-hidden="true" class="ar">&rarr;</span></a>
+  <p class="everyone">Everyone deserves access to help.</p>
 </section>
 
 <!-- CHAT -->
 <style>
 .chat{background:var(--panel);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 18px 40px -26px rgba(0,50,50,.4)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:14px 14px 4px}
-.chips button{flex:none;border:2px solid var(--line);background:var(--t,var(--bg));color:#101a39;border-radius:99px;padding:6px 12px;min-height:44px;cursor:pointer;font-weight:700;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+.chips button{flex:none;border:2px solid var(--line);background:var(--t,var(--bg));color:#102439;border-radius:99px;padding:6px 12px;min-height:44px;cursor:pointer;font-weight:700;font-size:14px;display:inline-flex;gap:6px;align-items:center}
 .chips svg{width:20px;height:20px}
 .log{padding:16px;display:flex;flex-direction:column;gap:14px;min-height:220px;max-height:64vh;overflow-y:auto}
 .msg{max-width:88%;padding:12px 16px;border-radius:22px;white-space:pre-wrap}
-.bot{background:light-dark(#fff5d6,#1d2d63);border-bottom-left-radius:6px;align-self:flex-start}
-.me{background:linear-gradient(135deg,#2f55d4,#27429c);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.bot{background:light-dark(#fff5d6,#1d3f63);border-bottom-left-radius:6px;align-self:flex-start}
+.me{background:linear-gradient(135deg,#367fcd,#27609c);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
 .urgent{background:var(--peach);border:2px solid var(--red)}
 .think{display:flex;gap:6px;padding:16px 18px}.think i{width:9px;height:9px;border-radius:50%;background:var(--teal);animation:dt 1.2s infinite}
 .think i:nth-child(2){animation-delay:.2s}.think i:nth-child(3){animation-delay:.4s}@keyframes dt{0%,80%,100%{opacity:.25}40%{opacity:1}}
@@ -265,13 +243,13 @@ html.calm .bus{transform:translate(60px,197px)}html.calm .boat{transform:transla
 .facts svg{width:20px;height:20px;color:var(--c);margin-top:2px}
 .open{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;margin:4px 0 0}
 .open i{width:9px;height:9px;border-radius:50%;background:currentColor}
-.open.y{background:light-dark(#d0dafb,#131e41);color:light-dark(#17244e,#8ca0e2)}.open.n{background:light-dark(#fff9e8,#142047);color:light-dark(#253e92,#ffecb3)}.open.a{background:light-dark(#d9e1fc,#131e41);color:var(--hd)}
+.open.y{background:light-dark(#d0e5fb,#132941);color:light-dark(#17324e,#8cb6e2)}.open.n{background:light-dark(#fff9e8,#142d47);color:light-dark(#255a92,#ffecb3)}.open.a{background:light-dark(#d9eafc,#132941);color:var(--hd)}
 .card .acts2{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
 .card a.go{font-weight:700;color:var(--lk)}
 .script,.live{margin-top:10px;border-radius:14px;padding:12px 14px;font-size:15px;white-space:pre-wrap}
-.script{background:var(--soft)}.live{border:2px solid #d6a100;background:light-dark(#fff9e6,#0d152e)}
+.script{background:var(--soft)}.live{border:2px solid #d6a100;background:light-dark(#fff9e6,#0d1d2e)}
 .script b,.live b{display:block;margin-bottom:4px}.live ul{margin:6px 0 0;padding-left:1.1em;color:var(--mute)}.live small{display:block;margin-top:6px;color:var(--mute)}
-.c-money{--c:#1e3069}.c-food{--c:#27429b}.c-housing{--c:#4566d1}.c-youth{--c:#27439d}.c-help{--c:#2a47a7}.c-older{--c:#1b2b5f}.c-mind{--c:#4969d1}.c-health{--c:#203370}.c-abuse{--c:#2e4fb9}.c-scam{--c:#3558cc}.c-local{--c:#223677}.c-access{--c:#27429c}.c-skills{--c:#2e4fba}
+.c-money{--c:#1e4269}.c-food{--c:#275f9b}.c-housing{--c:#4589d1}.c-youth{--c:#27609d}.c-help{--c:#2a66a7}.c-older{--c:#1b3c5f}.c-mind{--c:#498bd1}.c-health{--c:#204770}.c-abuse{--c:#2e71b9}.c-scam{--c:#357ecc}.c-local{--c:#224b77}.c-access{--c:#27609c}.c-skills{--c:#2e72ba}
 .lab{display:block;padding:12px 16px 0;font-weight:700;font-size:15px;background:var(--bg);border-top:1px solid var(--line)}
 .priv{margin:0;padding:4px 16px 0;font-size:14px;color:var(--mute);background:var(--bg)}
 .inbar{display:flex;gap:8px;padding:12px;background:var(--bg)}
@@ -284,7 +262,7 @@ html.calm .bus{transform:translate(60px,197px)}html.calm .boat{transform:transla
 </style>
 <section class="view wrap" id="v-chat" data-view="chat" aria-labelledby="chatH" hidden>
   <button class="back" type="button" data-home>← Home</button>
-  <div class="vhead"><span class="blob tint" style="background:#d0dafb" data-icon="chat"></span><h1 id="chatH">Tell me what's happening</h1></div>
+  <div class="vhead"><span class="blob tint" style="background:#d0e5fb" data-icon="chat"></span><h1 id="chatH">Tell me what's happening</h1></div>
   <div class="chat">
     <div class="chips" id="chips" aria-label="Quick topics"></div>
     <div class="log" id="log" aria-live="polite"></div>
@@ -356,7 +334,7 @@ html.calm .bus{transform:translate(60px,197px)}html.calm .boat{transform:transla
 </style>
 <section class="view wrap" id="v-check" data-view="check" aria-labelledby="checkH" hidden>
   <button class="back" type="button" data-home>← Home</button>
-  <div class="vhead"><span class="blob tint" style="background:#d0dafb" data-icon="money"></span><h1 id="checkH">Money you might be missing</h1></div>
+  <div class="vhead"><span class="blob tint" style="background:#d0e5fb" data-icon="money"></span><h1 id="checkH">Money you might be missing</h1></div>
   <p class="lead">Tap the pictures that are true for you. Nothing is saved or sent.</p>
   <fieldset class="qs" id="qs"><legend style="position:absolute;left:-9999px">Your situation</legend></fieldset>
   <div class="prow"><button class="btn" id="checkBtn" type="button">Show what I might get</button></div>
@@ -416,7 +394,7 @@ html.calm .bus{transform:translate(60px,197px)}html.calm .boat{transform:transla
 </style>
 <section class="view wrap" id="v-who" data-view="who" aria-labelledby="whoH" hidden>
   <button class="back" type="button" data-home>← Home</button>
-  <div class="vhead"><span class="blob tint" style="background:#e0e6fc" data-icon="gov"></span><h1 id="whoH">Who helps, and how</h1></div>
+  <div class="vhead"><span class="blob tint" style="background:#e0eefc" data-icon="gov"></span><h1 id="whoH">Who helps, and how</h1></div>
   <p class="lead">Help comes from four places. Tap any item to see what it does.</p>
   <div class="flow" aria-label="How money for help flows"><span>UK Government</span><i>funds →</i><span>Mayor and councils</span><i>work with →</i><span>Charities</span><i>+</i><span>Companies</span><i>→</i><span>You</span></div>
   <div class="who" id="who"></div>
@@ -425,7 +403,7 @@ html.calm .bus{transform:translate(60px,197px)}html.calm .boat{transform:transla
 <!-- ACCESS -->
 <section class="view wrap" id="v-access" data-view="access" aria-labelledby="accessH" hidden>
   <button class="back" type="button" data-home>← Home</button>
-  <div class="vhead"><span class="blob tint" style="background:#dde4fc" data-icon="access"></span><h1 id="accessH">Disability, neurodiversity and mental health</h1></div>
+  <div class="vhead"><span class="blob tint" style="background:#ddecfc" data-icon="access"></span><h1 id="accessH">Disability, neurodiversity and mental health</h1></div>
   <p class="lead">Support for disabled people, autistic people, people with ADHD, dyslexia or a mental health condition, and their families.</p>
   <div class="note" style="margin:0 0 14px"><span data-icon="eye"></span><div><strong>This page can change to suit you.</strong> Tap <b>Make it easier</b> at the top for Easy Read, calm colours, dyslexia-friendly spacing, bigger text or read aloud.</div></div>
   <div class="cards" id="accessCards"></div>
@@ -434,20 +412,20 @@ html.calm .bus{transform:translate(60px,197px)}html.calm .boat{transform:transla
 <!-- WINTER -->
 <style>
 .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.wcard{border-radius:20px;padding:16px;background:var(--w);color:#121c3c;display:flex;flex-direction:column;gap:6px}
+.wcard{border-radius:20px;padding:16px;background:var(--w);color:#12263c;display:flex;flex-direction:column;gap:6px}
 .wcard .wi{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.7);display:grid;place-items:center}.wcard .wi svg{width:28px;height:28px}
-.wcard h3{font-size:19px}.wcard p{margin:0;font-size:15px}.wcard a{margin-top:auto;font-weight:700;color:#121c3c}
+.wcard h3{font-size:19px}.wcard p{margin:0;font-size:15px}.wcard a{margin-top:auto;font-weight:700;color:#12263c}
 </style>
 <section class="view wrap" id="v-winter" data-view="winter" aria-labelledby="winterH" hidden>
   <button class="back" type="button" data-home>← Home</button>
-  <div class="vhead"><span class="blob tint" style="background:#e6ebfd" data-icon="cold"></span><h1 id="winterH">Winter and Christmas help</h1></div>
+  <div class="vhead"><span class="blob tint" style="background:#e6f1fd" data-icon="cold"></span><h1 id="winterH">Winter and Christmas help</h1></div>
   <div class="wgrid" id="wgrid"></div>
 </section>
 
 <!-- FREE FUN -->
 <style>
-.bored{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:72px;border:0;border-radius:24px;background:#ffd147;color:#0d142d;font:900 clamp(22px,5vw,28px) "Plus Jakarta Sans",sans-serif;cursor:pointer;box-shadow:0 6px 0 #3659cd}
-.bored:active{transform:translateY(4px);box-shadow:0 2px 0 #3659cd}
+.bored{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:72px;border:0;border-radius:24px;background:#ffd147;color:#0d1c2d;font:900 clamp(22px,5vw,28px) "Plus Jakarta Sans",sans-serif;cursor:pointer;box-shadow:0 6px 0 #367fcd}
+.bored:active{transform:translateY(4px);box-shadow:0 2px 0 #367fcd}
 .idea{display:none;margin-top:16px;background:var(--panel);border-radius:22px;padding:18px;border:3px solid #ffd147}.idea.on{display:block}
 .idea .k{font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--soft)}.idea h3{font-size:24px;margin:8px 0 6px}.idea p{margin:0 0 12px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 10px}
@@ -458,11 +436,11 @@ html.calm .bus{transform:translate(60px,197px)}html.calm .boat{transform:transla
 .act{background:var(--panel);border-radius:20px;padding:14px 16px;border:1px solid var(--line);border-top:8px solid var(--a);display:flex;flex-direction:column;gap:6px}
 .act h3{font-size:19px}.act p{margin:0;font-size:15px}
 .badges{display:flex;flex-wrap:wrap;gap:6px}.badges span{font-size:13px;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--soft)}
-.badges .free{background:#d0dafb;color:#17244e}.act a{margin-top:auto;font-weight:700;color:var(--lk)}
+.badges .free{background:#d0e5fb;color:#17324e}.act a{margin-top:auto;font-weight:700;color:var(--lk)}
 </style>
 <section class="view wrap" id="v-free" data-view="free" aria-labelledby="freeH" hidden>
   <button class="back" type="button" data-home>← Home</button>
-  <div class="vhead"><span class="blob tint" style="background:#e1e8fd" data-icon="star"></span><h1 id="freeH">Free things to do</h1></div>
+  <div class="vhead"><span class="blob tint" style="background:#e1effd" data-icon="star"></span><h1 id="freeH">Free things to do</h1></div>
   <button class="bored" id="boredBtn" type="button">I'm bored! Give me an idea</button>
   <div class="idea" id="idea" aria-live="polite"><span class="k" id="ideaK"></span><h3 id="ideaT"></h3><p id="ideaP"></p>
     <div class="prow" style="margin:0;align-items:center"><button class="btn" id="doneBtn" type="button">I did it!</button><button class="btn alt" id="againBtn" type="button">Another idea</button><span id="streak" style="font-weight:700;color:var(--mute)"></span></div></div>
@@ -480,7 +458,7 @@ html.calm .bus{transform:translate(60px,197px)}html.calm .boat{transform:transla
 </style>
 <section class="view wrap" id="v-words" data-view="words" aria-labelledby="wordsH" hidden>
   <button class="back" type="button" data-home>← Home</button>
-  <div class="vhead"><span class="blob tint" style="background:#e5ebfd" data-icon="book"></span><h1 id="wordsH">Jargon buster</h1></div>
+  <div class="vhead"><span class="blob tint" style="background:#e5f1fd" data-icon="book"></span><h1 id="wordsH">Jargon buster</h1></div>
   <label for="gq" style="position:absolute;left:-9999px">Search words</label>
   <input class="gsearch" id="gq" type="search" placeholder="Try: UC, PIP, referral, EHC plan">
   <div class="gl" id="gl"></div>
@@ -497,7 +475,7 @@ html.calm .bus{transform:translate(60px,197px)}html.calm .boat{transform:transla
 </style>
 <section class="view wrap" id="v-give" data-view="give" aria-labelledby="giveH" hidden>
   <button class="back" type="button" data-home>← Home</button>
-  <div class="vhead"><span class="blob tint" style="background:#d0dafb" data-icon="heart"></span><h1 id="giveH">Help others, and tell me what you think</h1></div>
+  <div class="vhead"><span class="blob tint" style="background:#d0e5fb" data-icon="heart"></span><h1 id="giveH">Help others, and tell me what you think</h1></div>
   <div class="acts" id="giveGrid"></div>
   <div class="panel" style="margin-top:18px">
     <h2 style="font-size:21px">Help me make this better</h2>
@@ -523,48 +501,63 @@ html.calm .bus{transform:translate(60px,197px)}html.calm .boat{transform:transla
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .tabs a,.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;text-decoration:none;color:var(--mute);background:none;border:0;cursor:pointer;min-height:52px;justify-content:center;position:relative}
 .tabs svg{width:24px;height:24px}.tabs [aria-current=page]{color:var(--hd)}
-.tabs .n{position:absolute;top:2px;left:calc(50% + 6px);background:var(--sun);color:#0d142d;border-radius:99px;font-size:11px;padding:0 6px}
-.breathe{position:fixed;inset:0;background:radial-gradient(circle at 50% 35%,light-dark(#e4eafd,#121c3e),light-dark(#fff9e8,#101835));display:none;place-items:center;z-index:60;padding:20px}
+.tabs .n{position:absolute;top:2px;left:calc(50% + 6px);background:var(--sun);color:#0d1c2d;border-radius:99px;font-size:11px;padding:0 6px}
+.breathe{position:fixed;inset:0;background:radial-gradient(circle at 50% 35%,light-dark(#e4f0fd,#12273e),light-dark(#fff9e8,#102235));display:none;place-items:center;z-index:60;padding:20px}
 .breathe.on{display:grid}.bbox{text-align:center;display:grid;justify-items:center;gap:18px}
 .bstep{margin:0;font-weight:800;color:var(--mute);font-size:17px}
 .ballwrap{position:relative;width:260px;height:260px;display:grid;place-items:center}
-.ring{position:absolute;inset:0;border-radius:50%;border:4px dashed color-mix(in srgb,#2f55d4 45%,transparent)}
-.ball{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d9e1fc,#2f55d4);transform:scale(.75);transition:transform 4s ease-in-out;display:grid;place-items:center;box-shadow:0 0 0 14px color-mix(in srgb,#2f55d4 18%,transparent)}
+.bring{position:absolute;inset:0;border-radius:50%;border:4px dashed color-mix(in srgb,#367fcd 45%,transparent)}
+.ball{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d9eafc,#367fcd);transform:scale(.75);transition:transform 4s ease-in-out;display:grid;place-items:center;box-shadow:0 0 0 14px color-mix(in srgb,#367fcd 18%,transparent)}
 .ball span{font:900 44px "Plus Jakarta Sans",sans-serif;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.25)}
 .ball.in span{transform:scale(.6)}.ball span{transition:transform 4s ease-in-out;display:block}
 .ball.out{transition-duration:6s}
 .bhint{margin:0;max-width:22em;font-size:18px}
-.bdots{display:flex;gap:10px}.bdots i{width:16px;height:16px;border-radius:50%;background:color-mix(in srgb,#2f55d4 22%,transparent)}.bdots i.done{background:#2f55d4}
+.bdots{display:flex;gap:10px}.bdots i{width:16px;height:16px;border-radius:50%;background:color-mix(in srgb,#367fcd 22%,transparent)}.bdots i.done{background:#367fcd}
 .brow [hidden]{display:none}.brow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.ball.in{transform:scale(1.5)}
 .bword{font:900 clamp(34px,9vw,52px) "Plus Jakarta Sans",sans-serif;color:var(--hd)}
 @keyframes bob{50%{transform:translateY(-5px)}}.bob{animation:bob 4s ease-in-out infinite}
 @keyframes wave{to{transform:translateX(-60px)}}.wv{animation:wave 6s linear infinite}
 </style>
-<footer class="foot"><div class="wrap">
-  <h2>How it keeps you safe</h2>
-  <p>Your chat is not saved. Your plan and settings stay on this device only. Quick exit, or pressing Esc twice, clears the screen. The tool says "you may be able to get", never "you will get": councils and advisors decide. Urgent situations always point to a person first.</p>
-  <p>Prototype by Mosope Dada. Details checked 19 December 2026; please check times before you travel. Sources: gov.uk, nhs.uk, tfl.gov.uk, london.gov.uk, ofcom.org.uk, scope.org.uk, kingstrust.org.uk, citizensadvice.org.uk.</p>
-</div></footer>
+<section class="view wrap" id="v-about" data-view="about" aria-labelledby="aboutH" hidden>
+  <div class="vhead"><span class="blob tint" data-icon="info"></span><h1 id="aboutH">About London Help Finder</h1></div>
+  <p class="lead">An inclusive support navigator for London. It helps people, including those with disabilities, low literacy, language barriers or anxiety, go from "I don't know where to get help" to a clear plan.</p>
+  <div class="abox"><h2>What it does</h2><ol class="caps">
+    <li><b>Understands everyday words.</b> Explain your problem your way, in any language.</li>
+    <li><b>Matches help to you.</b> Suggestions based on your need and your borough.</li>
+    <li><b>Works for everyone.</b> Easy Read, voice input, read aloud, bigger text and high contrast.</li>
+    <li><b>Shows the next step.</b> Who it's for, what to bring, contact details and what to say.</li>
+    <li><b>Keeps a plan.</b> Save services and tick off your next steps.</li></ol></div>
+  <div class="abox"><h2>Who helps in London</h2><p>The UK Government, the Mayor, your council, charities and companies all run different kinds of support.</p><a class="btn alt sm" href="#who">See who helps</a></div>
+  <div class="abox"><h2>Your privacy and safety</h2>
+    <p>No account and no sign-up. Your chat is not saved. Your plan and settings stay on this device only, and you can clear them any time.</p>
+    <p><b>Quick exit</b> (or pressing Esc twice) clears this page, opens BBC Weather and swaps this page for a search page. It cannot remove this site from your browser history. If someone may check your phone or computer, use a private or incognito window, and clear your history afterwards.</p>
+    <p>If you are in danger now, call 999. If you can't speak, call 999 and press 55 when asked.</p></div>
+  <div class="abox"><h2>Where the information comes from</h2>
+    <p>Each service shows its source website and the date we last checked it. Details can change, so please check before you travel. Every provider decides who can get help: this tool says "you may be able to get", never "you will get".</p>
+    <p>Coverage: national and London-wide services, plus a link to your own council's help pages. Local services are not yet listed borough by borough.</p>
+    <p>Sources: gov.uk, nhs.uk, tfl.gov.uk, london.gov.uk, ofcom.org.uk, scope.org.uk, kingstrust.org.uk, citizensadvice.org.uk and each service's own website.</p></div>
+  <p class="status">Prototype by Mosope Dada. Last checked 19 December 2026.</p>
+</section>
+<footer class="foot"><div class="wrap"><p>Prototype by Mosope Dada. Details last checked 19 December 2026. Providers decide eligibility. <a href="#about">About, privacy and sources</a></p></div></footer>
 
 <nav class="tabs" aria-label="Main">
   <a href="#home" data-tab="home"><span data-icon="home"></span>Home</a>
-  <a href="#chat" data-tab="chat"><span data-icon="chat"></span>Talk</a>
+  <a href="#chat" data-tab="chat"><span data-icon="chat"></span>Find help</a>
   <a href="#plan" data-tab="plan"><span data-icon="plan"></span>My plan<span class="n" id="planCount" hidden>0</span></a>
   <a href="#skills" data-tab="skills"><span data-icon="tools"></span>Skills</a>
-  <button type="button" id="tabEasier"><span data-icon="eye"></span>Easier</button>
+  <a href="#about" data-tab="about"><span data-icon="info"></span>About</a>
 </nav>
 
 <div class="breathe" id="breathe" role="dialog" aria-modal="true" aria-label="Breathe with me">
   <div class="bbox">
     <p class="bstep" id="bstep">Breath 1 of 5</p>
-    <div class="ballwrap"><div class="ring"></div><div class="ball" id="ball"><span id="bcount">4</span></div></div>
+    <div class="ballwrap"><div class="bring"></div><div class="ball" id="ball"><span id="bcount">4</span></div></div>
     <div class="bword" id="bword" aria-live="polite">Breathe in</div>
     <p class="bhint" id="bhint">Slowly, through your nose, as the circle grows.</p>
     <div class="bdots" id="bdots" aria-hidden="true"></div>
     <div class="brow"><button class="btn alt" id="bagain" type="button" hidden>5 more breaths</button><button class="btn" id="bclose" type="button">I'm done</button></div>
   </div>
 </div>
-<button class="fab" id="fab" type="button"><span class="fd" aria-hidden="true"></span>Breathe</button>
 
 <script>
 {
@@ -715,10 +708,10 @@ function applyMode(k,on){if(k==='read'){readOn=on;if(on)speak(document.querySele
 MODES.forEach(([k,t,s])=>{const b=el('button','opt');b.type='button';b.setAttribute('aria-pressed',!!prefs[k]);b.append(el('b','',t),el('span','',s));b.onclick=()=>{prefs[k]=!prefs[k];b.setAttribute('aria-pressed',prefs[k]);store.set('lhf3-prefs',prefs);applyMode(k,prefs[k])};optsBox.appendChild(b)});
 const toggleEasier=()=>{const on=!$('easier').classList.contains('on');$('easier').classList.toggle('on',on);$('easierBtn').setAttribute('aria-expanded',on);if(on){$('easier').scrollIntoView({behavior:'smooth',block:'nearest'});optsBox.querySelector('.opt').focus()}};
 $('easierBtn').onclick=toggleEasier;
-const syncTools=()=>document.querySelectorAll('.tool[aria-pressed]').forEach(t=>t.setAttribute('aria-pressed',!!prefs[t.dataset.tool]));
+const syncTools=()=>document.querySelectorAll('.ab[data-mode]').forEach(t=>t.setAttribute('aria-pressed',!!prefs[t.dataset.mode]));
 optsBox.addEventListener('click',()=>setTimeout(syncTools,0));
-document.querySelectorAll('.tool[data-tool]').forEach(t=>t.onclick=()=>{const k=t.dataset.tool;if(k==='breathe'){openB();return}const i=MODES.findIndex(m=>m[0]===k);optsBox.children[i].click()});
-syncTools();$('tabEasier').onclick=()=>{window.scrollTo(0,0);if(!$('easier').classList.contains('on'))toggleEasier()};
+document.querySelectorAll('.ab[data-mode]').forEach(t=>t.onclick=()=>{const i=MODES.findIndex(m=>m[0]===t.dataset.mode);optsBox.children[i].click()});
+syncTools();
 
 /* ---------- read aloud ---------- */
 let readOn=false,tts=null;
@@ -732,11 +725,10 @@ function councilCard(){const b=BOROUGHS.find(x=>x[0]===borough);if(!b)return nul
 function svc(id){return id==='my_council'?councilCard():byId[id]}
 
 /* ---------- routing: one thing at a time ---------- */
-const VIEWS=['home','chat','plan','check','skills','who','access','winter','free','words','give'];
+const VIEWS=['home','chat','plan','check','skills','who','access','winter','free','words','give','about'];
 function show(){let v=(location.hash||'#home').slice(1);if(!VIEWS.includes(v))v='home';
   document.querySelectorAll('.view').forEach(s=>s.hidden=s.dataset.view!==v);
   document.querySelectorAll('.tabs [data-tab]').forEach(a=>{if(a.dataset.tab===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  const fb=document.getElementById('fab');if(fb&&!document.getElementById('breathe').classList.contains('on'))fb.hidden=(v==='chat');
   window.scrollTo(0,0);const h=document.querySelector(`#v-${v} h1`);if(h){h.tabIndex=-1;h.focus({preventScroll:true});speak(h.textContent)}}
 addEventListener('hashchange',show);
 document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{location.hash='#home'});
@@ -813,6 +805,7 @@ function openState(id){if(ALWAYS.includes(id))return{c:'a',t:'Open 24/7'};const 
   if(today&&n.h>=today[0]&&n.h<today[1])return{c:'y',t:`Open now · until ${fmtH(today[1])}`};
   if(today&&n.h<today[0])return{c:'n',t:`Closed now · opens ${fmtH(today[0])} today`};
   for(let k=1;k<=7;k++){const d=(n.d+k)%7;if(H[d])return{c:'n',t:`Closed now · opens ${k===1?'tomorrow':DAYN[d]} ${fmtH(H[d][0])}`}}return null}
+const CHECKED='19 Dec 2026';
 function card(d,why){
   const c=el('article','card c-'+d.cat);const r1=el('div','row1');const ib=el('span','cb tint');ib.innerHTML=svg(CATICON[d.cat]||'info');
   const t=el('div');t.append(el('div','tag',CAT[d.cat]||''),el('h3','',d.name));if(why)t.appendChild(el('p','why',why));const os=openState(d.id);if(os){const b=el('span','open '+os.c);b.appendChild(el('i'));b.appendChild(document.createTextNode(os.t));t.appendChild(b);if(os.c!=='a'){const ho=el('span','',' Holiday hours may differ');ho.className='extra';ho.style.cssText='display:block;font-size:12px;color:var(--mute)';t.appendChild(ho)}}
@@ -824,13 +817,14 @@ function card(d,why){
   if(d.id!=='emergency'){const s=el('button','btn sm',inPlan(d.id)?'Saved':'Save to my plan');s.type='button';s.dataset.save=d.id;s.setAttribute('aria-pressed',inPlan(d.id));s.onclick=()=>togglePlan(d.id);r.appendChild(s);
     const w=el('button','btn alt sm','What do I say?');w.type='button';w.setAttribute('aria-pressed','false');w.onclick=()=>showScript(d,c,w);r.appendChild(w);
     if(remote.luxor&&d.link&&d.link.startsWith('https://')){const lc=el('button','btn alt sm','Live check');lc.type='button';lc.onclick=()=>liveCheck(d,c,lc);r.appendChild(lc)}}
+  const host=(d.link||'').replace(/^https:\/\/(www\.)?/,'').split('/')[0];const src=el('p','src',(host?'Source: '+host+' · ':'')+'Last checked '+CHECKED+'. The provider decides who can get help.');c.appendChild(src);
   c.appendChild(r);return c}
 
 /* ---------- chat ---------- */
 const QUICK=[["Single mum, hours cut","I'm a single mum with two kids. My hours at work got cut and I'm behind on rent and bills."],["Pensioner, cold home","I'm 72 and live alone. My heating bills are too high and I've only got my state pension."],["I'm 15 and bored","I'm 15, I'm bored after school and want somewhere to hang out with my friends and learn music."],["19, no job","I'm 19, I left college and I've had no job for months."],["No food today","We have no food in the house today and I get paid next week."],["Someone sleeping rough","There's a man sleeping in the doorway near my flat and it's freezing tonight. How can I help him?"],["Caring for mum","I look after my mum who has dementia and I'm exhausted."],["Feeling low at Christmas","Christmas is really hard for me this year. I feel lonely and low."],["Partner checks my phone","My partner checks my phone, takes my money and won't let me see my friends."],["Yoruba example","Mo n gbe ni London, owo mi ti tan, mi o le ra ounje fun awon omo mi."]];
 QUICK.push(["I'm 16, want a trade","I'm 16 and I want to learn a trade like electrician or carpentry. How do I start?"],["Autistic, need support","I'm autistic and finding work and forms really hard. What support is there?"]);
 const log=$('log'),form=$('form'),inp=$('inp'),mic=$('mic');const hist=[];let shown=new Set();
-function setMode(on){$('modeText').textContent=on?(on==='nebius'?'AI on (Nebius)':'Ready, any language'):'Ready to help';$('modeDot').style.background=on?"#94a7e4":"#ffc209"}
+function setMode(on){$('modeText').textContent=on?(on==='nebius'?'AI on (Nebius)':'Ready, any language'):'Ready to help';$('modeDot').style.background=on?"#94bbe4":"#ffc209"}
 setMode(false);
 const scroll=()=>{log.scrollTop=log.scrollHeight};
 function say(role,text,extra){const m=el('div','msg '+(role==='user'?'me':'bot')+(extra?' '+extra:''),text);if(extra==='urgent')m.setAttribute('role','alert');log.appendChild(m);scroll();if(role!=='user')speak(text);return m}
@@ -909,7 +903,7 @@ function findBorough(t){const low=' '+t.toLowerCase().replace(/[^a-z ]/g,' ')+' 
   return null}
 async function send(text){text=text.trim();if(!text||busy)return;busy=true;if(location.hash!=='#chat')location.hash='#chat';
   say('user',text);hist.push({r:'user',t:text});inp.value='';
-  const found=findBorough(text);if(found&&found!==borough){shown.delete('my_council');borough=found;boroSel.value=found;store.set('lhf2-boro',found);drawWinter();say('bot',`I've set your borough to ${found}, so you'll see ${found} Council's own help too. You can change it at the top.`)}
+  const found=findBorough(text);if(found&&found!==borough){shown.delete('my_council');borough=found;boroSel.value=found;store.set('lhf2-boro',found);drawWinter();say('bot',`I've set your borough to ${found}, so you'll see ${found} Council's own help too. You can change it on the home page.`)}
   let res;const think=()=>{const t=el('div','msg bot think');t.setAttribute('aria-label','Finding help');t.innerHTML='<i></i><i></i><i></i>';log.appendChild(t);scroll();return t};
   if(sample){const t=think();try{res=parse((await sample(prompt(),{cache:false})).text)}catch(e){if(e&&e.code==='not_granted'){sample=null;setMode(false)}res=offline(text)}t.remove()}
   else if(remote.nebius){const t=think();try{res=await api('/api/match',{history:hist,borough,simple,shown:[...shown]},30000)}catch(e){res=offline(text)}t.remove()}
@@ -922,19 +916,23 @@ async function send(text){text=text.trim();if(!text||busy)return;busy=true;if(lo
   if(res.meta)log.appendChild(el('div','meta',`Answered by ${res.meta.model} in ${(res.meta.ms/1000).toFixed(1)} s`));
   if(picks.length)cards(picks);if(ab)say('bot',safetyNote(ab.kind),'urgent');if(res.question)say('bot',res.question);
   const link=(txt,h)=>{const b=el('a','btn alt sm',txt);b.href=h;b.style.alignSelf='flex-start';log.appendChild(b)};
+  const savable=picks.map(p=>p.id).filter(i=>i!=='emergency'&&svc(i));if(savable.length>1){const sa=el('button','btn sm','Save all to my plan');sa.type='button';sa.style.alignSelf='flex-start';sa.onclick=()=>{savable.forEach(i=>{if(!inPlan(i))togglePlan(i)});sa.textContent='Saved. Open my plan';sa.onclick=()=>{location.hash='#plan'}};log.appendChild(sa)}
+  if(!ab&&picks.some(p=>['mind','health'].includes(svc(p.id).cat))){const bb=el('button','btn alt sm','Feeling overwhelmed? Breathe with me for 1 minute');bb.type='button';bb.style.alignSelf='flex-start';bb.onclick=openB;log.appendChild(bb)}
   if(picks.some(p=>svc(p.id).cat==='skills'))link('See the skills route map','#skills');
   if(picks.some(p=>svc(p.id).cat==='access'))link('More disability support','#access');
   if(!ab&&picks.some(p=>svc(p.id).cat==='money'))link('Check for money I might be missing','#check');
   log.scrollTop=Math.max(0,startAt-90);
   hist.push({r:'bot',t:(res.reply||'')+' [shown: '+picks.map(p=>p.id).join(', ')+']'});busy=false}
 form.addEventListener('submit',e=>{e.preventDefault();send(inp.value)});
+document.querySelectorAll('.mt[data-say]').forEach(b=>b.onclick=()=>send(b.dataset.say));
+$('hsearch').addEventListener('submit',e=>{e.preventDefault();const q=$('hq').value.trim();if(!q){$('hq').focus();return}$('hq').value='';location.hash='#chat';setTimeout(()=>send(q),50)});
 inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send(inp.value)}});
 QUICK.forEach(([l,t])=>{const b=el('button','',l);b.type='button';b.onclick=()=>send(t);$('quick').appendChild(b)});
-const TILES=[["Money", "light-dark(#e2e9ff,#1c2d62)", "bank", "Bank of England", "I'm worried about money and paying my bills."], ["Food", "light-dark(#fff1bf,#3a3214)", "market", "Borough Market", "I need help getting food."], ["Home and rent", "light-dark(#e2e9ff,#1c2d62)", "terrace", "Notting Hill houses", "I'm worried about my home or paying rent."], ["Cold home", "light-dark(#fff1bf,#3a3214)", "cold", "Warm spaces", "My home is cold and I can't afford to heat it."], ["Feeling low", "light-dark(#e2e9ff,#1c2d62)", "tree", "Hyde Park", "I've been feeling worried and low and I'd like someone to talk to."], ["Health", "light-dark(#fff1bf,#3a3214)", "hospital", "St Thomas' Hospital", "I have a health problem and I don't know where to go."], ["Disability or condition", "light-dark(#e2e9ff,#1c2d62)", "access", "Step-free London", "I'm disabled or neurodivergent and I need support."], ["Learn a trade", "light-dark(#fff1bf,#3a3214)", "shard", "The Shard", "I'm a young person and I want to learn a trade or skill."], ["Older people and carers", "light-dark(#e2e9ff,#1c2d62)", "bigben", "Big Ben", "I'm an older person or a carer and I'd like some help."], ["Things to do", "light-dark(#fff1bf,#3a3214)", "wheel", "London Eye", "I'm a young person and I want free things to do."], ["Not safe at home", "light-dark(#e2e9ff,#1c2d62)", "castle", "Tower of London", "I don't feel safe at home or in my relationship."], ["Scams", "light-dark(#fff1bf,#3a3214)", "lock", "Stay locked safe", "I think I've been targeted by a scam."]];
+const TILES=[["Money", "var(--panel)", "bank", "Benefits, debt, bills", "I'm worried about money and paying my bills."], ["Food", "var(--panel)", "market", "Food banks, free meals", "I need help getting food."], ["Home and rent", "var(--panel)", "terrace", "Rent, repairs, homelessness", "I'm worried about my home or paying rent."], ["Health", "var(--panel)", "hospital", "GP, NHS 111, dentist", "I have a health problem and I don't know where to go."], ["Wellbeing", "var(--panel)", "tree", "Low mood, stress, someone to talk to", "I've been feeling worried and low and I'd like someone to talk to."], ["Jobs and skills", "var(--panel)", "shard", "Work, training, trades", "I want to find work or learn a skill or trade."]];
 TILES.forEach(([l,c,ic,lm,t])=>{const b=el('button','tile tint');b.type='button';b.style.setProperty('--t',c);b.innerHTML=svg(ic);b.appendChild(el('span','',l));b.appendChild(el('small','tlm',lm));b.onclick=()=>send(t);$('grid').appendChild(b);
   const ch=el('button','tint');ch.type='button';ch.style.setProperty('--t',c);ch.innerHTML=svg(ic);ch.appendChild(el('span','',l));ch.onclick=()=>send(t);$('chips').appendChild(ch)});
-const EXPLORE=[["check","Money check","Help you might be missing","#1e3069","#d0dafb","money"],["skills","Learn a trade","Route map by age","#2e4fba","#fff6d9","tools"],["who","Who helps","Government, councils, charities, companies","#4566d1","#e0e6fc","who"],["access","Disability and conditions","Autism, ADHD, mental health and more","#27429c","#dde4fc","access"],["plan","My help plan","Saved help and reminders","#1b2b5f","#fff1c7","plan"],["winter","Winter help","Warmth, food and Christmas","#2c4aaf","#e6ebfd","cold"],["free","Free things to do","For kids and teens","#27439d","#e1e8fd","star"],["words","Jargon buster","Hard words made simple","#4969d1","#e5ebfd","book"],["give","Help others","Give, volunteer, feedback","#243e91","#d0dafb","heart"]];
-EXPLORE.forEach(([v,t,s,c,bg,ic])=>{const a=el('a','xcard');a.href='#'+v;a.style.setProperty('--c',c);const b=el('span','blob tint');b.style.setProperty('--t',bg);b.style.color=c;b.innerHTML=svg(ic);const tx=el('div');tx.append(el('b','',t),el('span','extra',s));a.append(b,tx);$('explore').appendChild(a)});
+const EXPLORE=[["check","Money check","Help you might be missing","#1e4269","#d0e5fb","money"],["skills","Learn a trade","Route map by age","#2e72ba","#fff6d9","tools"],["who","Who helps","Government, councils, charities, companies","#4589d1","#e0eefc","who"],["access","Disability and conditions","Autism, ADHD, mental health and more","#27609c","#ddecfc","access"],["plan","My help plan","Saved help and reminders","#1b3c5f","#fff1c7","plan"],["winter","Winter help","Warmth, food and Christmas","#2c6baf","#e6f1fd","cold"],["free","Free things to do","For kids and teens","#27609d","#e1effd","star"],["words","Jargon buster","Hard words made simple","#498bd1","#e5f1fd","book"],["give","Help others","Give, volunteer, feedback","#245991","#d0e5fb","heart"]];
+
 boroSel.onchange=()=>{borough=boroSel.value;store.set('lhf2-boro',borough);drawWinter();if(borough&&hist.length)say('bot',`Got it, you're in ${borough}. I'll include ${borough} Council's own help.`)};
 
 /* ---------- money check ---------- */
@@ -949,17 +947,17 @@ $('checkBtn').onclick=()=>{const on=new Set([...$('qs').querySelectorAll('input:
 
 /* ---------- skills ---------- */
 const ROUTE=[
-["7 to 13","Try it","Have a go for free, at home or at a club.","#243e91",[["Code clubs","https://codeclub.org"],["Scratch","https://scratch.mit.edu"],["Barclays LifeSkills","https://barclayslifeskills.com"],["Your library","https://www.gov.uk/find-local-council"]]],
-["13 to 16","Explore","Find what you love. Try work experience online.","#2c4aaf",[["National Saturday Club","https://www.saturday-club.org"],["Virtual work experience (LifeSkills)","https://barclayslifeskills.com"],["Careers advice","https://nationalcareers.service.gov.uk"]]],
-["16 to 18","Train","Learn a trade and get paid, or study at college for free.","#2e4fba",[["Foundation apprenticeships","https://www.findapprenticeship.service.gov.uk"],["T Levels","https://www.tlevels.gov.uk"],["King's Trust (16 to 30)","https://www.kingstrust.org.uk"]]],
-["19 +","Level up","Free short courses and help to switch career.","#4969d1",[["Skills Bootcamps for Londoners","https://www.london.gov.uk/skills-bootcamps"],["Free courses for jobs","https://www.gov.uk/free-courses-for-jobs"],["Apprenticeships","https://www.findapprenticeship.service.gov.uk"]]]];
+["7 to 13","Try it","Have a go for free, at home or at a club.","#245991",[["Code clubs","https://codeclub.org"],["Scratch","https://scratch.mit.edu"],["Barclays LifeSkills","https://barclayslifeskills.com"],["Your library","https://www.gov.uk/find-local-council"]]],
+["13 to 16","Explore","Find what you love. Try work experience online.","#2c6baf",[["National Saturday Club","https://www.saturday-club.org"],["Virtual work experience (LifeSkills)","https://barclayslifeskills.com"],["Careers advice","https://nationalcareers.service.gov.uk"]]],
+["16 to 18","Train","Learn a trade and get paid, or study at college for free.","#2e72ba",[["Foundation apprenticeships","https://www.findapprenticeship.service.gov.uk"],["T Levels","https://www.tlevels.gov.uk"],["King's Trust (16 to 30)","https://www.kingstrust.org.uk"]]],
+["19 +","Level up","Free short courses and help to switch career.","#498bd1",[["Skills Bootcamps for Londoners","https://www.london.gov.uk/skills-bootcamps"],["Free courses for jobs","https://www.gov.uk/free-courses-for-jobs"],["Apprenticeships","https://www.findapprenticeship.service.gov.uk"]]]];
 ROUTE.forEach(([a,h,p,c,links])=>{const li=el('li');li.style.setProperty('--c',c);const ag=el('div','age',a);const b=el('div');b.append(el('h3','',h),el('p','',p));const pl=el('div','pills');links.forEach(([t,u])=>{const x=el('a','',t);x.href=u;x.target='_blank';x.rel='noopener';pl.appendChild(x)});b.appendChild(pl);li.append(ag,b);$('route').appendChild(li)});
 const TRADES=[
-["build","Building","brick","#2e4fba",["Watch free videos and build models at home. Try a Saturday Club in design or making.","Foundation apprenticeship in onsite trades: bricklaying, carpentry, plastering. Paid from day one.","Free construction courses (Free courses for jobs) or a Skills Bootcamp."]],
+["build","Building","brick","#2e72ba",["Watch free videos and build models at home. Try a Saturday Club in design or making.","Foundation apprenticeship in onsite trades: bricklaying, carpentry, plastering. Paid from day one.","Free construction courses (Free courses for jobs) or a Skills Bootcamp."]],
 ["elec","Electrician and engineering","plug","#e6ac00",["Build simple circuits with a kit, or try coding robots at a code club.","Engineering and manufacturing foundation apprenticeship, or an engineering T Level.","Free level 2 engineering courses for adults earning under £25,750, or a Skills Bootcamp."]],
-["care","Health and care","care","#2e4fb9",["Learn first aid online, help a neighbour, volunteer with your family.","Health and social care foundation apprenticeship, or a health T Level.","King's Trust health and care programme (to 30), or care jobs with training."]],
-["code","Coding and digital","code","#2c4aaf",["Make games on Scratch. Join a free code club.","Digital foundation apprenticeship, or a digital T Level.","Free digital Skills Bootcamps for Londoners."]],
-["chef","Cooking and hospitality","chef","#243e91",["Cook family meals, try simple recipes, help at a community kitchen.","Hospitality and catering foundation apprenticeship.","Kitchen and hospitality courses at college, often free for adults on low pay."]]];
+["care","Health and care","care","#2e71b9",["Learn first aid online, help a neighbour, volunteer with your family.","Health and social care foundation apprenticeship, or a health T Level.","King's Trust health and care programme (to 30), or care jobs with training."]],
+["code","Coding and digital","code","#2c6baf",["Make games on Scratch. Join a free code club.","Digital foundation apprenticeship, or a digital T Level.","Free digital Skills Bootcamps for Londoners."]],
+["chef","Cooking and hospitality","chef","#245991",["Cook family meals, try simple recipes, help at a community kitchen.","Hospitality and catering foundation apprenticeship.","Kitchen and hospitality courses at college, often free for adults on low pay."]]];
 let tradeSel=null;
 TRADES.forEach(([k,t,ic,c,steps])=>{const b=el('button','trade');b.type='button';b.style.setProperty('--c',c);b.setAttribute('aria-pressed','false');b.innerHTML=svg(ic);b.appendChild(el('span','',t));
   b.onclick=()=>{tradeSel=k;$('trades').querySelectorAll('.trade').forEach(x=>x.setAttribute('aria-pressed',x===b));const tp=$('tpath');tp.innerHTML='';
@@ -970,9 +968,9 @@ $('trades').firstChild.click();
 
 /* ---------- who helps ---------- */
 const WHO=[
-["UK Government","Sets the rules and pays for most help","gov","#4566d1",[["money","Universal Credit and Pension Credit","Money each month on a low income","uc"],["food","Free school meals","All Universal Credit families, from Sept 2026","fsm"],["access","Access to Work and PIP","Disability support, at work and at home","access_to_work"],["tools","Foundation apprenticeships","Paid training for 16 to 21 year olds","foundation_app"],["bag","Jobs Guarantee","Paid job for 18 to 24s on Universal Credit 18 months","jobs_guarantee"]]],
-["Mayor and councils","Run local help and spend the government's money","city","#223677",[["money","Crisis and Resilience Fund","Emergency money from your council (replaced Household Support Fund)","council"],["bus","Free travel for young people","Zip Oyster from TfL","free_travel"],["mind","Good Thinking","London's free NHS mental wellbeing service","goodthinking"],["tools","Skills Bootcamps for Londoners","Free courses for 19+","bootcamps"],["cold","Warm spaces and holiday clubs","Run by your borough","haf"]]],
-["Charities","Free advice, food and someone to talk to","heart","#2e4fb9",[["phone","Citizens Advice","Benefits, debt, housing, work","citizens"],["food","Trussell food banks","Emergency food with a referral","foodbank"],["home","Shelter","Housing help","shelter"],["access","Scope","Disability helpline","scope"],["star","King's Trust","Free courses for 16 to 30s","kings_trust"]]],
+["UK Government","Sets the rules and pays for most help","gov","#4589d1",[["money","Universal Credit and Pension Credit","Money each month on a low income","uc"],["food","Free school meals","All Universal Credit families, from Sept 2026","fsm"],["access","Access to Work and PIP","Disability support, at work and at home","access_to_work"],["tools","Foundation apprenticeships","Paid training for 16 to 21 year olds","foundation_app"],["bag","Jobs Guarantee","Paid job for 18 to 24s on Universal Credit 18 months","jobs_guarantee"]]],
+["Mayor and councils","Run local help and spend the government's money","city","#224b77",[["money","Crisis and Resilience Fund","Emergency money from your council (replaced Household Support Fund)","council"],["bus","Free travel for young people","Zip Oyster from TfL","free_travel"],["mind","Good Thinking","London's free NHS mental wellbeing service","goodthinking"],["tools","Skills Bootcamps for Londoners","Free courses for 19+","bootcamps"],["cold","Warm spaces and holiday clubs","Run by your borough","haf"]]],
+["Charities","Free advice, food and someone to talk to","heart","#2e71b9",[["phone","Citizens Advice","Benefits, debt, housing, work","citizens"],["food","Trussell food banks","Emergency food with a referral","foodbank"],["home","Shelter","Housing help","shelter"],["access","Scope","Disability helpline","scope"],["star","King's Trust","Free courses for 16 to 30s","kings_trust"]]],
 ["Companies","Discounts, hardship funds and free skills","building","#e6ac00",[["plug","Broadband and phone social tariffs","Cheaper deals if you get benefits","social_tariff"],["cold","Energy supplier hardship funds","Grants for energy debt, some open to all","energy_funds"],["money","Water company schemes","Cheaper tariffs and payment plans","water"],["book","Barclays LifeSkills","Free work skills and virtual work experience","lifeskills"],["lock","Banks: call 159","Safely reach your bank if you think it's a scam","scam_bank"]]]];
 WHO.forEach(([h,s,ic,c,items])=>{const col=el('section','wcol');col.style.setProperty('--c',c);const top=el('div','wtop');const b=el('span','blob tint');b.innerHTML=svg(ic);const tx=el('div');tx.append(el('h2','',h),el('span','',s));top.append(b,tx);col.appendChild(top);
   const ul=el('ul');items.forEach(([iic,t,sub,id])=>{const li=el('li');const a=el('a');a.href='#';a.innerHTML=svg(iic);const w=el('div');w.append(el('span','',t),el('small','extra',sub));a.appendChild(w);a.onclick=e=>{e.preventDefault();const old=li.querySelector('.card');if(old){old.remove();return}const d=svc(id);if(d)li.appendChild(card(d))};li.appendChild(a);ul.appendChild(li)});col.appendChild(ul);$('who').appendChild(col)});
@@ -981,29 +979,29 @@ WHO.forEach(([h,s,ic,c,items])=>{const col=el('section','wcol');col.style.setPro
 ['scope','pip','access_to_work','autism','adhd','youngminds','mind','blue_badge','railcard','dfg','freedom_pass','carers'].forEach(id=>{if(byId[id])$('accessCards').appendChild(card(byId[id]))});
 
 /* ---------- winter ---------- */
-const W=[["Warm spaces","#dfe6fc","home","Most councils run free warm spaces in libraries and community centres, often with a hot drink and wifi.","council"],["Heating bills","#fff5d6","cold","Warm Home Discount, Pension Credit, your council's crisis fund, and energy supplier hardship funds can help.","energy_funds"],["Someone sleeping rough?","#e4eafd","who","Tell StreetLink where they are. In freezing weather London opens extra emergency beds. In danger: call 999.","streetlink"],["Food over Christmas","#fff0c2","food","Many food banks close or change hours. Ask for a referral early.","foodbank"],["Lonely at Christmas","#d8e0fc","mind","Samaritans (116 123) and the Silver Line (0800 4 70 80 90) are open every day, Christmas Day too.","samaritans"],["Ill over the holidays","#d2dbfb","health","GPs close on bank holidays. NHS 111 is open 24/7. Order repeat prescriptions early.","nhs111"]];
+const W=[["Warm spaces","#dfedfc","home","Most councils run free warm spaces in libraries and community centres, often with a hot drink and wifi.","council"],["Heating bills","#fff5d6","cold","Warm Home Discount, Pension Credit, your council's crisis fund, and energy supplier hardship funds can help.","energy_funds"],["Someone sleeping rough?","#e4f0fd","who","Tell StreetLink where they are. In freezing weather London opens extra emergency beds. In danger: call 999.","streetlink"],["Food over Christmas","#fff0c2","food","Many food banks close or change hours. Ask for a referral early.","foodbank"],["Lonely at Christmas","#d8e9fc","mind","Samaritans (116 123) and the Silver Line (0800 4 70 80 90) are open every day, Christmas Day too.","samaritans"],["Ill over the holidays","#d2e6fb","health","GPs close on bank holidays. NHS 111 is open 24/7. Order repeat prescriptions early.","nhs111"]];
 function drawWinter(){const g=$('wgrid');g.innerHTML='';W.forEach(([t,c,ic,p,id])=>{const d=el('article','wcard tint');d.style.setProperty('--w',c);const i=el('span','wi');i.innerHTML=svg(ic);d.append(i,el('h3','',t),el('p','',p));const s=id==='council'?(councilCard()||byId.council):byId[id];const a=el('a','',s.id==='my_council'?'Visit '+s.name:'Open '+s.name.split('(')[0].trim());a.href=s.link;a.target='_blank';a.rel='noopener';d.appendChild(a);g.appendChild(d)})}
 drawWinter();const mo=new Date().getMonth();if(mo>=10||mo<=2)$('winterbar').classList.add('on');
 
 /* ---------- free fun ---------- */
 const ACT=[
-{n:"Natural History Museum",t:["out","fun","skills"],a:[0,99],c:"#617cd7",w:"Dinosaurs, a giant blue whale skeleton and volcanoes.",p:"South Kensington",cost:"Free entry",l:"https://www.nhm.ac.uk"},
-{n:"Science Museum",t:["out","fun","skills"],a:[0,99],c:"#516fd3",w:"Hands-on science, space rockets and flying machines.",p:"South Kensington",cost:"Free entry",l:"https://www.sciencemuseum.org.uk"},
+{n:"Natural History Museum",t:["out","fun","skills"],a:[0,99],c:"#619ad7",w:"Dinosaurs, a giant blue whale skeleton and volcanoes.",p:"South Kensington",cost:"Free entry",l:"https://www.nhm.ac.uk"},
+{n:"Science Museum",t:["out","fun","skills"],a:[0,99],c:"#5190d3",w:"Hands-on science, space rockets and flying machines.",p:"South Kensington",cost:"Free entry",l:"https://www.sciencemuseum.org.uk"},
 {n:"Young V&A",t:["out","fun","make"],a:[0,14],c:"#ffe79f",w:"A museum made for children: play, design and build.",p:"Bethnal Green",cost:"Free entry",l:"https://www.vam.ac.uk/young"},
-{n:"Horniman Museum and Gardens",t:["out","fun"],a:[0,99],c:"#93a6e4",w:"Animals, music instruments to try and big gardens.",p:"Forest Hill",cost:"Free entry",l:"https://www.horniman.ac.uk"},
+{n:"Horniman Museum and Gardens",t:["out","fun"],a:[0,99],c:"#93bae4",w:"Animals, music instruments to try and big gardens.",p:"Forest Hill",cost:"Free entry",l:"https://www.horniman.ac.uk"},
 {n:"British Museum",t:["out","skills"],a:[6,99],c:"#ffd966",w:"Egyptian mummies and treasures from around the world.",p:"Bloomsbury",cost:"Free entry",l:"https://www.britishmuseum.org"},
-{n:"National Maritime Museum",t:["out","fun"],a:[0,99],c:"#8096df",w:"Ships, pirates and explorers, next to Greenwich Park.",p:"Greenwich",cost:"Free entry",l:"https://www.rmg.co.uk"},
-{n:"Parks and adventure playgrounds",t:["out","move","fun"],a:[0,16],c:"#637ed8",w:"Free parks and staffed adventure playgrounds in every borough.",p:"All over London",cost:"Free",l:"https://www.royalparks.org.uk"},
+{n:"National Maritime Museum",t:["out","fun"],a:[0,99],c:"#80aedf",w:"Ships, pirates and explorers, next to Greenwich Park.",p:"Greenwich",cost:"Free entry",l:"https://www.rmg.co.uk"},
+{n:"Parks and adventure playgrounds",t:["out","move","fun"],a:[0,16],c:"#639cd8",w:"Free parks and staffed adventure playgrounds in every borough.",p:"All over London",cost:"Free",l:"https://www.royalparks.org.uk"},
 {n:"junior parkrun",t:["out","move"],a:[4,14],c:"#ffd147",w:"A friendly 2k walk, jog or run with other kids.",p:"Parks all over London",when:"Sundays 9am",cost:"Free",l:"https://www.parkrun.org.uk"},
 {n:"OnSide Youth Zones",t:["out","fun","move","skills","make"],a:[8,19],c:"#ffda6b",w:"Climbing, gym, music studio, dance, cooking, art and friends.",p:"Dagenham, Barnet, Croydon, Hammersmith",cost:"About £5 a year + 50p a visit",l:"https://www.onsideyouthzones.org/youth-zones"},
-{n:"CoderDojo coding clubs",t:["out","skills","make"],a:[7,17],c:"#8ca0e2",w:"Make games, websites and robots. Beginners welcome.",p:"Across London",cost:"Free",l:"https://codeclub.org"},
+{n:"CoderDojo coding clubs",t:["out","skills","make"],a:[7,17],c:"#8cb6e2",w:"Make games, websites and robots. Beginners welcome.",p:"Across London",cost:"Free",l:"https://codeclub.org"},
 {n:"Your local library",t:["out","skills","calm","make"],a:[0,99],c:"#ffd148",w:"Books, games, computers, homework help and clubs.",p:"Every borough",cost:"Free to join",l:"https://www.gov.uk/find-local-council"},
 {n:"Holiday clubs with free food (HAF)",t:["out","fun","move"],a:[4,16],c:"#ffd966",w:"Sport, arts and trips in the holidays, with a meal every day.",p:"Every borough",cost:"Free with benefit-related free school meals",l:"https://www.gov.uk/find-local-council"},
-{n:"National Saturday Club",t:["out","skills","make"],a:[13,16],c:"#a3b3e8",w:"Weekly clubs at colleges in art, design, film and science.",p:"Colleges across London",cost:"Free",l:"https://www.saturday-club.org"},
+{n:"National Saturday Club",t:["out","skills","make"],a:[13,16],c:"#a3c4e8",w:"Weekly clubs at colleges in art, design, film and science.",p:"Colleges across London",cost:"Free",l:"https://www.saturday-club.org"},
 {n:"Scratch",t:["home","skills","make","fun"],a:[8,16],c:"#ffc619",w:"Make your own games and animations, then share them.",p:"Online",cost:"Free",l:"https://scratch.mit.edu"},
-{n:"BBC Bitesize",t:["home","skills"],a:[5,16],c:"#7d93de",w:"Learning games and videos for every school subject.",p:"Online",cost:"Free",l:"https://www.bbc.co.uk/bitesize"},
-{n:"Khan Academy",t:["home","skills"],a:[6,19],c:"#2a48a9",w:"Learn maths, science and coding at your own pace.",p:"Online",cost:"Free",l:"https://www.khanacademy.org"},
-{n:"Good Thinking (13 to 18s)",t:["home","calm"],a:[13,19],c:"#a4b4e8",w:"Free NHS apps for stress, worry, sleep and low mood.",p:"Online",cost:"Free",l:"https://www.good-thinking.uk"}];
+{n:"BBC Bitesize",t:["home","skills"],a:[5,16],c:"#7dacde",w:"Learning games and videos for every school subject.",p:"Online",cost:"Free",l:"https://www.bbc.co.uk/bitesize"},
+{n:"Khan Academy",t:["home","skills"],a:[6,19],c:"#2a67a9",w:"Learn maths, science and coding at your own pace.",p:"Online",cost:"Free",l:"https://www.khanacademy.org"},
+{n:"Good Thinking (13 to 18s)",t:["home","calm"],a:[13,19],c:"#a4c5e8",w:"Free NHS apps for stress, worry, sleep and low mood.",p:"Online",cost:"Free",l:"https://www.good-thinking.uk"}];
 const BORED=[["Make","Paper plane contest","Fold three paper planes. Which flies furthest? Measure in footsteps."],["Make","Comic in 4 boxes","Draw 4 boxes: a start, a problem, a twist and an ending."],["Make","Build a den","Use chairs, blankets and cushions. Give it a name and a password."],["Skills","Learn 5 new words","Learn hello, thank you, friend, food and goodbye in a new language."],["Skills","Sink or float?","Guess which of 8 safe things will float, then test them in a bowl of water."],["Move","10-minute dance party","Put on 3 songs and make up a move for each."],["Move","Animal moves challenge","Move like a frog, a crab, a bear and a penguin. Which is hardest?"],["Fun","Scavenger hunt","Find something round, soft, blue, older than you and noisy."],["Fun","Invent a board game","Draw a board, use bottle tops as counters, write 3 rules."],["Calm","Breathing star","Trace a star with your finger: breathe in going up, out going down."],["Calm","Kind note","Write a kind note and leave it where someone will find it."],["Make","Winter window art","Draw snowflakes or stars on paper and stick them in your window for neighbours to see."],["Make","Junk model city","Use boxes and tubes to build a mini London with the Shard and a bus."],["Fun","Would you rather","Ask everyone at home 5 'would you rather' questions you made up."],["Move","Kitchen olympics","Set 3 safe challenges, like sock throwing into a bucket. Give paper medals."]];
 const TYPES=[["all","Everything"],["out","Go out"],["home","At home"],["skills","Skills"],["move","Move"],["make","Make"],["calm","Calm"]];
 let fType="all";const fchips=$('fchips'),actsBox=$('acts'),ageSel=$('ageSel');
@@ -1022,7 +1020,7 @@ function drawG(){const q=$('gq').value.trim().toLowerCase();const gl=$('gl');gl.
 $('gq').oninput=drawG;drawG();
 
 /* ---------- give ---------- */
-const GIVE=[{n:"Donate to a food bank",c:"#ffd147",w:"See what your nearest food bank needs this week.",cost:"Any amount",l:"https://www.trussell.org.uk/emergency-food/find-a-food-bank"},{n:"Report someone sleeping rough",c:"#a4b4e8",w:"Send StreetLink a location so outreach workers can reach them.",cost:"2 minutes",l:"https://thestreetlink.org.uk"},{n:"Volunteer near you",c:"#516fd3",w:"Befriending, food banks, youth clubs and more.",cost:"Your time",l:"https://doit.life"},{n:"Share your trade",c:"#ffd042",w:"Offer a taster day or talk about your job at a local school or youth club.",cost:"Your time",l:"https://doit.life"}];
+const GIVE=[{n:"Donate to a food bank",c:"#ffd147",w:"See what your nearest food bank needs this week.",cost:"Any amount",l:"https://www.trussell.org.uk/emergency-food/find-a-food-bank"},{n:"Report someone sleeping rough",c:"#a4c5e8",w:"Send StreetLink a location so outreach workers can reach them.",cost:"2 minutes",l:"https://thestreetlink.org.uk"},{n:"Volunteer near you",c:"#5190d3",w:"Befriending, food banks, youth clubs and more.",cost:"Your time",l:"https://doit.life"},{n:"Share your trade",c:"#ffd042",w:"Offer a taster day or talk about your job at a local school or youth club.",cost:"Your time",l:"https://doit.life"}];
 GIVE.forEach(x=>$('giveGrid').appendChild(actCard(x)));
 
 /* ---------- breathe, exit, reset ---------- */
@@ -1037,12 +1035,12 @@ function phase(inhale){clearInterval(tick);const len=inhale?4:6;let n=len;
     if(inhale){phase(false);return}
     round++;dots();if(round<ROUNDS){phase(true);return}
     ball.classList.remove('in','out');bc.textContent='✓';bw.textContent='Well done';bs.textContent='5 slow breaths';bh.textContent='Notice how you feel now. When you are ready, do just one small thing.';speak('Well done. Notice how you feel now.');$('bagain').hidden=false;$('bclose').textContent="I'm ready";$('bclose').focus()},1000)}
-function openB(){br.classList.add('on');$('fab').hidden=true;round=0;dots();$('bagain').hidden=true;$('bclose').textContent="I'm done";clearInterval(tick);ball.classList.remove('in','out');setTimeout(()=>phase(true),60);$('bclose').focus()}
-$('fab').onclick=openB;$('bagain').onclick=openB;
-const closeB=()=>{br.classList.remove('on');clearInterval(tick);ball.classList.remove('in','out');$('fab').hidden=(location.hash==='#chat');$('fab').focus()};$('bclose').onclick=closeB;
+function openB(){br.classList.add('on');round=0;dots();$('bagain').hidden=true;$('bclose').textContent="I'm done";clearInterval(tick);ball.classList.remove('in','out');setTimeout(()=>phase(true),60);$('bclose').focus()}
+$('bagain').onclick=openB;
+const closeB=()=>{br.classList.remove('on');clearInterval(tick);ball.classList.remove('in','out');};$('bclose').onclick=closeB;
 function welcome(){log.innerHTML='';say('bot',"Hello, I'm glad you're here. Take your time. Tap a picture above, type, or speak, in any language.")}
 function wipe(){hist.length=0;shown=new Set();inp.value='';$('sum').classList.remove('on');welcome();$('plist').innerHTML='';planNotes.value='';stopSpeak();location.hash='#home'}
-$('qexit').addEventListener('click',wipe);
+$('qexit').addEventListener('click',e=>{e.preventDefault();wipe();try{window.open('https://www.bbc.co.uk/weather','_blank','noopener')}catch(_){}try{location.replace('https://www.google.co.uk')}catch(_){}});
 let escAt=0;document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(br.classList.contains('on')){closeB();return}const n=Date.now();if(n-escAt<800){wipe();location.replace('https://www.bbc.co.uk/weather')}escAt=n});
 $('resetBtn').onclick=()=>{hist.length=0;shown=new Set();$('sum').classList.remove('on');welcome()};
 $('sumBtn').onclick=()=>{const said=hist.filter(m=>m.r==='user').map(m=>'- '+m.t).join('\n')||'- (nothing yet)';const sv=[...shown].map(i=>'- '+svc(i).name).join('\n')||'- (none yet)';

@@ -1,6 +1,14 @@
 # London Help Finder
 
-A friendly, mobile-first web app that helps anyone in London find free support. People describe their situation in their own words and get matched to real services for money, food, housing, health, mental health, safety, older people and carers. It then helps them act: a saved plan, phone scripts, reminders and a summary to show an advisor.
+An inclusive social support navigator for London, not another charity directory. It helps people, including those with disabilities, low literacy, language barriers or anxiety, go from "I don't know where to get help" to a personal, practical action plan in under two minutes.
+
+Five things set it apart:
+
+1. **Intelligent discovery:** people explain their problem in everyday language.
+2. **Personalised matching:** services matched to their need and borough.
+3. **Digital inclusion:** Easy Read, any language, voice input and read aloud.
+4. **Practical navigation:** who a service is for, what to bring, contact details, referral needs and what to say.
+5. **Personal action plan:** save services and tick off next steps.
 
 Built by Mosope Dada for **Merry Shipmas**, December 2026.
 **Challenge:** Open Build. No sponsor power-ups: it runs entirely in the browser, with no accounts, keys or costs.
@@ -32,14 +40,16 @@ The app shows **one thing at a time**: a picture-led home screen, then one focus
 
 | Feature | What it gives people |
 |---|---|
-| Picture tiles | Tap a picture (Money, Food, Disability, Learn a trade...) instead of typing. |
+| Search first | One box on the home page: "What do you need help with?", an optional borough, and a **Find help** button. |
+| Six topics | Money, Food, Home and rent, Health, Wellbeing, Jobs and skills, plus a "More" row (Staying safe, Disability, Older people and carers, Young people, Scams). |
+| Sources on every service | Each card shows its source website and the date it was last checked, and says the provider decides who can get help. |
 | Chat in any language | Type or speak your situation; get matched services with reasons. |
-| Make it easier | Easy Read, calm mode, dyslexia-friendly spacing, bigger text, high contrast, read aloud. Remembered on the device. |
+| Accessibility toolbar | Easy Read, Read aloud and bigger text at the top of every page; More opens calm mode, dyslexia-friendly spacing and high contrast. Remembered on the device. |
 | Learn a trade or skill | A route map by age (7 to 13, 13 to 16, 16 to 18, 19+) and a trade picker (building, electrics, health and care, coding, cooking) showing how to start at home, at 16 and at 19+. |
-| Who helps, and how | An infographic of how the UK Government, the Mayor and councils, charities and companies each help, with tap-to-open service cards. |
+| Who helps, and how (in About) | An infographic of how the UK Government, the Mayor and councils, charities and companies each help, with tap-to-open service cards. |
 | Disability, neurodiversity and mental health | Scope, PIP, Access to Work, National Autistic Society, ADHD Foundation, YoungMinds, Blue Badge, Disabled Persons Railcard, Disabled Facilities Grant. |
 | Money you might be missing | Tap-the-picture checker covering benefits, free school meals, social tariffs, energy hardship funds, disability support and free courses. |
-| My help plan | Save cards, a progress ring, notes, WhatsApp sharing, calendar reminders. |
+| My help plan | "Save all to my plan" after each answer, a progress ring, notes, WhatsApp sharing, calendar reminders. |
 | "What do I say?" | A short phone script for each service. |
 | Winter help, free things to do, jargon buster, help others | Each on its own simple screen. |
 
@@ -51,11 +61,11 @@ The app shows **one thing at a time**: a picture-led home screen, then one focus
 - **Calm mode** softens colours and stops all movement. Motion also stops automatically if the device asks for reduced motion.
 - **Dyslexia-friendly mode** adds letter and word spacing, with no italics. The body font, Atkinson Hyperlegible, is designed for readability.
 - **Read aloud** speaks page titles, replies and scripts.
-- **Large touch targets** (44px+), visible focus, keyboard and screen reader labels, no timers, and a breathing exercise for overwhelming moments.
+- **Large touch targets** (44px+), visible focus, keyboard and screen reader labels, no timers, and a one-minute breathing exercise offered with wellbeing and health answers.
 
 ## Safety by design
 
-- **Quick exit** on every screen, plus Esc twice.
+- **Quick exit** on every screen, plus Esc twice: clears the page, opens BBC Weather and replaces this page with a search page. It can't remove the site from browser history, so the About page suggests a private window.
 - **Abuse detection without the word "abuse":** phrases like "checks my phone" or "takes my money" always put a human helpline and 999 first, even if the AI is down.
 - **No promises:** "you may be able to get", never "you will get".
 - **Privacy:** chats are not stored; plan, notes and borough stay in the person's own browser.
@@ -120,6 +130,8 @@ _Write this in your own words before submitting._
 
 - The built-in matcher uses keywords, so it can miss unusual wording. The optional AI chat fixes this when switched on.
 - Service details were checked on 19 December 2026 and need regular review.
+- Coverage is national and London-wide services plus a link to each council's help pages. Local services are not yet listed borough by borough.
+- Results are matches, not promises: providers decide eligibility.
 - Next: translate the whole page, an "open now" filter, a support worker version, sharing a plan with a trusted person.
 
 ## Licence
