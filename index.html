@@ -1164,6 +1164,11 @@ if(window.claude&&claude.use){
   claude.use('sample').then(s=>{if(s){sample=s;setMode(true)}}).catch(()=>{});
   claude.use('dictation').then(d=>{if(!d)return;mic.hidden=false;let base='';d.onPartial(({text})=>{inp.value=base+text});d.onFinal(({text})=>{base+=text+' ';inp.value=base});d.onState(({state})=>{mic.classList.toggle('rec',state==='listening');if(state!=='listening')base=''});mic.onclick=()=>{if(mic.classList.contains('rec')){d.stop().catch(()=>{});return}base=inp.value?inp.value+' ':'';d.start().catch(e=>{if(e&&e.code==='not_granted')mic.hidden=true})}}).catch(()=>{});
 }
+/* Voice input in ordinary browsers (Chrome, Edge, Safari) when Claude dictation isn't available */
+setTimeout(()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR||!mic.hidden)return;mic.hidden=false;let rec=null;
+  mic.onclick=()=>{if(rec){rec.stop();return}rec=new SR();rec.lang='en-GB';rec.interimResults=true;const base=inp.value?inp.value+' ':'';
+    rec.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript;inp.value=base+t};
+    rec.onend=()=>{mic.classList.remove('rec');rec=null;inp.focus()};rec.onerror=()=>{};mic.classList.add('rec');try{rec.start()}catch(_){rec=null;mic.classList.remove('rec')}}},1200);
 }
 </script>
 <!-- Merry Shipmas visitor counter: paste the snippet from your Merry Shipmas dashboard on the line below. -->
