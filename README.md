@@ -14,14 +14,22 @@ Built by Mosope Dada for **Merry Shipmas**, December 2026.
 **Challenge:** Open Build. No sponsor power-ups: it runs entirely in the browser, with no accounts, keys or costs.
 
 **Live link:** https://london-help-finder.vercel.app
+**Pitch deck:** [PDF](docs/pitch/London_Help_Finder_Hackathon_Pitch.pdf) · [PowerPoint](docs/pitch/London_Help_Finder_Hackathon_Pitch.pptx)
 
-![Home screen](docs/screenshots/01-home.png)
+![Home, matched help and a saved plan](docs/screenshots/00-demo-strip.png)
+
+### Try the 2-minute demo
+
+1. Open the live link on a phone.
+2. Type *I'm behind on rent and short of food* and enter the postcode *E15 1AA* (Newham).
+3. Tap **Find help**. You get the Trussell food bank finder, Citizens Advice, the Shelter helpline and Newham Council, each with its source and the date it was checked.
+4. Tap **Save all to my plan**, then open **My plan** and tick off steps.
 
 ## Open Build: one person, one problem
 
 **The person:** a Londoner who is struggling (money, food, a cold home, feeling unsafe) and doesn't know what help exists or what to say when they call.
 
-**The shortest path:** type one sentence (or tap a picture), with no sign-up → get 2 to 5 real services, each with what it is, who it's for and how to reach it, plus a script for what to say on the phone.
+**The shortest path:** type one sentence (or choose a topic), with no sign-up → get 2 to 5 real services, each with what it is, who it's for and how to reach it, plus a script for what to say on the phone.
 
 Anyone can try it without an account. Nothing they type is stored.
 
@@ -107,15 +115,35 @@ If you edit services in `index.html`, run `npm run directory` to refresh the ser
 
 ## Demo evidence
 
-| | |
-|---|---|
-| ![Card with phone script](docs/screenshots/02-matched-card-with-script.png) | ![Help plan](docs/screenshots/03-help-plan.png) |
-| ![Money check](docs/screenshots/04-money-check.png) | ![Winter help](docs/screenshots/05-winter-help.png) |
-| ![Jargon buster](docs/screenshots/06-jargon-buster.png) | ![Safety response](docs/screenshots/07-safety-response.png) |
+Screenshots from the live prototype on a phone, 20 December 2026.
+
+| | | |
+|---|---|---|
+| ![Home](docs/screenshots/01-home.png) | ![Matched help](docs/screenshots/02-matched-help.png) | ![Help plan](docs/screenshots/03-help-plan.png) |
+| **Home:** search, postcode and Call 999 | **Matched help** with source and checked date | **My help plan** |
+| ![Urgent help](docs/screenshots/04-urgent-help.png) | ![Browse help](docs/screenshots/05-browse-help.png) | ![Money check](docs/screenshots/06-money-check.png) |
+| **Urgent help** page | **Browse help:** topics and tools | **Money check** |
+| ![Winter help](docs/screenshots/07-winter-help.png) | ![Easy Read](docs/screenshots/08-easy-read.png) | ![Dark mode](docs/screenshots/09-dark-mode.png) |
+| **Winter help** | **Easy Read** mode | **Dark mode** |
 
 ## What I built this week
 
-Starting from my earlier prototypes, this week I added the borough picker, help plan with reminders and WhatsApp sharing, phone scripts, the money checker, winter help, jargon buster and help-others section. I also built optional server features (Luxor live checks and Nebius AI chat) that switch on with keys, but kept the demo free to run.
+Starting from my earlier prototypes, this week I rebuilt the home page around one search box (with postcode lookup), added the urgent help page, language picker, voice input, the borough picker, help plan with reminders and WhatsApp sharing, phone scripts, the money checker, winter help, jargon buster and help-others section. I also built optional server features (Luxor live checks and Nebius AI chat) that switch on with keys, but kept the demo free to run.
+
+## What changed after feedback
+
+Testers, reviewers and a design review shaped the app during the week.
+
+| Feedback | What I changed |
+|---|---|
+| Tester abidil (Merry Shipmas): asking for food help in Camden gave generic results | The app now spots the borough in a message and adds that council's help |
+| Tester duc-34 (Merry Shipmas): show whether services are open | Cards show "Open now", "Opens Monday 8am" or "Open 24/7", in London time |
+| Design review: the homepage tried to do too much | One search box first, then six topics with "Show more", plain white cards and a calmer palette |
+| Design review: "Talk to me" was unclear | Renamed to **Find help** |
+| Design review: don't overclaim | Removed "all 33 areas" and "No forms"; every card shows its source and checked date and says providers decide eligibility |
+| Design review: test quick exit and explain its limits | Quick exit clears the page and opens BBC Weather; the About page explains it can't erase browser history |
+| Design review: accessibility must really work | Read aloud, Easy Read, voice input, bigger text, high contrast and calm mode were tested on a phone |
+| My own test on a phone with large text | "In danger? Call 999" moved to the top of every page and never gets cut off |
 
 ## One thing I learned
 
@@ -132,10 +160,10 @@ _Write this in your own words before submitting._
 
 - The built-in matcher uses keywords, so it can miss unusual wording. The optional AI chat fixes this when switched on.
 - Service details were checked on 19 December 2026 and need regular review.
-- Bottom tabs: Home, Browse help and My plan. Skills, Who helps, Winter help and About are in Browse help and the footer.
 - Coverage is national and London-wide services plus a link to each council's help pages. Local services are not yet listed borough by borough.
 - Results are matches, not promises: providers decide eligibility.
-- Next: translate the whole page, an "open now" filter, a support worker version, sharing a plan with a trusted person.
+- Translation uses Google Translate, so quality varies by language.
+- Next: test with residents and advisers, list local services borough by borough (starting with Barking and Dagenham, Newham and Tower Hamlets), switch on AI matching over the verified records, a support worker version, and sharing a plan with a trusted person.
 
 ## Licence
 
