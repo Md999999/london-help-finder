@@ -55,7 +55,7 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
   <div class="bar2">
     <label for="boroSel" class="status" style="font-weight:700;color:var(--ink)">My borough</label>
     <select id="boroSel"><option value="">Choose (optional)</option></select>
-    <button class="btn alt sm" id="easierBtn" type="button" aria-expanded="false" aria-controls="easier">Make it easier</button>
+    <button class="btn sm easybtn" id="easierBtn" type="button" aria-expanded="false" aria-controls="easier"><span class="aa" aria-hidden="true">Aa</span>Make it easier</button>
     <span class="status"><span class="dot" id="modeDot"></span><span id="modeText">Getting ready</span></span>
   </div>
 </div></header>
@@ -113,6 +113,20 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 .xcard .blob svg{width:32px;height:32px}
 .xcard b{display:block;font:900 18px Nunito,sans-serif}.xcard span{font-size:14px;color:var(--mute)}
 .xcard:hover{border-color:var(--c)}
+.easybtn{gap:6px}.easybtn .aa{background:#3a2600;color:#ffc93c;border-radius:8px;padding:0 6px;font-weight:900;font-size:14px}
+.qtools{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:6px}@media(min-width:640px){.qtools{grid-template-columns:repeat(3,1fr)}}
+.tool{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--t);color:#173230;border:2px solid transparent;border-radius:20px;padding:14px;min-height:118px;cursor:pointer;text-decoration:none;font:inherit;box-shadow:0 4px 0 rgba(0,0,0,.07)}
+.tool:hover{border-color:var(--teal);transform:translateY(-2px)}
+.tool b{font-size:17px;line-height:1.2;margin-top:6px}.tool small{font-size:14px;color:#3d4f4d}
+.tool .tic{width:44px;height:44px;border-radius:14px;background:#fff;display:grid;place-items:center}.tool .tic svg{width:26px;height:26px}
+.tool .aa2{font-weight:900;font-size:20px;color:#3a2600}
+.tool[aria-pressed=true]{border-color:#0f766e;box-shadow:0 0 0 3px #0f766e inset}
+.tool[aria-pressed=true]::after{content:"On";position:absolute;top:10px;right:10px;background:#0f766e;color:#fff;border-radius:99px;padding:1px 9px;font-size:13px;font-weight:800}
+.tbreath{position:relative}.tbreath::before{content:"";width:22px;height:22px;border-radius:50%;background:#0f766e;animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(.6);opacity:.7}50%{transform:scale(1.15);opacity:1}}
+.fab{position:fixed;right:14px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:35;display:inline-flex;align-items:center;gap:10px;background:#0f766e;color:#fff;border:0;border-radius:99px;padding:10px 18px 10px 12px;min-height:52px;font:800 16px Nunito,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 24px -8px rgba(15,118,110,.7)}
+.fab .fd{width:26px;height:26px;border-radius:50%;background:#bff5e8;animation:pulse 4s ease-in-out infinite}
+.fab[hidden]{display:none}
 .calmbox{margin-top:22px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--soft);border-radius:20px;padding:14px 16px}
 .calmbox p{margin:0;flex:1 1 220px}
 .winterbar{display:none;margin-top:14px;background:linear-gradient(120deg,light-dark(#e4f0ff,#14243a),light-dark(#f0e8ff,#221a38));border-radius:18px;padding:12px 14px;gap:10px;align-items:center;flex-wrap:wrap}
@@ -140,12 +154,20 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
     </svg>
   </div>
   <ol class="steps" aria-label="How it works"><li style="--c:#d9480f">Tell me<small>tap or type</small></li><li style="--c:#0f766e">See help<small>picked for you</small></li><li style="--c:#6741d9">Make a plan<small>save and tick off</small></li></ol>
+  <h2 class="sech" id="toolsH">Things that can help right now</h2>
+  <div class="qtools" role="group" aria-labelledby="toolsH">
+    <button type="button" class="tool" data-tool="breathe" style="--t:#c9f2e6"><span class="tic tbreath" aria-hidden="true"></span><b>Breathe with me</b><small>1 minute, calms you down</small></button>
+    <button type="button" class="tool" data-tool="read" aria-pressed="false" style="--t:#ffe1c2"><span data-icon="speaker" class="tic"></span><b>Read it to me</b><small>I'll speak the words</small></button>
+    <button type="button" class="tool" data-tool="easy" aria-pressed="false" style="--t:#fff0a8"><span class="tic aa2" aria-hidden="true">Aa</span><b>Easy Read</b><small>Fewer, bigger words</small></button>
+    <button type="button" class="tool" data-tool="calm" aria-pressed="false" style="--t:#dcd6ff"><span data-icon="mind" class="tic"></span><b>Calm screen</b><small>Softer, no movement</small></button>
+    <a class="tool" href="#check" style="--t:#ffd6e0"><span data-icon="money" class="tic"></span><b>Money check</b><small>Tap pictures, see help</small></a>
+    <a class="tool" href="#skills" style="--t:#cfe8ff"><span data-icon="tools" class="tic"></span><b>Learn a skill</b><small>Trades, courses, jobs</small></a>
+  </div>
   <div class="winterbar" id="winterbar"><p><strong>Cold weather?</strong> Warm spaces, heating help, and what to do if someone is sleeping rough.</p><a class="btn sm" href="#winter">Winter help</a></div>
   <h2 class="sech">What do you need help with?</h2>
   <div class="grid" id="grid"></div>
   <h2 class="sech">Explore</h2>
   <div class="explore" id="explore"></div>
-  <div class="calmbox"><p><strong>Feeling overwhelmed?</strong> That's OK. Take a slow breath with me, then do just one thing.</p><button class="btn alt" id="breatheBtn" type="button">Take a breath</button></div>
 </section>
 
 <!-- CHAT -->
@@ -433,10 +455,19 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 .tabs a,.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;text-decoration:none;color:var(--mute);background:none;border:0;cursor:pointer;min-height:52px;justify-content:center;position:relative}
 .tabs svg{width:24px;height:24px}.tabs [aria-current=page]{color:var(--hd)}
 .tabs .n{position:absolute;top:2px;left:calc(50% + 6px);background:var(--sun);color:#3a2600;border-radius:99px;font-size:11px;padding:0 6px}
-.breathe{position:fixed;inset:0;background:color-mix(in srgb,var(--sky) 95%,transparent);display:none;place-items:center;z-index:60;padding:20px}
+.breathe{position:fixed;inset:0;background:radial-gradient(circle at 50% 35%,light-dark(#e6fbf5,#16343a),light-dark(#fff6e8,#151b30));display:none;place-items:center;z-index:60;padding:20px}
 .breathe.on{display:grid}.bbox{text-align:center;display:grid;justify-items:center;gap:18px}
-.ball{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#bfeee5,#1f7a74);transform:scale(.6);transition:transform 4s ease-in-out}.ball.in{transform:scale(1.5)}
-.bword{font:900 clamp(26px,6vw,36px) Nunito,sans-serif;color:var(--hd)}
+.bstep{margin:0;font-weight:800;color:var(--mute);font-size:17px}
+.ballwrap{position:relative;width:260px;height:260px;display:grid;place-items:center}
+.ring{position:absolute;inset:0;border-radius:50%;border:4px dashed color-mix(in srgb,#0f766e 45%,transparent)}
+.ball{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d6fff4,#0f766e);transform:scale(.75);transition:transform 4s ease-in-out;display:grid;place-items:center;box-shadow:0 0 0 14px color-mix(in srgb,#0f766e 18%,transparent)}
+.ball span{font:900 44px Nunito,sans-serif;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.25)}
+.ball.in span{transform:scale(.6)}.ball span{transition:transform 4s ease-in-out;display:block}
+.ball.out{transition-duration:6s}
+.bhint{margin:0;max-width:22em;font-size:18px}
+.bdots{display:flex;gap:10px}.bdots i{width:16px;height:16px;border-radius:50%;background:color-mix(in srgb,#0f766e 22%,transparent)}.bdots i.done{background:#0f766e}
+.brow [hidden]{display:none}.brow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.ball.in{transform:scale(1.5)}
+.bword{font:900 clamp(34px,9vw,52px) Nunito,sans-serif;color:var(--hd)}
 @keyframes bob{50%{transform:translateY(-5px)}}.bob{animation:bob 4s ease-in-out infinite}
 @keyframes wave{to{transform:translateX(-60px)}}.wv{animation:wave 6s linear infinite}
 </style>
@@ -454,11 +485,17 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
   <button type="button" id="tabEasier"><span data-icon="eye"></span>Easier</button>
 </nav>
 
-<div class="breathe" id="breathe" role="dialog" aria-modal="true" aria-label="Breathing exercise">
-  <div class="bbox"><div class="ball" id="ball"></div><div class="bword" id="bword">Breathe in</div>
-  <p style="margin:0;max-width:22em">Follow the circle. In for 4, out for 4. There's no rush.</p>
-  <button class="btn" id="bclose" type="button">I'm ready</button></div>
+<div class="breathe" id="breathe" role="dialog" aria-modal="true" aria-label="Breathe with me">
+  <div class="bbox">
+    <p class="bstep" id="bstep">Breath 1 of 5</p>
+    <div class="ballwrap"><div class="ring"></div><div class="ball" id="ball"><span id="bcount">4</span></div></div>
+    <div class="bword" id="bword" aria-live="polite">Breathe in</div>
+    <p class="bhint" id="bhint">Slowly, through your nose, as the circle grows.</p>
+    <div class="bdots" id="bdots" aria-hidden="true"></div>
+    <div class="brow"><button class="btn alt" id="bagain" type="button" hidden>5 more breaths</button><button class="btn" id="bclose" type="button">I'm done</button></div>
+  </div>
 </div>
+<button class="fab" id="fab" type="button"><span class="fd" aria-hidden="true"></span>Breathe</button>
 
 <script>
 {
@@ -550,7 +587,7 @@ function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 /* ---------- icons ---------- */
-const P={
+const P={speaker:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
 home:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>',
 chat:'<path d="M4 5h16v11H9l-5 4z"/>',
 plan:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9l1.5 1.5L13 8M9 15h6"/>',
@@ -597,7 +634,11 @@ const optsBox=$('opts');
 function applyMode(k,on){if(k==='read'){readOn=on;if(on)speak(document.querySelector('.view:not([hidden]) h1')?.textContent||'');else stopSpeak();return}document.documentElement.classList.toggle(k,on);if(k==='easy')simple=on}
 MODES.forEach(([k,t,s])=>{const b=el('button','opt');b.type='button';b.setAttribute('aria-pressed',!!prefs[k]);b.append(el('b','',t),el('span','',s));b.onclick=()=>{prefs[k]=!prefs[k];b.setAttribute('aria-pressed',prefs[k]);store.set('lhf3-prefs',prefs);applyMode(k,prefs[k])};optsBox.appendChild(b)});
 const toggleEasier=()=>{const on=!$('easier').classList.contains('on');$('easier').classList.toggle('on',on);$('easierBtn').setAttribute('aria-expanded',on);if(on){$('easier').scrollIntoView({behavior:'smooth',block:'nearest'});optsBox.querySelector('.opt').focus()}};
-$('easierBtn').onclick=toggleEasier;$('tabEasier').onclick=()=>{window.scrollTo(0,0);if(!$('easier').classList.contains('on'))toggleEasier()};
+$('easierBtn').onclick=toggleEasier;
+const syncTools=()=>document.querySelectorAll('.tool[aria-pressed]').forEach(t=>t.setAttribute('aria-pressed',!!prefs[t.dataset.tool]));
+optsBox.addEventListener('click',()=>setTimeout(syncTools,0));
+document.querySelectorAll('.tool[data-tool]').forEach(t=>t.onclick=()=>{const k=t.dataset.tool;if(k==='breathe'){openB();return}const i=MODES.findIndex(m=>m[0]===k);optsBox.children[i].click()});
+syncTools();$('tabEasier').onclick=()=>{window.scrollTo(0,0);if(!$('easier').classList.contains('on'))toggleEasier()};
 
 /* ---------- read aloud ---------- */
 let readOn=false,tts=null;
@@ -615,6 +656,7 @@ const VIEWS=['home','chat','plan','check','skills','who','access','winter','free
 function show(){let v=(location.hash||'#home').slice(1);if(!VIEWS.includes(v))v='home';
   document.querySelectorAll('.view').forEach(s=>s.hidden=s.dataset.view!==v);
   document.querySelectorAll('.tabs [data-tab]').forEach(a=>{if(a.dataset.tab===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const fb=document.getElementById('fab');if(fb&&!document.getElementById('breathe').classList.contains('on'))fb.hidden=(v==='chat');
   window.scrollTo(0,0);const h=document.querySelector(`#v-${v} h1`);if(h){h.tabIndex=-1;h.focus({preventScroll:true});speak(h.textContent)}}
 addEventListener('hashchange',show);
 document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{location.hash='#home'});
@@ -905,9 +947,19 @@ GIVE.forEach(x=>$('giveGrid').appendChild(actCard(x)));
 
 /* ---------- breathe, exit, reset ---------- */
 const br=$('breathe'),ball=$('ball'),bw=$('bword');let bt=null;
-function cycle(i){ball.classList.toggle('in',i);bw.textContent=i?'Breathe in':'Breathe out';speak(bw.textContent);bt=setTimeout(()=>cycle(!i),4000)}
-$('breatheBtn').onclick=()=>{br.classList.add('on');clearTimeout(bt);setTimeout(()=>cycle(true),50);$('bclose').focus()};
-const closeB=()=>{br.classList.remove('on');clearTimeout(bt);ball.classList.remove('in')};$('bclose').onclick=closeB;
+const ROUNDS=5,bc=$('bcount'),bh=$('bhint'),bs=$('bstep'),bd=$('bdots');let round=0,tick=null;
+function dots(){bd.innerHTML='';for(let k=0;k<ROUNDS;k++){const d=el('i');if(k<round)d.className='done';bd.appendChild(d)}}
+function phase(inhale){clearInterval(tick);const len=inhale?4:6;let n=len;
+  ball.classList.toggle('in',inhale);ball.classList.toggle('out',!inhale);
+  bw.textContent=inhale?'Breathe in':'Breathe out';bh.textContent=inhale?'Slowly, through your nose, as the circle grows.':'Gently, through your mouth, as the circle shrinks.';
+  bs.textContent=`Breath ${round+1} of ${ROUNDS}`;bc.textContent=n;speak(bw.textContent);
+  tick=setInterval(()=>{n--;if(n>0){bc.textContent=n;return}clearInterval(tick);
+    if(inhale){phase(false);return}
+    round++;dots();if(round<ROUNDS){phase(true);return}
+    ball.classList.remove('in','out');bc.textContent='✓';bw.textContent='Well done';bs.textContent='5 slow breaths';bh.textContent='Notice how you feel now. When you are ready, do just one small thing.';speak('Well done. Notice how you feel now.');$('bagain').hidden=false;$('bclose').textContent="I'm ready";$('bclose').focus()},1000)}
+function openB(){br.classList.add('on');$('fab').hidden=true;round=0;dots();$('bagain').hidden=true;$('bclose').textContent="I'm done";clearInterval(tick);ball.classList.remove('in','out');setTimeout(()=>phase(true),60);$('bclose').focus()}
+$('fab').onclick=openB;$('bagain').onclick=openB;
+const closeB=()=>{br.classList.remove('on');clearInterval(tick);ball.classList.remove('in','out');$('fab').hidden=(location.hash==='#chat');$('fab').focus()};$('bclose').onclick=closeB;
 function welcome(){log.innerHTML='';say('bot',"Hello, I'm glad you're here. Take your time. Tap a picture above, type, or speak, in any language.")}
 function wipe(){hist.length=0;shown=new Set();inp.value='';$('sum').classList.remove('on');welcome();$('plist').innerHTML='';planNotes.value='';stopSpeak();location.hash='#home'}
 $('qexit').addEventListener('click',wipe);
