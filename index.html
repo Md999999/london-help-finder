@@ -41,7 +41,7 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 .skip{position:absolute;left:-9999px;top:8px;z-index:50;background:var(--panel);padding:10px 14px;border-radius:12px;border:2px solid var(--teal)}.skip:focus{left:8px}
 .qexit{position:fixed;top:10px;right:10px;z-index:40;background:var(--panel);color:var(--ink);font-weight:700;text-decoration:none;border-radius:99px;padding:8px 14px;font-size:15px;min-height:44px;display:inline-flex;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.08);border:2px solid var(--line)}
 .top{background:var(--panel);border-bottom:1px solid var(--line);padding:12px 0 10px}
-.bar1{display:flex;align-items:center;gap:10px;padding-right:110px}
+.bar1{display:flex;align-items:center;gap:10px;padding-right:calc(6.5em + 10px);min-width:0}.logo{min-width:0}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:900 19px "Plus Jakarta Sans",sans-serif;color:var(--hd)}
 .logo svg{width:34px;height:34px}
 .status{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
@@ -56,13 +56,13 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
     <a class="logo" href="#home" aria-label="London Help Finder home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#2563A6"/><path d="M16 33V16h8v17M14.5 16h11M16 16l4-9 4 9M12 33h16" fill="none" stroke="#FFD05A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="20" cy="21" r="2.6" fill="none" stroke="#FFD05A" stroke-width="2"/></svg>London Help Finder</a>
   </div>
   <div class="bar2">
+    <div class="danger" role="region" aria-label="Emergency"><a class="d999" href="tel:999"><span data-icon="phone"></span><span>In danger? <b>Call&nbsp;999</b></span></a><a class="durg" href="#urgent" aria-label="Other urgent help">More help <span aria-hidden="true">&rsaquo;</span></a></div>
     <div class="a11y" role="toolbar" aria-label="Language and accessibility">
       <label class="lang"><span data-icon="globe"></span><span class="vh">Language</span><select id="lang" aria-label="Language"><option value="">English</option><option value="pl">Polski</option><option value="ro">Română</option><option value="bn">বাংলা</option><option value="ur">اردو</option><option value="pa">ਪੰਜਾਬੀ</option><option value="gu">ગુજરાતી</option><option value="ta">தமிழ்</option><option value="ar">العربية</option><option value="so">Soomaali</option><option value="yo">Yorùbá</option><option value="tr">Türkçe</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option><option value="lt">Lietuvių</option><option value="zh-CN">中文</option></select></label>
       <button type="button" class="ab" data-mode="read" aria-pressed="false"><span data-icon="speaker"></span>Read aloud</button>
       <button type="button" class="ab" data-mode="easy" aria-pressed="false"><span data-icon="textsize"></span>Easy Read</button>
       <button type="button" class="ab more" id="easierBtn" aria-expanded="false" aria-controls="easier" aria-label="More accessibility options" title="More options"><span data-icon="gear"></span></button>
     </div>
-    <div class="danger" role="region" aria-label="Emergency"><a class="d999" href="tel:999"><span data-icon="phone"></span><span>In danger? <b>Call 999</b></span></a><a class="durg" href="#urgent" aria-label="Other urgent help">More help <span aria-hidden="true">&rsaquo;</span></a></div>
     <span class="status" hidden><span class="dot" id="modeDot"></span><span id="modeText"></span></span>
   </div>
 </div></header>
@@ -154,7 +154,7 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 .wbtn{width:100%;min-height:52px;font-size:17px;background:var(--panel)!important;border:1.5px solid var(--line)}
 .hiw{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:18px}.hiw li{display:flex;gap:16px;align-items:flex-start}.hiw b{font:800 19px "Plus Jakarta Sans",sans-serif;color:var(--hd)}.hiw p{margin:2px 0 0;color:var(--mute)}
 .hic{flex:none;width:52px;height:52px;border-radius:16px;background:var(--sky);color:var(--blue);display:grid;place-items:center}.hic svg{width:26px;height:26px}
-.d999.big{min-height:62px;font-size:20px;margin:0 0 16px}.d999.big b{font-size:24px}
+.d999.big{display:flex;width:100%;box-sizing:border-box;min-height:62px;font-size:20px;margin:0 0 16px}.d999.big b{font-size:24px}
 .urgbox{background:light-dark(#fdecee,#3a1a22);border:2px solid #D62839;border-radius:18px;padding:14px 16px}.urgblob{color:#D62839!important;background:light-dark(#fdecee,#3a1a22)!important}
 .foot .fname{font:800 22px "Plus Jakarta Sans",sans-serif;color:var(--hd);margin:0 0 4px}.foot .ftag{font-size:19px;margin:0 0 10px}.foot .fnote{color:var(--mute);margin:0 0 12px}.f999{font:800 20px "Plus Jakarta Sans",sans-serif;color:var(--red);margin:0 0 12px}.f999 a{color:inherit}
 .flinks{display:flex;gap:18px;flex-wrap:wrap;margin:0}.flinks a{font-weight:800;color:var(--lk);text-decoration:none}
@@ -192,13 +192,13 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .lang{flex:none;display:flex;align-items:center;gap:4px;color:var(--blue)}.lang svg{width:22px;height:22px}.lang select{border:0;background:transparent;color:var(--blue);font:700 15px "Atkinson Hyperlegible",sans-serif;min-height:40px;max-width:72px;padding:0;cursor:pointer}
 .ab svg{width:18px;height:18px;margin-right:5px;vertical-align:-3px;color:var(--blue)}.ab[aria-pressed=true] svg{color:#fff}
-.ab.more{padding:0 4px;min-width:40px}.ab.more svg{margin:0;width:22px;height:22px}.a11y .ab{white-space:nowrap}.danger{flex:1 1 100%;display:flex;gap:8px;align-items:stretch;margin-top:2px}
-.d999{flex:1 1 auto;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:8px;background:#D62839;color:#fff!important;border-radius:14px;min-height:50px;padding:0 12px;text-decoration:none;font:700 17px "Atkinson Hyperlegible",sans-serif;box-shadow:0 3px 0 #a51d2b}.d999 b{font:800 19px "Plus Jakarta Sans",sans-serif}.d999 svg{width:22px;height:22px}
-.durg{flex:none;display:flex;align-items:center;gap:4px;border:2px solid #D62839;color:var(--red);border-radius:14px;padding:0 12px;font-weight:800;font-size:15px;text-decoration:none;background:var(--panel)}
+.ab.more{padding:0 4px;min-width:40px}.ab.more svg{margin:0;width:22px;height:22px}.a11y .ab{white-space:nowrap}.danger{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin-top:0;min-width:0}
+.d999{flex:999 1 220px;min-width:0;white-space:normal;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;background:#D62839;color:#fff!important;border-radius:14px;min-height:50px;padding:0 12px;text-decoration:none;font:700 17px "Atkinson Hyperlegible",sans-serif;box-shadow:0 3px 0 #a51d2b}.d999 b{font:800 19px "Plus Jakarta Sans",sans-serif}.d999 svg{width:22px;height:22px}
+.durg{flex:1 1 auto;justify-content:center;white-space:nowrap;min-height:44px;display:flex;align-items:center;gap:4px;border:2px solid #D62839;color:var(--red);border-radius:14px;padding:0 12px;font-weight:800;font-size:15px;text-decoration:none;background:var(--panel)}
 html.hc .d999{background:#000;color:#fff;box-shadow:none}
 .urglink{flex:1 1 100%;width:100%;display:flex;justify-content:center;align-items:center;gap:6px;border-top:1px solid var(--line);margin-top:0;padding-top:8px;color:var(--red);font-weight:800;text-decoration:none;font-size:16px}.urglink svg{width:22px;height:22px}
-.a11y{display:flex;flex-wrap:nowrap;gap:0;justify-content:space-between;width:100%;min-width:0;align-items:center;scrollbar-width:none;padding:2px 0}.a11y::-webkit-scrollbar{display:none}.a11yl{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--sky);color:var(--blue)}.a11yl svg{width:20px;height:20px}
-.ab{flex:none;border:0;background:transparent;color:var(--blue);border-radius:99px;padding:0 8px;min-height:40px;font:700 14px "Atkinson Hyperlegible",sans-serif;cursor:pointer}.ab[aria-pressed=true]{background:#2563A6;border-color:#2563A6;color:#fff}.ab[aria-expanded=true]{border-color:#2563A6;color:var(--blue)}
+.a11y{display:flex;flex-wrap:wrap;gap:0;justify-content:space-between;width:100%;min-width:0;align-items:center;scrollbar-width:none;padding:2px 0}.a11y::-webkit-scrollbar{display:none}.a11yl{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--sky);color:var(--blue)}.a11yl svg{width:20px;height:20px}
+.ab{flex:none;border:0;background:transparent;color:var(--blue);border-radius:99px;padding:0 7px;min-height:40px;font:700 14px "Atkinson Hyperlegible",sans-serif;cursor:pointer}.ab[aria-pressed=true]{background:#2563A6;border-color:#2563A6;color:#fff}.ab[aria-expanded=true]{border-color:#2563A6;color:var(--blue)}
 .easybtn{gap:6px}.easybtn .aa{background:#0d1c2d;color:#FFD05A;border-radius:8px;padding:0 6px;font-weight:900;font-size:14px}
 .qtools{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:6px}@media(min-width:640px){.qtools{grid-template-columns:repeat(3,1fr)}}
 .tool{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--t);color:var(--ink);border:2px solid transparent;border-radius:20px;padding:14px;min-height:118px;cursor:pointer;text-decoration:none;font:inherit;box-shadow:0 4px 0 rgba(0,0,0,.07)}
