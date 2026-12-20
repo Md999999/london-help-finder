@@ -39,7 +39,7 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 
 <style>
 .skip{position:absolute;left:-9999px;top:8px;z-index:50;background:var(--panel);padding:10px 14px;border-radius:12px;border:2px solid var(--teal)}.skip:focus{left:8px}
-.qexit{position:fixed;top:10px;right:10px;z-index:40;background:#0d1c2d;color:#fff;font-weight:700;text-decoration:none;border-radius:99px;padding:8px 14px;font-size:15px;min-height:44px;display:inline-flex;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.qexit{position:fixed;top:10px;right:10px;z-index:40;background:var(--panel);color:var(--ink);font-weight:700;text-decoration:none;border-radius:99px;padding:8px 14px;font-size:15px;min-height:44px;display:inline-flex;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.08);border:2px solid var(--line)}
 .top{background:var(--panel);border-bottom:1px solid var(--line);padding:12px 0 10px}
 .bar1{display:flex;align-items:center;gap:10px;padding-right:110px}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:900 19px "Plus Jakarta Sans",sans-serif;color:var(--hd)}
@@ -53,16 +53,16 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 </style>
 <header class="top"><div class="wrap">
   <div class="bar1">
-    <a class="logo" href="#home" aria-label="London Help Finder home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34C9 26 5 20 5 14a7.5 7.5 0 0 1 15-2 7.5 7.5 0 0 1 15 2c0 6-4 12-15 20z" fill="none" stroke="#D62839" stroke-width="3" stroke-linejoin="round"/><path d="M14 21l6-5 6 5v6h-12z" fill="none" stroke="#D62839" stroke-width="2.6" stroke-linejoin="round"/></svg>London Help Finder</a>
+    <a class="logo" href="#home" aria-label="London Help Finder home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#2563A6"/><path d="M16 33V16h8v17M14.5 16h11M16 16l4-9 4 9M12 33h16" fill="none" stroke="#FFD05A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="20" cy="21" r="2.6" fill="none" stroke="#FFD05A" stroke-width="2"/></svg>London Help Finder</a>
   </div>
   <div class="bar2">
-    <div class="a11y" role="toolbar" aria-label="Accessibility tools">
-      <span class="a11yl" aria-hidden="true"><span data-icon="eye"></span></span>
-      <button type="button" class="ab" data-mode="easy" aria-pressed="false">Easy Read</button>
-      <button type="button" class="ab" data-mode="read" aria-pressed="false">Read aloud</button>
-      <button type="button" class="ab" data-mode="big" aria-pressed="false" aria-label="Bigger text">A+</button>
-      <button type="button" class="ab" id="easierBtn" aria-expanded="false" aria-controls="easier">More</button>
+    <div class="a11y" role="toolbar" aria-label="Language and accessibility">
+      <label class="lang"><span data-icon="globe"></span><span class="vh">Language</span><select id="lang" aria-label="Language"><option value="">English</option><option value="pl">Polski</option><option value="ro">Română</option><option value="bn">বাংলা</option><option value="ur">اردو</option><option value="pa">ਪੰਜਾਬੀ</option><option value="gu">ગુજરાતી</option><option value="ta">தமிழ்</option><option value="ar">العربية</option><option value="so">Soomaali</option><option value="yo">Yorùbá</option><option value="tr">Türkçe</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option><option value="lt">Lietuvių</option><option value="zh-CN">中文</option></select></label>
+      <button type="button" class="ab" data-mode="read" aria-pressed="false"><span data-icon="speaker"></span>Read aloud</button>
+      <button type="button" class="ab" data-mode="easy" aria-pressed="false"><span data-icon="textsize"></span>Easy Read</button>
+      <button type="button" class="ab more" id="easierBtn" aria-expanded="false" aria-controls="easier" aria-label="More accessibility options" title="More options"><span data-icon="gear"></span></button>
     </div>
+    <a class="urglink" href="#urgent"><span data-icon="alert"></span>Need urgent help?</a>
     <span class="status" hidden><span class="dot" id="modeDot"></span><span id="modeText"></span></span>
   </div>
 </div></header>
@@ -123,6 +123,39 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 .everyone{margin:16px 0 4px;background:var(--sky);border-radius:18px;padding:18px;font-weight:800;color:var(--hd);font-size:17px}
 .abox{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-top:12px}.abox h2{font-size:19px;margin:0 0 6px}.abox p{margin:0 0 8px}.caps{margin:0;padding-left:1.2em;display:grid;gap:6px}
 .src{margin:10px 0 0;font-size:13px;color:var(--mute)}
+.hero2{background:var(--sky);border-radius:0 0 28px 28px;margin:0 -16px;padding:22px 16px 24px;display:block}
+@media(min-width:700px){.hero2{border-radius:28px;margin:14px 0 0;padding:30px 36px}}
+.hero2 h1{font-size:clamp(32px,9vw,52px);line-height:1.05;letter-spacing:-.02em;color:var(--hd);margin:0 0 10px}
+.lead{font-size:19px;margin:0 0 12px}
+.hero2 .map3d svg{max-width:460px;margin:0 auto 12px}
+.search{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 14px 30px -22px rgba(20,60,110,.5);display:grid;gap:10px;max-width:640px;margin:0 auto}
+.shead{display:flex;gap:12px;align-items:center}.shead h2{margin:0;font-size:24px;line-height:1.15;color:var(--hd)}
+.sic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--sky);color:var(--blue);display:grid;place-items:center}.sic svg{width:26px;height:26px}
+.hsub{color:var(--mute);font-size:17px}
+#hq{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:16px;padding:12px 14px;font:18px/1.45 "Atkinson Hyperlegible",sans-serif;background:light-dark(#fbfdff,var(--panel));color:var(--ink);resize:vertical;min-height:96px}#hq:focus{border-color:#2563A6;outline:none}
+.hl2{font-weight:800;font-size:17px;margin-top:4px}
+.sbox{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:16px;padding:0 12px;background:light-dark(#fbfdff,var(--panel))}.sbox:focus-within{border-color:#2563A6}
+.sbox svg{width:24px;height:24px;color:var(--blue);flex:none}.sbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:17px;min-height:54px}
+.locmsg{margin:-4px 0 0;font-size:14px;color:var(--mute);min-height:0}.locmsg:empty{display:none}
+.search .fh{min-height:58px;font-size:19px;border-radius:16px;width:100%}.search .fh svg{width:24px;height:24px}
+.ticks{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:2px 0 0;color:var(--mute);font-size:16px}.ticks>span{display:inline-flex;align-items:center;gap:6px}.ticks svg{width:20px;height:20px;color:var(--blue)}
+.tiny{margin:0;text-align:center;font-size:14px;color:var(--mute)}
+.subh{margin:-6px 0 14px;color:var(--mute);font-size:17px}
+.topics{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px}@media(min-width:760px){.topics{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.topics .tile{align-items:flex-start;justify-content:flex-start;text-align:left;padding:16px;border-radius:22px;min-height:150px;gap:6px;box-shadow:none}
+.topics .tile svg{width:30px;height:30px;padding:11px;border-radius:16px;background:var(--sky);color:var(--blue)}
+.topics .tile span{font:800 19px/1.2 "Plus Jakarta Sans",sans-serif;color:var(--hd);margin-top:6px}
+.topics .tile .tlm{font:400 15px/1.35 "Atkinson Hyperlegible",sans-serif;color:var(--mute);text-transform:none;letter-spacing:0}
+.topics:not(.all) .xt{display:none}
+.moret{margin:14px 0 4px;background:none;border:0;color:var(--lk);font:800 17px "Plus Jakarta Sans",sans-serif;cursor:pointer;min-height:44px;padding:0}
+.winterbar{margin-top:18px;background:light-dark(#fff3cc,#2f2a14)!important;border:1.5px solid light-dark(#efd48a,#5c4f1f)!important;border-radius:22px!important;padding:18px!important;flex-direction:column;align-items:stretch!important;gap:14px!important}
+.winterbar .wrow{display:flex;gap:14px;align-items:center}.winterbar h2{margin:0;font-size:22px;color:var(--hd)}.winterbar p{margin:2px 0 0;font-size:17px}
+.wic{flex:none;width:52px;height:52px;border-radius:14px;background:var(--panel);color:var(--blue);display:grid;place-items:center}.wic svg{width:30px;height:30px}
+.wbtn{width:100%;min-height:52px;font-size:17px;background:var(--panel)!important;border:1.5px solid var(--line)}
+.hiw{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:18px}.hiw li{display:flex;gap:16px;align-items:flex-start}.hiw b{font:800 19px "Plus Jakarta Sans",sans-serif;color:var(--hd)}.hiw p{margin:2px 0 0;color:var(--mute)}
+.hic{flex:none;width:52px;height:52px;border-radius:16px;background:var(--sky);color:var(--blue);display:grid;place-items:center}.hic svg{width:26px;height:26px}
+.urgbox{background:light-dark(#fdecee,#3a1a22);border:2px solid #D62839;border-radius:18px;padding:14px 16px}.urgblob{color:#D62839!important;background:light-dark(#fdecee,#3a1a22)!important}
+.foot .fname{font:800 22px "Plus Jakarta Sans",sans-serif;color:var(--hd);margin:0 0 4px}.foot .ftag{font-size:19px;margin:0 0 10px}.foot .fnote{color:var(--mute);margin:0 0 12px}.flinks{display:flex;gap:18px;flex-wrap:wrap;margin:0}.flinks a{font-weight:800;color:var(--lk);text-decoration:none}
 .map3d{margin:0}.map3d svg{width:100%;height:auto;display:block}
 .marks{list-style:none;counter-reset:m;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:6px 10px}
 .marks li{counter-increment:m;display:grid;grid-template-columns:28px 1fr;column-gap:8px;align-items:center;font-size:14px;color:var(--mute);line-height:1.25}.marks li b,.marks li span{grid-column:2}
@@ -154,8 +187,12 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 .xcard .blob svg{width:32px;height:32px}
 .xcard b{display:block;font:900 18px "Plus Jakarta Sans",sans-serif}.xcard span{font-size:14px;color:var(--mute)}
 .xcard:hover{border-color:var(--c)}
-.a11y{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;scrollbar-width:none;padding:2px 0}.a11y::-webkit-scrollbar{display:none}.a11yl{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--sky);color:var(--blue)}.a11yl svg{width:20px;height:20px}
-.ab{flex:none;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;padding:0 12px;min-height:40px;font:700 14px "Atkinson Hyperlegible",sans-serif;cursor:pointer}.ab[aria-pressed=true]{background:#2563A6;border-color:#2563A6;color:#fff}.ab[aria-expanded=true]{border-color:#2563A6;color:var(--blue)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lang{flex:none;display:flex;align-items:center;gap:4px;color:var(--blue)}.lang svg{width:22px;height:22px}.lang select{border:0;background:transparent;color:var(--blue);font:700 15px "Atkinson Hyperlegible",sans-serif;min-height:40px;max-width:72px;padding:0;cursor:pointer}
+.ab svg{width:18px;height:18px;margin-right:5px;vertical-align:-3px;color:var(--blue)}.ab[aria-pressed=true] svg{color:#fff}
+.ab.more{padding:0 4px;min-width:40px}.ab.more svg{margin:0;width:22px;height:22px}.a11y .ab{white-space:nowrap}.urglink{flex:1 1 100%;width:100%;display:flex;justify-content:center;align-items:center;gap:6px;border-top:1px solid var(--line);margin-top:0;padding-top:8px;color:var(--red);font-weight:800;text-decoration:none;font-size:16px}.urglink svg{width:22px;height:22px}
+.a11y{display:flex;flex-wrap:nowrap;gap:0;justify-content:space-between;width:100%;min-width:0;align-items:center;scrollbar-width:none;padding:2px 0}.a11y::-webkit-scrollbar{display:none}.a11yl{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--sky);color:var(--blue)}.a11yl svg{width:20px;height:20px}
+.ab{flex:none;border:0;background:transparent;color:var(--blue);border-radius:99px;padding:0 8px;min-height:40px;font:700 14px "Atkinson Hyperlegible",sans-serif;cursor:pointer}.ab[aria-pressed=true]{background:#2563A6;border-color:#2563A6;color:#fff}.ab[aria-expanded=true]{border-color:#2563A6;color:var(--blue)}
 .easybtn{gap:6px}.easybtn .aa{background:#0d1c2d;color:#FFD05A;border-radius:8px;padding:0 6px;font-weight:900;font-size:14px}
 .qtools{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:6px}@media(min-width:640px){.qtools{grid-template-columns:repeat(3,1fr)}}
 .tool{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--t);color:var(--ink);border:2px solid transparent;border-radius:20px;padding:14px;min-height:118px;cursor:pointer;text-decoration:none;font:inherit;box-shadow:0 4px 0 rgba(0,0,0,.07)}
@@ -177,6 +214,8 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 </style>
 <section class="view wrap" id="v-home" data-view="home" aria-label="Home">
   <div class="hero2">
+    <h1>Free help in London, one step at a time.</h1>
+    <p class="lead">Discover free services and social support near you.</p>
     <figure class="map3d"><svg viewBox="0 0 400 196" role="img" aria-labelledby="mapT"><title id="mapT">London skyline: Big Ben, a red bus, the London Eye, a red phone box and Tower Bridge</title>
 <ellipse cx="62" cy="34" rx="34" ry="9" fill="#fff"/><ellipse cx="150" cy="50" rx="26" ry="8" fill="#fff"/>
 <circle cx="318" cy="66" r="36" fill="#FFD05A" opacity=".75"/>
@@ -191,30 +230,42 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 <rect x="336" y="106" width="22" height="9" fill="#2f5f9e"/><rect x="336" y="140" width="22" height="9" fill="#2f5f9e"/>
 <g fill="#fff"><rect x="312" y="110" width="12" height="16"/><rect x="370" y="110" width="12" height="16"/><rect x="312" y="144" width="12" height="16"/><rect x="370" y="144" width="12" height="16"/></g>
 <rect x="6" y="182" width="388" height="4" rx="2" fill="#a9c3e6"/></svg></figure>
-    <div class="htext">
-    <h1>Free help in London, one step at a time</h1>
-    <p class="lead">Help exists. Finding it shouldn't be hard. Tell us in your own words, in any language.</p>
-    <form class="search" id="hsearch" role="search" aria-label="Find help">
-      <label for="hq" class="hl">What do you need help with?</label>
-      <div class="sbox"><span data-icon="chat" aria-hidden="true"></span><input id="hq" type="text" placeholder="For example: I can't pay my rent" autocomplete="off" enterkeyhint="search"></div>
-      <div class="srow"><label class="area" for="boroSel"><span data-icon="pin"></span>Your borough (optional)</label><select id="boroSel"><option value="">All of London</option></select><button class="btn fh" type="submit">Find help</button></div>
+    <form class="search" id="hsearch" role="search" aria-labelledby="hqH">
+      <div class="shead"><span class="sic" data-icon="search"></span><h2 id="hqH">What do you need help with?</h2></div>
+      <label for="hq" class="hsub">Tell us what is happening, in your own words.</label>
+      <textarea id="hq" rows="3" placeholder="E.g. I'm struggling to pay my rent or buy food"></textarea>
+      <label for="hloc" class="hl2">Where in London? (optional)</label>
+      <div class="sbox"><span data-icon="pin"></span><input id="hloc" type="text" list="boroList" placeholder="Enter a postcode or borough" autocomplete="off" autocapitalize="characters"></div>
+      <datalist id="boroList"></datalist><select id="boroSel" hidden aria-hidden="true" tabindex="-1"><option value="">All of London</option></select>
+      <p class="locmsg" id="locMsg" aria-live="polite"></p>
+      <button class="btn fh" type="submit"><span data-icon="search"></span>Find help</button>
+      <p class="ticks"><span><span data-icon="check2"></span>Free to use</span><span><span data-icon="check2"></span>No account needed</span></p>
+      <p class="tiny">You don't need to give your name, address or bank details.</p>
     </form>
-    <p class="how">Tell us <span aria-hidden="true">&rarr;</span> see matched help <span aria-hidden="true">&rarr;</span> save your plan</p>
-    </div>
-    
   </div>
-  <div class="winterbar" id="winterbar"><p><strong>Winter:</strong> warm spaces, heating help and rough sleeping alerts.</p><a class="go2" href="#winter">Winter help</a></div>
-  <h2 class="sech">Or choose a topic</h2>
-  <div class="grid g3" id="grid"></div>
-  <div class="more" aria-label="More topics"><span class="ml">More:</span>
-    <button type="button" class="mt urg" data-say="I don't feel safe at home or in my relationship.">Staying safe</button>
-    <button type="button" class="mt" data-say="I'm disabled or neurodivergent and I need support.">Disability</button>
-    <button type="button" class="mt" data-say="I'm an older person or a carer and I'd like some help.">Older people and carers</button>
-    <button type="button" class="mt" data-say="I'm a young person and I want free things to do.">Young people</button>
-    <button type="button" class="mt" data-say="I think I've been targeted by a scam.">Scams</button>
-  </div>
-  <a class="mcheck" href="#check"><span class="mi" data-icon="money"></span><span><b>Not sure what you can claim?</b><br>Try the 2-minute money check</span><span aria-hidden="true" class="ar">&rarr;</span></a>
-  <p class="everyone">Everyone deserves access to help.</p>
+  <h2 class="sech">Browse by need</h2>
+  <p class="subh">Choose a topic to explore the help available.</p>
+  <div class="grid topics" id="grid"></div>
+  <button type="button" class="moret" id="moreT" aria-expanded="false" aria-controls="grid">Show more topics <span aria-hidden="true">&#8964;</span></button>
+  <div class="winterbar" id="winterbar"><div class="wrow"><span class="wic" data-icon="snow"></span><div><h2>Winter help</h2><p>Warm spaces, heating support and food.</p></div></div><a class="btn alt wbtn" href="#winter">Explore winter help</a></div>
+  <h2 class="sech">How it works</h2>
+  <ol class="hiw">
+    <li><span class="hic" data-icon="chat"></span><div><b>Tell us what you need</b><p>Start with your situation, not a service name.</p></div></li>
+    <li><span class="hic" data-icon="search"></span><div><b>Find relevant help</b><p>Explore options and understand the next steps.</p></div></li>
+    <li><span class="hic" data-icon="plan"></span><div><b>Make your help plan</b><p>Keep track of the actions you want to take.</p></div></li>
+  </ol>
+</section>
+<section class="view wrap" id="v-browse" data-view="browse" aria-labelledby="browseH" hidden>
+  <div class="vhead"><span class="blob tint" data-icon="search"></span><h1 id="browseH">Browse help</h1></div>
+  <p class="subh">Choose a topic, or try one of the tools below.</p>
+  <div class="grid topics all" id="grid2"></div>
+  <h2 class="sech">More ways to get help</h2>
+  <div class="explore" id="explore2"></div>
+</section>
+<section class="view wrap" id="v-urgent" data-view="urgent" aria-labelledby="urgH" hidden>
+  <div class="vhead"><span class="blob tint urgblob" data-icon="alert"></span><h1 id="urgH">Need urgent help?</h1></div>
+  <p class="urgbox"><b>If you or someone else is in danger right now, call 999.</b> If you can't speak, call 999 and press 55 when asked.</p>
+  <div class="cards" id="urgCards"></div>
 </section>
 
 <!-- CHAT -->
@@ -498,7 +549,7 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 <style>
 .foot{padding:28px 0 20px;font-size:14px;color:var(--mute)}
 .foot h2{font-size:18px;color:var(--ink);margin-bottom:6px}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .tabs a,.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;text-decoration:none;color:var(--mute);background:none;border:0;cursor:pointer;min-height:52px;justify-content:center;position:relative}
 .tabs svg{width:24px;height:24px}.tabs [aria-current=page]{color:var(--hd)}
 .tabs .n{position:absolute;top:2px;left:calc(50% + 6px);background:var(--sun);color:#0d1c2d;border-radius:99px;font-size:11px;padding:0 6px}
@@ -531,6 +582,7 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
   <div class="abox"><h2>Your privacy and safety</h2>
     <p>No account and no sign-up. Your chat is not saved. Your plan and settings stay on this device only, and you can clear them any time.</p>
     <p><b>Quick exit</b> (or pressing Esc twice) clears this page, opens BBC Weather and swaps this page for a search page. It cannot remove this site from your browser history. If someone may check your phone or computer, use a private or incognito window, and clear your history afterwards.</p>
+    <p>If you type a postcode, only the postcode is sent to postcodes.io, a free public service, to find your borough. Choosing a language opens this page through Google Translate, so the page text is sent to Google.</p>
     <p>If you are in danger now, call 999. If you can't speak, call 999 and press 55 when asked.</p></div>
   <div class="abox"><h2>Where the information comes from</h2>
     <p>Each service shows its source website and the date we last checked it. Details can change, so please check before you travel. Every provider decides who can get help: this tool says "you may be able to get", never "you will get".</p>
@@ -538,14 +590,17 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
     <p>Sources: gov.uk, nhs.uk, tfl.gov.uk, london.gov.uk, ofcom.org.uk, scope.org.uk, kingstrust.org.uk, citizensadvice.org.uk and each service's own website.</p></div>
   <p class="status">Prototype by Mosope Dada. Last checked 19 December 2026.</p>
 </section>
-<footer class="foot"><div class="wrap"><p>Prototype by Mosope Dada. Details last checked 19 December 2026. Providers decide eligibility. <a href="#about">About, privacy and sources</a></p></div></footer>
+<footer class="foot"><div class="wrap">
+  <p class="fname">London Help Finder</p>
+  <p class="ftag">Help exists. Finding it shouldn't be hard.</p>
+  <p class="fnote">Prototype by Mosope Dada. Details last checked 19 December 2026. This is not an emergency service: if you are in danger, call 999.</p>
+  <p class="flinks"><a href="#about">About</a><a href="#about">Privacy and safety</a><a href="#browse">All topics</a></p>
+</div></footer>
 
 <nav class="tabs" aria-label="Main">
   <a href="#home" data-tab="home"><span data-icon="home"></span>Home</a>
-  <a href="#chat" data-tab="chat"><span data-icon="chat"></span>Find help</a>
+  <a href="#browse" data-tab="browse"><span data-icon="search"></span>Browse help</a>
   <a href="#plan" data-tab="plan"><span data-icon="plan"></span>My plan<span class="n" id="planCount" hidden>0</span></a>
-  <a href="#skills" data-tab="skills"><span data-icon="tools"></span>Skills</a>
-  <a href="#about" data-tab="about"><span data-icon="info"></span>About</a>
 </nav>
 
 <div class="breathe" id="breathe" role="dialog" aria-modal="true" aria-label="Breathe with me">
@@ -649,7 +704,19 @@ function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 /* ---------- icons ---------- */
-const P={bank:'<path d="M3 9 12 4l9 5H3z"/><path d="M6 11v7M10 11v7M14 11v7M18 11v7M4 20h16M3 22h18"/>',
+const P={check2:'<path d="m5 12.5 4.5 4.5L19 7"/>',wallet:'<path d="M3 7a2 2 0 0 1 2-2h12v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><path d="M16 14h2"/>',
+fork:'<path d="M6 3v7a2 2 0 0 0 4 0V3M8 10v11M16 21V3c-2.5 1-3.5 4-3.5 7.5S14 14 16 14"/>',
+heartpulse:'<path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 0 1 12 6a5 5 0 0 1 7.5 6.6z"/><path d="M4 12h4l2-3 3 5 2-2h5"/>',
+handheart:'<path d="M2 15h3l4 3h6a2 2 0 0 0 0-4h-4"/><path d="m11 14 7.5-3a2 2 0 0 1 1.5 3.7L14 18"/><path d="M14 8.5c-1.4-1.3-3-2.4-3-3.8A1.8 1.8 0 0 1 14 4a1.8 1.8 0 0 1 3 .7c0 1.4-1.6 2.5-3 3.8z"/>',
+briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/>',
+people2:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6 6 0 0 1 3 5.5"/>',
+family:'<circle cx="7" cy="6" r="2.5"/><circle cx="17" cy="6" r="2.5"/><circle cx="12" cy="11" r="2"/><path d="M3 19a4 4 0 0 1 8-5M21 19a4 4 0 0 0-8-5M9 21a3 3 0 0 1 6 0"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+snow:'<path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M9 4l3 2 3-2M9 20l3-2 3 2M4 10.5l3.5-.5L6 6.8M20 13.5l-3.5.5L18 17.2M4 13.5l3.5.5L6 17.2M20 10.5l-3.5-.5L18 6.8"/>',
+alert:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M12 8v5M12 16.5v.5"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+textsize:'<path d="M3 19 8 6l5 13M4.8 15h6.4M15 13.5a3 3 0 1 1 0 4.5M18 12v7"/>',
+bank:'<path d="M3 9 12 4l9 5H3z"/><path d="M6 11v7M10 11v7M14 11v7M18 11v7M4 20h16M3 22h18"/>',
 market:'<path d="M3 11a9 7 0 0 1 18 0z"/><path d="M5 11v10M19 11v10M3 21h18M9 21v-5h6v5"/>',
 terrace:'<path d="M2 21V11l4-4 4 4v10M10 21V11l4-4 4 4v10M18 21v-8l2-2 2 2v8"/><path d="M1 21h22M5 21v-4h2v4M13 21v-4h2v4"/>',
 wheel:'<circle cx="12" cy="10" r="7"/><circle cx="12" cy="10" r="1.3"/><path d="M12 3v14M5 10h14"/><path d="M11 11 8 22M13 11l3 11M6 22h12"/>',
@@ -698,7 +765,7 @@ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0
 scissors:'<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5 20 18M8.5 15.5 20 6"/>'};
 const svg=(k,cls)=>`<svg class="${cls||''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]||P.info}</svg>`;
 document.querySelectorAll('[data-icon]').forEach(s=>{s.innerHTML=svg(s.dataset.icon)});
-const CATICON={money:'bank',food:'market',housing:'terrace',youth:'wheel',older:'bigben',mind:'tree',health:'hospital',help:'phonebox',abuse:'castle',scam:'lock',local:'tube',access:'access',skills:'shard'};
+const CATICON={money:'wallet',food:'fork',housing:'home',youth:'family',older:'people2',mind:'handheart',health:'heartpulse',help:'phone',abuse:'alert',scam:'lock',local:'pin',access:'access',skills:'briefcase'};
 
 /* ---------- comfort modes ---------- */
 const MODES=[["easy","Easy Read","Fewer words, bigger text"],["calm","Calm mode","Softer colours, no movement"],["dys","Dyslexia-friendly","More space between letters"],["big","Bigger text","Everything larger"],["hc","High contrast","Black on white"],["read","Read aloud","Reads replies and pages"]];
@@ -725,8 +792,8 @@ function councilCard(){const b=BOROUGHS.find(x=>x[0]===borough);if(!b)return nul
 function svc(id){return id==='my_council'?councilCard():byId[id]}
 
 /* ---------- routing: one thing at a time ---------- */
-const VIEWS=['home','chat','plan','check','skills','who','access','winter','free','words','give','about'];
-function show(){let v=(location.hash||'#home').slice(1);if(!VIEWS.includes(v))v='home';
+const VIEWS=['home','chat','plan','check','skills','who','access','winter','free','words','give','about','browse','urgent'];
+function show(){let v=(location.hash||'#home').slice(1);if(!VIEWS.includes(v))v='home';if(v==='urgent')drawUrgent();
   document.querySelectorAll('.view').forEach(s=>s.hidden=s.dataset.view!==v);
   document.querySelectorAll('.tabs [data-tab]').forEach(a=>{if(a.dataset.tab===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   window.scrollTo(0,0);const h=document.querySelector(`#v-${v} h1`);if(h){h.tabIndex=-1;h.focus({preventScroll:true});speak(h.textContent)}}
@@ -903,7 +970,7 @@ function findBorough(t){const low=' '+t.toLowerCase().replace(/[^a-z ]/g,' ')+' 
   return null}
 async function send(text){text=text.trim();if(!text||busy)return;busy=true;if(location.hash!=='#chat')location.hash='#chat';
   say('user',text);hist.push({r:'user',t:text});inp.value='';
-  const found=findBorough(text);if(found&&found!==borough){shown.delete('my_council');borough=found;boroSel.value=found;store.set('lhf2-boro',found);drawWinter();say('bot',`I've set your borough to ${found}, so you'll see ${found} Council's own help too. You can change it on the home page.`)}
+  const found=findBorough(text);if(found&&found!==borough){shown.delete('my_council');borough=found;boroSel.value=found;store.set('lhf2-boro',found);$('hloc').value=found;drawWinter();say('bot',`I've set your borough to ${found}, so you'll see ${found} Council's own help too. You can change it on the home page under "Where in London?".`)}
   let res;const think=()=>{const t=el('div','msg bot think');t.setAttribute('aria-label','Finding help');t.innerHTML='<i></i><i></i><i></i>';log.appendChild(t);scroll();return t};
   if(sample){const t=think();try{res=parse((await sample(prompt(),{cache:false})).text)}catch(e){if(e&&e.code==='not_granted'){sample=null;setMode(false)}res=offline(text)}t.remove()}
   else if(remote.nebius){const t=think();try{res=await api('/api/match',{history:hist,borough,simple,shown:[...shown]},30000)}catch(e){res=offline(text)}t.remove()}
@@ -925,12 +992,33 @@ async function send(text){text=text.trim();if(!text||busy)return;busy=true;if(lo
   hist.push({r:'bot',t:(res.reply||'')+' [shown: '+picks.map(p=>p.id).join(', ')+']'});busy=false}
 form.addEventListener('submit',e=>{e.preventDefault();send(inp.value)});
 document.querySelectorAll('.mt[data-say]').forEach(b=>b.onclick=()=>send(b.dataset.say));
-$('hsearch').addEventListener('submit',e=>{e.preventDefault();const q=$('hq').value.trim();if(!q){$('hq').focus();return}$('hq').value='';location.hash='#chat';setTimeout(()=>send(q),50)});
+BOROUGHS.forEach(([n])=>{const o=el('option');o.value=n;$('boroList').appendChild(o)});if(borough)$('hloc').value=borough;
+function setBoro(n){borough=n;boroSel.value=n;store.set('lhf2-boro',n);drawWinter()}
+async function resolveLoc(){const v=$('hloc').value.trim(),m=$('locMsg');m.textContent='';if(!v){if(borough)setBoro('');return}
+  const exact=BOROUGHS.find(([n])=>n.toLowerCase()===v.toLowerCase());if(exact){setBoro(exact[0]);return}
+  const fb=findBorough(v);if(fb){setBoro(fb);$('hloc').value=fb;return}
+  const pc=v.toUpperCase().replace(/\s+/g,'');const full=/^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/.test(pc),out=/^[A-Z]{1,2}\d[A-Z\d]?$/.test(pc);
+  if(!full&&!out){m.textContent="We couldn't find that area, so we'll show help for all of London.";return}
+  m.textContent='Finding your borough...';
+  try{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),5000);
+    const r=await fetch('https://api.postcodes.io/'+(full?'postcodes/':'outcodes/')+encodeURIComponent(pc),{signal:ctl.signal});clearTimeout(tm);
+    const j=await r.json();let d=j&&j.result&&j.result.admin_district;if(Array.isArray(d))d=d[0];
+    const hit=d&&BOROUGHS.find(([n])=>n.toLowerCase()===String(d).toLowerCase());
+    if(hit){setBoro(hit[0]);$('hloc').value=hit[0];m.textContent=''}else m.textContent=d?`That postcode is in ${d}, outside London, so we'll show London-wide help.`:"We couldn't find that postcode, so we'll show help for all of London."}
+  catch(_){m.textContent="We couldn't check that postcode right now. Try typing your borough instead."}}
+$('hloc').addEventListener('change',resolveLoc);
+$('hsearch').addEventListener('submit',async e=>{e.preventDefault();const q=$('hq').value.trim();if(!q){$('hq').focus();return}await resolveLoc();$('hq').value='';location.hash='#chat';setTimeout(()=>send(q),50)});
+$('hq').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('hsearch').requestSubmit()}});
+$('lang').onchange=e=>{const v=e.target.value;if(!v)return;window.open('https://london--help--finder-vercel-app.translate.goog/?_x_tr_sl=en&_x_tr_tl='+encodeURIComponent(v)+'&_x_tr_hl='+encodeURIComponent(v),'_blank','noopener');e.target.value=''};
 inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send(inp.value)}});
 QUICK.forEach(([l,t])=>{const b=el('button','',l);b.type='button';b.onclick=()=>send(t);$('quick').appendChild(b)});
-const TILES=[["Money", "var(--panel)", "bank", "Benefits, debt, bills", "I'm worried about money and paying my bills."], ["Food", "var(--panel)", "market", "Food banks, free meals", "I need help getting food."], ["Home and rent", "var(--panel)", "terrace", "Rent, repairs, homelessness", "I'm worried about my home or paying rent."], ["Health", "var(--panel)", "hospital", "GP, NHS 111, dentist", "I have a health problem and I don't know where to go."], ["Wellbeing", "var(--panel)", "tree", "Low mood, stress, someone to talk to", "I've been feeling worried and low and I'd like someone to talk to."], ["Jobs and skills", "var(--panel)", "shard", "Work, training, trades", "I want to find work or learn a skill or trade."]];
-TILES.forEach(([l,c,ic,lm,t])=>{const b=el('button','tile tint');b.type='button';b.style.setProperty('--t',c);b.innerHTML=svg(ic);b.appendChild(el('span','',l));b.appendChild(el('small','tlm',lm));b.onclick=()=>send(t);$('grid').appendChild(b);
+const TILES=[["Money", "var(--panel)", "wallet", "Bills, benefits and debt", "I'm worried about money and paying my bills."], ["Food", "var(--panel)", "fork", "Food banks and free meals", "I need help getting food."], ["Home and rent", "var(--panel)", "home", "Housing, homelessness and heating", "I'm worried about my home or paying rent."], ["Health", "var(--panel)", "heartpulse", "Healthcare and health advice", "I have a health problem and I don't know where to go."], ["Wellbeing", "var(--panel)", "handheart", "Feeling low, loneliness and friendship", "I've been feeling worried, low and lonely and I'd like someone to talk to."], ["Jobs and skills", "var(--panel)", "briefcase", "Training, courses and work", "I want to find work or learn a skill or trade."], ["Disability", "var(--panel)", "access", "Access, disability and conditions", "I'm disabled or neurodivergent and I need support."], ["Older people and carers", "var(--panel)", "people2", "Care, benefits and companionship", "I'm an older person or a carer and I'd like some help."], ["Children and families", "var(--panel)", "family", "Childcare, family support and activities", "I'm a parent and I need help with my children: free meals, childcare or free activities."]];
+TILES.forEach(([l,c,ic,lm,t],ti)=>{const mk=()=>{const b=el('button','tile tint'+(ti>5?' xt':''));b.type='button';b.style.setProperty('--t',c);b.innerHTML=svg(ic);b.appendChild(el('span','',l));b.appendChild(el('small','tlm',lm));b.onclick=()=>send(t);return b};$('grid').appendChild(mk());$('grid2').appendChild(mk());
   const ch=el('button','tint');ch.type='button';ch.style.setProperty('--t',c);ch.innerHTML=svg(ic);ch.appendChild(el('span','',l));ch.onclick=()=>send(t);$('chips').appendChild(ch)});
+$('moreT').onclick=()=>{const g=$('grid'),on=!g.classList.contains('all');g.classList.toggle('all',on);$('moreT').setAttribute('aria-expanded',on);$('moreT').innerHTML=on?'Show fewer topics <span aria-hidden="true">&#8963;</span>':'Show more topics <span aria-hidden="true">&#8964;</span>'};
+const EXPLORE2=[["urgent","Need urgent help?","999, helplines open now","#D62839","alert"],["check","Money check","Help you might be missing","#2563A6","wallet"],["skills","Learn a trade or skill","Route map by age","#2563A6","briefcase"],["access","Disability and conditions","Autism, ADHD, mental health and more","#2563A6","access"],["who","Who helps in London","Government, councils, charities, companies","#2563A6","who"],["winter","Winter help","Warmth, food and Christmas","#2563A6","snow"],["free","Free things to do","For kids and teens","#2563A6","star"],["words","Jargon buster","Hard words made simple","#2563A6","book"],["give","Help others","Give, volunteer, feedback","#2563A6","heart"],["about","About, privacy and safety","How it works and where the information comes from","#2563A6","info"]];
+EXPLORE2.forEach(([v,t,sb,c,ic])=>{const a=el('a','xcard');a.href='#'+v;a.style.setProperty('--c',c);const b=el('span','blob tint');b.style.background=c==='#D62839'?'light-dark(#fdecee,#3a1a22)':'var(--sky)';b.style.color=c;b.innerHTML=svg(ic);const tx=el('div');tx.append(el('b','',t),el('span','extra',sb));a.append(b,tx);$('explore2').appendChild(a)});
+let urgDone=false;function drawUrgent(){if(urgDone)return;urgDone=true;['emergency','nhs111','mh_crisis','samaritans','shout','da_helpline','childline','streetlink'].forEach(id=>{const d=svc(id);if(d)$('urgCards').appendChild(card(d))})}
 const EXPLORE=[["check","Money check","Help you might be missing","#1e4269","#d0e5fb","money"],["skills","Learn a trade","Route map by age","#2e72ba","#fff6d9","tools"],["who","Who helps","Government, councils, charities, companies","#4589d1","#e0eefc","who"],["access","Disability and conditions","Autism, ADHD, mental health and more","#27609c","#ddecfc","access"],["plan","My help plan","Saved help and reminders","#1b3c5f","#fff1c7","plan"],["winter","Winter help","Warmth, food and Christmas","#2c6baf","#e6f1fd","cold"],["free","Free things to do","For kids and teens","#27609d","#e1effd","star"],["words","Jargon buster","Hard words made simple","#498bd1","#e5f1fd","book"],["give","Help others","Give, volunteer, feedback","#245991","#d0e5fb","heart"]];
 
 boroSel.onchange=()=>{borough=boroSel.value;store.set('lhf2-boro',borough);drawWinter();if(borough&&hist.length)say('bot',`Got it, you're in ${borough}. I'll include ${borough} Council's own help.`)};

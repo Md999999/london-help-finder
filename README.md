@@ -40,11 +40,13 @@ The app shows **one thing at a time**: a picture-led home screen, then one focus
 
 | Feature | What it gives people |
 |---|---|
-| Search first | One box on the home page: "What do you need help with?", an optional borough, and a **Find help** button. |
-| Six topics | Money, Food, Home and rent, Health, Wellbeing, Jobs and skills, plus a "More" row (Staying safe, Disability, Older people and carers, Young people, Scams). |
+| Search first | "What do you need help with?" in your own words, "Where in London?" (postcode or borough, looked up with postcodes.io), and a **Find help** button. |
+| Browse by need | Nine topics in plain cards (Money, Food, Home and rent, Health, Wellbeing, Jobs and skills, then Disability, Older people and carers, Children and families behind "Show more topics"). |
+| Need urgent help? | A red link on every page to 999 (and 55 if you can't speak), NHS 111, Samaritans, Shout, the domestic abuse helpline, Childline and StreetLink. |
+| Language | A language picker that opens the live site through Google Translate. Chat replies match the language you write in when the AI is on. |
 | Sources on every service | Each card shows its source website and the date it was last checked, and says the provider decides who can get help. |
 | Chat in any language | Type or speak your situation; get matched services with reasons. |
-| Accessibility toolbar | Easy Read, Read aloud and bigger text at the top of every page; More opens calm mode, dyslexia-friendly spacing and high contrast. Remembered on the device. |
+| Accessibility toolbar | Read aloud and Easy Read at the top of every page; the settings button adds bigger text, calm mode, dyslexia-friendly spacing and high contrast. Remembered on the device. |
 | Learn a trade or skill | A route map by age (7 to 13, 13 to 16, 16 to 18, 19+) and a trade picker (building, electrics, health and care, coding, cooking) showing how to start at home, at 16 and at 19+. |
 | Who helps, and how (in About) | An infographic of how the UK Government, the Mayor and councils, charities and companies each help, with tap-to-open service cards. |
 | Disability, neurodiversity and mental health | Scope, PIP, Access to Work, National Autistic Society, ADHD Foundation, YoungMinds, Blue Badge, Disabled Persons Railcard, Disabled Facilities Grant. |
@@ -130,6 +132,7 @@ _Write this in your own words before submitting._
 
 - The built-in matcher uses keywords, so it can miss unusual wording. The optional AI chat fixes this when switched on.
 - Service details were checked on 19 December 2026 and need regular review.
+- Bottom tabs: Home, Browse help and My plan. Skills, Who helps, Winter help and About are in Browse help and the footer.
 - Coverage is national and London-wide services plus a link to each council's help pages. Local services are not yet listed borough by borough.
 - Results are matches, not promises: providers decide eligibility.
 - Next: translate the whole page, an "open now" filter, a support worker version, sharing a plan with a trusted person.
