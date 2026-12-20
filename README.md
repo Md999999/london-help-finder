@@ -33,24 +33,24 @@ Built by Mosope Dada for **Merry Shipmas**, December 2026.
 
 Anyone can try it without an account. Nothing they type is stored.
 
-## The chatbot
+## The Help Finder Assistant (chatbot)
 
-A **Chat** button sits on every page. The chat page is kept simple: one short note ("Automated helper, not a person. Please don't share names, addresses or bank details."), topic buttons that disappear once you start, and a message box that stays on screen. After each answer, any follow-up actions (save all to my plan, money check, breathing exercise) sit together in one row. The red "Call 999" button stays at the top of every page.
+A **Chat** button sits on every page. It opens with "Hi, I'm your London Help Finder assistant." The chat page is kept simple: one short note ("Automated assistant, not a person. Please don't share names, addresses or bank details."), topic buttons that disappear once you start, and a message box that stays on screen. After each answer, any follow-up actions (save all to my plan, money check, breathing exercise) sit together in one row. The red "Call 999" button stays at the top of every page.
 
 **It works in two modes:**
 
 | Mode | When | What it does |
 |---|---|---|
-| Built-in helper | Always, with no key and no cost | Matches your words to services, spots your borough, answers "What is PIP?" style questions from the jargon buster, handles hello, thanks, "how do I apply?" and "are you a real person?" |
-| AI helper | When one free AI key is set on Vercel | Holds a real conversation in any language and answers follow-up questions, but may only suggest services from the checked directory. Any service the AI invents is thrown away by the server. |
+| Built-in assistant | Always, with no key and no cost | Matches your words to services, spots your borough, answers "What is PIP?" style questions from the jargon buster, handles hello, thanks, "how do I apply?" and "are you a real person?" |
+| AI assistant | When one free AI key is set on Vercel | Holds a real conversation in any language and answers follow-up questions, but may only suggest services from the checked directory. Any service the AI invents is thrown away by the server. |
 
 Safety rules run in the browser in both modes: words about abuse, danger or self-harm always show human help first.
 
-**Switch on the AI helper (free):**
+**Switch on the AI assistant (free):**
 
 1. Create a free key at [console.groq.com](https://console.groq.com) (recommended; Groq says it does not train on your data) or [Google AI Studio](https://aistudio.google.com) (on Google's free tier, prompts may be used to improve Google's products).
 2. In Vercel, open the project, then **Settings > Environment Variables**, and add `GROQ_API_KEY` (or `GEMINI_API_KEY`). Never put the key in the code or in GitHub.
-3. Redeploy. The chat page then says "AI helper (Groq), not a person".
+3. Redeploy. The chat page then says "AI assistant (Groq), not a person".
 
 Model names change often. If the provider retires the default model, set `GROQ_MODEL` or `GEMINI_MODEL` to a current one. The server code is in [`api/match.js`](api/match.js) and [`api/_lib/common.js`](api/_lib/common.js); it is rate-limited per visitor.
 
@@ -103,7 +103,7 @@ Person types, speaks or taps a picture
 Safety rules (in the browser, always)
       |
       v
-Built-in helper (keywords, ages, borough, jargon)   or   AI helper (/api/match, if a key is set)
+Built-in assistant (keywords, ages, borough, jargon)   or   AI assistant (/api/match, if a key is set)
       |                                                    picks only from the checked directory
       v
 Service cards  ->  Save to plan  ->  Phone script / reminder / share / advisor summary
@@ -124,7 +124,7 @@ With no AI key, chat stays in the browser. A typed postcode is sent only to post
 
 1. Import this GitHub repo at vercel.com/new. No build settings needed.
 2. Environment variables:
-   - None are needed. Optional: `GROQ_API_KEY` or `GEMINI_API_KEY` switches on the AI chatbot (see [The chatbot](#the-chatbot)); `LUXOR_API_KEY` switches on Live check. See `.env.example`.
+   - None are needed. Optional: `GROQ_API_KEY` or `GEMINI_API_KEY` switches on the AI chatbot (see [The Help Finder Assistant](#the-help-finder-assistant-chatbot)); `LUXOR_API_KEY` switches on Live check. See `.env.example`.
 3. Deploy.
 
  To run locally without a server, just open `index.html`.
@@ -146,7 +146,7 @@ Screenshots from the live prototype on a phone, 20 December 2026.
 
 ## What I built this week
 
-Starting from my earlier prototypes, this week I rebuilt the home page around one search box (with postcode lookup), added the urgent help page, a chatbot (built-in, with optional free AI), language picker, voice input, the borough picker, help plan with reminders and WhatsApp sharing, phone scripts, the money checker, winter help, jargon buster and help-others section. I also built optional server features (Luxor live checks and Nebius AI chat) that switch on with keys, but kept the demo free to run.
+Starting from my earlier prototypes, this week I rebuilt the home page around one search box (with postcode lookup), added the urgent help page, the Help Finder Assistant chatbot (built-in, with optional free AI), language picker, voice input, the borough picker, help plan with reminders and WhatsApp sharing, phone scripts, the money checker, winter help, jargon buster and help-others section. I also built optional server features (Luxor live checks and Nebius AI chat) that switch on with keys, but kept the demo free to run.
 
 ## What changed after feedback
 
@@ -176,8 +176,8 @@ Innovation is not always about building something new, but making what already e
 
 ## Limits and what's next
 
-- The built-in helper uses keywords, so it can miss unusual wording. The free AI helper fixes this when a key is set.
-- AI answers can be wrong. The helper says it is automated, suggests only checked services, and tells people to check details with each service.
+- The built-in assistant uses keywords, so it can miss unusual wording. The free AI assistant fixes this when a key is set.
+- AI answers can be wrong. The assistant says it is automated, suggests only checked services, and tells people to check details with each service.
 - Service details were checked on 19 December 2026 and need regular review.
 - Coverage is national and London-wide services plus a link to each council's help pages. Local services are not yet listed borough by borough.
 - Results are matches, not promises: providers decide eligibility.

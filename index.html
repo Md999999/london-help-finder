@@ -325,8 +325,8 @@ html.hc .d999{background:#000;color:#fff;box-shadow:none}
 </style>
 <section class="view wrap" id="v-chat" data-view="chat" aria-labelledby="chatH" hidden>
   <button class="back" type="button" data-home>← Home</button>
-  <div class="vhead"><span class="blob tint" style="background:var(--sky);color:var(--blue)" data-icon="chat"></span><h1 id="chatH">Chat with our helper</h1></div>
-  <p class="botnote"><span class="botdot" id="botDot"></span><span><span id="botLabel">Automated helper, not a person.</span> <span id="privNote">Please don't share names, addresses or bank details.</span></span></p>
+  <div class="vhead"><span class="blob tint" style="background:var(--sky);color:var(--blue)" data-icon="chat"></span><h1 id="chatH">Help Finder Assistant</h1></div>
+  <p class="botnote"><span class="botdot" id="botDot"></span><span><span id="botLabel">Automated assistant, not a person.</span> <span id="privNote">Please don't share names, addresses or bank details.</span></span></p>
   <div class="chat">
     <div class="chips" id="chips" aria-label="Quick topics"></div>
     <div class="log" id="log" aria-live="polite"></div>
@@ -593,7 +593,7 @@ html.hc .d999{background:#000;color:#fff;box-shadow:none}
   <div class="abox"><h2>Your privacy and safety</h2>
     <p>No account and no sign-up. Your chat is not saved. Your plan and settings stay on this device only, and you can clear them any time.</p>
     <p><b>Quick exit</b> (or pressing Esc twice) clears this page, opens BBC Weather and swaps this page for a search page. It cannot remove this site from your browser history. If someone may check your phone or computer, use a private or incognito window, and clear your history afterwards.</p>
-    <p>The chat helper is automated, not a person. On the live site it can be switched on to use an AI service (Groq or Google Gemini). Then the words you type in the chat are sent to that service so it can understand them, so please do not include your name, address or bank details.</p>
+    <p>The Help Finder Assistant is automated, not a person. On the live site it can be switched on to use an AI service (Groq or Google Gemini). Then the words you type in the chat are sent to that service so it can understand them, so please do not include your name, address or bank details.</p>
     <p>If you type a postcode, only the postcode is sent to postcodes.io, a free public service, to find your borough. Choosing a language opens this page through Google Translate, so the page text is sent to Google.</p>
     <p>If you are in danger now, call 999. If you can't speak, call 999 and press 55 when asked.</p></div>
   <div class="abox"><h2>Where the information comes from</h2>
@@ -610,7 +610,7 @@ html.hc .d999{background:#000;color:#fff;box-shadow:none}
   <p class="flinks"><a href="#about">About</a><a href="#about">Privacy and safety</a><a href="#browse">All topics</a></p>
 </div></footer>
 
-<a class="fab" id="chatFab" href="#chat" aria-label="Chat with our helper"><span data-icon="chat"></span>Chat</a>
+<a class="fab" id="chatFab" href="#chat" aria-label="Open the Help Finder Assistant"><span data-icon="chat"></span>Chat</a>
 <nav class="tabs" aria-label="Main">
   <a href="#home" data-tab="home"><span data-icon="home"></span>Home</a>
   <a href="#browse" data-tab="browse"><span data-icon="search"></span>Browse help</a>
@@ -909,12 +909,12 @@ const scroll=()=>{log.scrollTop=log.scrollHeight};
 function say(role,text,extra){const m=el('div','msg '+(role==='user'?'me':'bot')+(extra?' '+extra:''),text);if(extra==='urgent')m.setAttribute('role','alert');log.appendChild(m);scroll();if(role!=='user')speak(text);return m}
 function cards(picks){const box=el('div','cards');for(const p of picks){const d=svc(p.id);if(!d)continue;shown.add(p.id);box.appendChild(card(d,p.why))}log.appendChild(box);scroll()}
 const dirText=()=>D.map(d=>`${d.id} | ${d.name} | for: ${d.for} | ${d.what}`).join('\n');
-function prompt(){return `You are "London Help Finder", a warm, plain-speaking helper for anyone in London.${borough?` They live in ${borough}; include my_council when council help fits.`:''}
+function prompt(){return `You are the London Help Finder assistant, a warm, plain-speaking assistant for anyone in London. If asked, say you are an automated assistant, not a person.${borough?` They live in ${borough}; include my_council when council help fits.`:''}
 RULES: Reply in the SAME language they write in. "reply" under 50 words, kind, simple. Pick 2 to 5 services ONLY from the DIRECTORY by id. Never invent facts. Say "you may be able to get". Money: benefits_check, council, citizens. Food today: foodbank, council. Young people wanting a trade, skills, apprenticeship or work: foundation_app, tlevels, kings_trust, bootcamps (19+), fcfj (19+), lifeskills. Disabled, autistic, ADHD, dyslexic or with a health condition: scope, pip, access_to_work, autism, adhd. Low mood: talking, goodthinking, samaritans; under 18 kooth, youngminds. Abuse (even if not named): emergency first, then da_helpline, mens_line, lgbt_da, childline, nspcc as fits; urgent true. Energy debt: energy_funds. If one short question would help, put it in "question".${simple?' EASY READ: very short sentences, easy words.':''} Don't repeat: ${[...shown].join(', ')||'none'}.
 DIRECTORY:
 ${dirText()}
 CONVERSATION:
-${hist.map(m=>(m.r==='user'?'Resident: ':'Helper: ')+m.t).join('\n')}
+${hist.map(m=>(m.r==='user'?'Resident: ':'Assistant: ')+m.t).join('\n')}
 Return ONLY JSON: {"reply":"...","urgent":false,"question":"","picks":[{"id":"...","why":"..."}]}`}
 const parse=t=>{const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw 0;return JSON.parse(t.slice(a,b+1))};
 const KW=[
@@ -942,9 +942,9 @@ KW.unshift(
 [/trade|apprentic|electrician|plumb|carpent|bricklay|plaster|mechanic|builder|construction|t ?level|bootcamp|learn (a )?(skill|trade)|course|training|career/i,['foundation_app','tlevels','kings_trust','bootcamps','lifeskills']],
 [/energy debt|gas bill|electric(ity)? bill|behind on (my )?(energy|gas|electric)/i,['energy_funds','warm_home']]);
 function smalltalk(text){const t=text.trim().toLowerCase().replace(/[!.?]+$/,'');const words=t.split(/\s+/).length;
-  if(words<=4&&/^(hi|hello|hey|hiya|good (morning|afternoon|evening)|yo)\b/.test(t))return{reply:"Hello! I'm here to help you find free support in London. What's going on? You can tell me in your own words, or ask me what a word means.",picks:[],question:"",urgent:false};
+  if(words<=4&&/^(hi|hello|hey|hiya|good (morning|afternoon|evening)|yo)\b/.test(t))return{reply:"Hi, I'm your London Help Finder assistant. I'm here to help you find free support in London. What's going on? You can tell me in your own words, or ask me what a word means.",picks:[],question:"",urgent:false};
   if(words<=6&&/\b(thank(s| you)|cheers|ta)\b/.test(t))return{reply:"You're welcome. Take care of yourself. I'm here if anything else comes up.",picks:[],question:"",urgent:false};
-  if(/\b(are you (a )?(real|human|person|robot|bot|ai)|who are you|am i talking to)\b/.test(t))return{reply:"I'm an automated helper, not a person. I can point you to free services. If you'd like to talk to a real adviser, Citizens Advice can help.",picks:[{id:'citizens'}],question:"",urgent:false};
+  if(/\b(are you (a )?(real|human|person|robot|bot|ai)|who are you|am i talking to)\b/.test(t))return{reply:"I'm an automated assistant, not a person. I can point you to free services. If you'd like to talk to a real adviser, Citizens Advice can help.",picks:[{id:'citizens'}],question:"",urgent:false};
   const q=t.match(/^(?:what(?:'s| is| are| does)|explain|meaning of|define|tell me about)\s+(?:an?\s+|the\s+)?(.+?)(?:\s+mean)?$/);
   if(q){const term=q[1].replace(/\?/g,'').trim();
     const hit=G.find(([k])=>{const base=k.toLowerCase().replace(/\s*\(.*\)/,''),ab=(k.match(/\(([^)]+)\)/)||[])[1];return term===base||term.includes(base)||(base.includes(term)&&term.length>3)||(ab&&new RegExp('\\b'+ab.toLowerCase()+'\\b').test(term))});
@@ -1150,7 +1150,7 @@ function phase(inhale){clearInterval(tick);const len=inhale?4:6;let n=len;
 function openB(){br.classList.add('on');round=0;dots();$('bagain').hidden=true;$('bclose').textContent="I'm done";clearInterval(tick);ball.classList.remove('in','out');setTimeout(()=>phase(true),60);$('bclose').focus()}
 $('bagain').onclick=openB;
 const closeB=()=>{br.classList.remove('on');clearInterval(tick);ball.classList.remove('in','out');};$('bclose').onclick=closeB;
-function welcome(){log.innerHTML='';say('bot',"Hi, I'm the London Help Finder helper. What's going on? Tap a topic, or ask me something like \"What is PIP?\"");$('chips').hidden=false}
+function welcome(){log.innerHTML='';say('bot',"Hi, I'm your London Help Finder assistant. What's going on? Tap a topic, or ask me something like \"What is PIP?\"");$('chips').hidden=false}
 function wipe(){hist.length=0;shown=new Set();inp.value='';$('sum').classList.remove('on');welcome();$('plist').innerHTML='';planNotes.value='';stopSpeak();location.hash='#home'}
 $('qexit').addEventListener('click',e=>{e.preventDefault();wipe();try{window.open('https://www.bbc.co.uk/weather','_blank','noopener')}catch(_){}try{location.replace('https://www.google.co.uk')}catch(_){}});
 let escAt=0;document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(br.classList.contains('on')){closeB();return}const n=Date.now();if(n-escAt<800){wipe();location.replace('https://www.bbc.co.uk/weather')}escAt=n});
@@ -1172,12 +1172,12 @@ $('fbForm').addEventListener('submit',async e=>{e.preventDefault();const r=(docu
 /* ---------- start ---------- */
 Object.keys(prefs).forEach(k=>{if(prefs[k])applyMode(k,true)});
 welcome();show();
-if(location.protocol.startsWith('http')){fetch('/api/health',{signal:AbortSignal.timeout(6000)}).then(r=>r.ok?r.json():null).then(h=>{if(!h)return;remote.nebius=!!(h.ai||h.nebius);remote.provider=h.provider||'';remote.luxor=!!h.luxor;remote.model=h.model||'';if(remote.nebius&&!sample){setMode('nebius');$('botLabel').textContent='AI helper ('+(remote.provider||'AI')+'), not a person.';$('botDot').classList.add('ai')}}).catch(()=>{})}
+if(location.protocol.startsWith('http')){fetch('/api/health',{signal:AbortSignal.timeout(6000)}).then(r=>r.ok?r.json():null).then(h=>{if(!h)return;remote.nebius=!!(h.ai||h.nebius);remote.provider=h.provider||'';remote.luxor=!!h.luxor;remote.model=h.model||'';if(remote.nebius&&!sample){setMode('nebius');$('botLabel').textContent='AI assistant ('+(remote.provider||'AI')+'), not a person.';$('botDot').classList.add('ai')}}).catch(()=>{})}
 if(window.claude&&claude.use){
   claude.use('db').then(d=>{fdb=d}).catch(()=>{});claude.use('user').then(u=>{fuser=u}).catch(()=>{});
   claude.use('downloads').then(d=>{downloads=d}).catch(()=>{});
   claude.use('tts').then(t=>{if(t)tts=t}).catch(()=>{});
-  claude.use('sample').then(s=>{if(s){sample=s;setMode(true);$('botLabel').textContent='AI helper (Claude), not a person.';$('botDot').classList.add('ai')}}).catch(()=>{});
+  claude.use('sample').then(s=>{if(s){sample=s;setMode(true);$('botLabel').textContent='AI assistant (Claude), not a person.';$('botDot').classList.add('ai')}}).catch(()=>{});
   claude.use('dictation').then(d=>{if(!d)return;mic.hidden=false;let base='';d.onPartial(({text})=>{inp.value=base+text});d.onFinal(({text})=>{base+=text+' ';inp.value=base});d.onState(({state})=>{mic.classList.toggle('rec',state==='listening');if(state!=='listening')base=''});mic.onclick=()=>{if(mic.classList.contains('rec')){d.stop().catch(()=>{});return}base=inp.value?inp.value+' ':'';d.start().catch(e=>{if(e&&e.code==='not_granted')mic.hidden=true})}}).catch(()=>{});
 }
 /* Voice input in ordinary browsers (Chrome, Edge, Safari) when Claude dictation isn't available */
