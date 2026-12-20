@@ -21,9 +21,9 @@ Built by Mosope Dada for **Merry Shipmas**, December 2026.
 ### Try the 2-minute demo
 
 1. Open the live link on a phone.
-2. Type *I'm behind on rent and short of food* and enter the postcode *E15 1AA* (Newham).
-3. Tap **Find help**. You get the Trussell food bank finder, Citizens Advice, the Shelter helpline and Newham Council, each with its source and the date it was checked.
-4. Tap **Save all to my plan**, then open **My plan** and tick off steps.
+2. Type *I'm struggling to pay my rent and don't have enough money for food this week* and enter *Newham* (or the postcode *E15 1AA*).
+3. Tap **Find help**. You get **Your support plan**: food first under **Today**, then Newham Council, Citizens Advice, the Shelter helpline and a benefits check under **This week**, and work and skills under **When you're ready**. Each step says why it helps and what to do next.
+4. Tap **Save my support plan**, then open **My Support Plan** and tick off steps.
 
 ## Open Build: one person, one problem
 
@@ -32,6 +32,39 @@ Built by Mosope Dada for **Merry Shipmas**, December 2026.
 **The shortest path:** type one sentence (or choose a topic), with no sign-up → get 2 to 5 real services, each with what it is, who it's for and how to reach it, plus a script for what to say on the phone.
 
 Anyone can try it without an account. Nothing they type is stored.
+
+## Roadmap focus: intelligent features, My Support Plan and trust
+
+This build follows parts 1 to 3 of the product roadmap: move from a directory to a navigator that helps people go from "I need help" to "I have found the right help".
+
+### My Support Plan (signature feature)
+
+People rarely have one problem. When someone describes several needs, the assistant builds a plan:
+
+| | What the plan does |
+|---|---|
+| Groups by need | Your safety, Food, Home and rent, Money and advice, Health and wellbeing, Care and support, Children and young people, Work and skills |
+| Puts urgent needs first | **Do now** (danger, crisis), **Today** (food, losing your home tonight), **This week** (money, rent, advice), **When you're ready** (work and skills) |
+| Explains why | Each service says why it fits you, using your own words or the AI's reason |
+| Shows the next action | For example: "Ask Citizens Advice or your council for a food bank referral, then choose the nearest food bank on Trussell's map." |
+| Is saved and shared | Saved on your device in priority order, with notes, reminders, copy and WhatsApp sharing |
+
+### Intelligent features (roadmap part 1)
+
+| Roadmap feature | In the app |
+|---|---|
+| AI-powered support finder | The Help Finder Assistant: built-in matching, plus optional free AI that only recommends checked services |
+| Eligibility checker | Tap what is true for you (benefits, children, disability, caring, food, rent, age 16 to 24 and more). Every result says why you may qualify, and can be added to your plan in one tap |
+| Postcode-based matching | Postcode or borough, looked up with postcodes.io, adds your own council's help |
+| Personalised support plan | My Support Plan, above |
+| Verified service listings | Checked date on every card |
+| Multilingual support | Google Translate for the site; the AI assistant replies in your language |
+| Accessibility options | Read aloud, Easy Read, voice input, bigger text, high contrast, calm mode, dyslexia-friendly text |
+| Save and share | Plan sharing by WhatsApp or copy, and a summary for an adviser |
+
+### Trust on every service card (roadmap part 3)
+
+Each card shows: **Free** (or a fee label), **What it is**, **Who it's for**, **Referral** (where one is needed), **How to get it**, opening times where known (including "Open now"), **Contact**, the provider's website and the date it was last checked. The assistant never invents eligibility rules and says that the provider confirms who can get help.
 
 ## The Help Finder Assistant (chatbot)
 
@@ -66,14 +99,14 @@ The app shows **one thing at a time**: a picture-led home screen, then one focus
 | Browse by need | Nine topics in plain cards (Money, Food, Home and rent, Health, Wellbeing, Jobs and skills, then Disability, Older people and carers, Children and families behind "Show more topics"). |
 | Need urgent help? | A red link on every page to 999 (and 55 if you can't speak), NHS 111, Samaritans, Shout, the domestic abuse helpline, Childline and StreetLink. |
 | Language | A language picker that opens the live site through Google Translate. Chat replies match the language you write in when the AI is on. |
-| Sources on every service | Each card shows its source website and the date it was last checked, and says the provider decides who can get help. |
+| Trust on every service | Free or fee, who it's for, referral, how to get it, contact, provider website and the date it was last checked; the provider confirms eligibility. |
 | Chatbot | A Chat button on every page. Type or speak your situation or ask a question; get matched services with reasons. Optional free AI for real conversations in any language. |
 | Accessibility toolbar | Read aloud and Easy Read at the top of every page; the settings button adds bigger text, calm mode, dyslexia-friendly spacing and high contrast. Remembered on the device. |
 | Learn a trade or skill | A route map by age (7 to 13, 13 to 16, 16 to 18, 19+) and a trade picker (building, electrics, health and care, coding, cooking) showing how to start at home, at 16 and at 19+. |
 | Who helps, and how (in About) | An infographic of how the UK Government, the Mayor and councils, charities and companies each help, with tap-to-open service cards. |
 | Disability, neurodiversity and mental health | Scope, PIP, Access to Work, National Autistic Society, ADHD Foundation, YoungMinds, Blue Badge, Disabled Persons Railcard, Disabled Facilities Grant. |
-| Money you might be missing | Tap-the-picture checker covering benefits, free school meals, social tariffs, energy hardship funds, disability support and free courses. |
-| My help plan | "Save all to my plan" after each answer, a progress ring, notes, WhatsApp sharing, calendar reminders. |
+| Eligibility checker | Tap what is true for you; see what you may qualify for (benefits, free school meals, social tariffs, energy funds, disability support, food, rent help, work and training) and why. Add results to your plan. |
+| My Support Plan | Needs grouped and ordered by urgency (Do now, Today, This week, When you're ready), with why and the next step for each; progress ring, notes, WhatsApp sharing, calendar reminders. |
 | "What do I say?" | A short phone script for each service. |
 | Winter help, free things to do, jargon buster, help others | Each on its own simple screen. |
 
@@ -139,14 +172,16 @@ Screenshots from the live prototype on a phone, 20 December 2026.
 |---|---|---|
 | ![Home](docs/screenshots/01-home.png) | ![Matched help](docs/screenshots/02-matched-help.png) | ![Help plan](docs/screenshots/03-help-plan.png) |
 | **Home:** search, postcode and Call 999 | **Matched help** with source and checked date | **My help plan** |
-| ![Urgent help](docs/screenshots/04-urgent-help.png) | ![Browse help](docs/screenshots/05-browse-help.png) | ![Money check](docs/screenshots/06-money-check.png) |
-| **Urgent help** page | **Browse help:** topics and tools | **Money check** |
+| ![Urgent help](docs/screenshots/04-urgent-help.png) | ![Browse help](docs/screenshots/05-browse-help.png) | ![Eligibility checker](docs/screenshots/06-money-check.png) |
+| **Urgent help** page | **Browse help:** topics and tools | **Eligibility checker** |
+| ![Support plan in chat](docs/screenshots/10-support-plan.png) | ![Trust details on a card](docs/screenshots/11-trust-card.png) | ![Saved support plan](docs/screenshots/12-my-support-plan.png) |
+| **Your support plan** in the chat | **Trust details** on a card | **My Support Plan**, most urgent first |
 | ![Winter help](docs/screenshots/07-winter-help.png) | ![Easy Read](docs/screenshots/08-easy-read.png) | ![Dark mode](docs/screenshots/09-dark-mode.png) |
 | **Winter help** | **Easy Read** mode | **Dark mode** |
 
 ## What I built this week
 
-Starting from my earlier prototypes, this week I rebuilt the home page around one search box (with postcode lookup), added the urgent help page, the Help Finder Assistant chatbot (built-in, with optional free AI), language picker, voice input, the borough picker, help plan with reminders and WhatsApp sharing, phone scripts, the money checker, winter help, jargon buster and help-others section. I also built optional server features (Luxor live checks and Nebius AI chat) that switch on with keys, but kept the demo free to run.
+Starting from my earlier prototypes, this week I built My Support Plan (needs grouped and ordered by urgency, with why and the next step), an eligibility checker, trust details on every card, rebuilt the home page around one search box (with postcode lookup), added the urgent help page, the Help Finder Assistant chatbot (built-in, with optional free AI), language picker, voice input, the borough picker, help plan with reminders and WhatsApp sharing, phone scripts, the money checker, winter help, jargon buster and help-others section. I also built optional server features (Luxor live checks and Nebius AI chat) that switch on with keys, but kept the demo free to run.
 
 ## What changed after feedback
 

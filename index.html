@@ -162,6 +162,18 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 .acts{display:flex;flex-wrap:wrap;gap:8px;align-self:stretch}.acts:empty{display:none}.botnote a{color:var(--red);font-weight:800}.botdot{width:10px;height:10px;border-radius:50%;background:#2563A6;flex:none}.botdot.ai{background:#1f9d55}
 .fab svg{width:24px;height:24px}
 html.hc .fab{background:#000;border:2px solid #fff}
+.trust{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}.tb{font-size:12.5px;font-weight:800;border-radius:99px;padding:2px 10px}.tb.free{background:light-dark(#e3f5ea,#123a26);color:light-dark(#11663a,#9be3b8)}.tb.fee{background:light-dark(#fff1cc,#3a3214);color:light-dark(#7a5500,#ffd77a)}.tb.chk{background:var(--sky);color:var(--blue)}
+.facts li b{font-weight:800;color:var(--ink)}
+.splan{align-self:stretch;background:var(--panel);border:2px solid #2563A6;border-radius:20px;padding:14px 14px 12px;display:grid;gap:8px}
+.splan h3{margin:0;font-size:20px;color:var(--hd)}.sp-sub,.sp-note{margin:0;font-size:14px;color:var(--mute)}
+.sp-when{justify-self:start;font:800 13px "Plus Jakarta Sans",sans-serif;border-radius:99px;padding:3px 12px;margin-top:4px}
+.sp-when.p0{background:#D62839;color:#fff}.sp-when.p1{background:#FFD05A;color:#3a2600}.sp-when.p2{background:#2563A6;color:#fff}.sp-when.p3{background:var(--sky);color:var(--blue)}
+.sp-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}.sp-list li{border-left:4px solid var(--line);padding:2px 0 2px 10px}
+.sp-list b{display:block;font-size:16px}.splan .tag{font-size:12.5px;font-weight:800;color:var(--mute)}.pwhy{margin:2px 0;font-size:14.5px;color:var(--mute)}.pnext{margin:2px 0;font-size:15px}.pnext b{display:inline!important;font-size:15px}
+.sp-hint{margin:4px 0 0;font-size:14.5px}.sp-hint a{color:var(--lk);font-weight:700}
+.plist .pgrp{list-style:none;margin:10px 0 0}.plist .pgrp .sp-when{display:inline-block}
+.plist .phint{list-style:none;background:var(--sky);border-radius:14px;padding:12px 14px;font-size:15px}.plist .phint a{color:var(--lk);font-weight:700}
+.pitem .tag{font-size:12.5px;font-weight:800;color:var(--mute);text-transform:none}
 .map3d{margin:0}.map3d svg{width:100%;height:auto;display:block}
 
 
@@ -360,8 +372,8 @@ html.hc .d999{background:#000;color:#fff;box-shadow:none}
 </style>
 <section class="view wrap" id="v-plan" data-view="plan" aria-labelledby="planH" hidden>
   <button class="back" type="button" data-home>← Home</button>
-  <div class="vhead"><span class="blob tint" style="background:#fff1c7" data-icon="plan"></span><h1 id="planH">My help plan</h1></div>
-  <p class="lead">Save cards here and tick them off. Your plan stays on this device only.</p>
+  <div class="vhead"><span class="blob tint" style="background:#fff1c7" data-icon="plan"></span><h1 id="planH">My Support Plan</h1></div>
+  <p class="lead">Your next steps, most urgent first, with why each one helps. Tick them off as you go. Your plan stays on this device only.</p>
   <div class="ring" aria-live="polite"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="32" fill="none" stroke="var(--soft)" stroke-width="10"/><circle id="ringArc" cx="40" cy="40" r="32" fill="none" stroke="var(--teal)" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 201" transform="rotate(-90 40 40)"/></svg><div><b id="progText">Nothing saved yet</b><br><span class="empty" id="progSub">Tap "Save to my plan" on any card.</span></div></div>
   <ul class="plist" id="plist"></ul>
   <details class="more"><summary>Notes, reminders and sharing</summary>
@@ -396,10 +408,10 @@ html.hc .d999{background:#000;color:#fff;box-shadow:none}
 </style>
 <section class="view wrap" id="v-check" data-view="check" aria-labelledby="checkH" hidden>
   <button class="back" type="button" data-home>← Home</button>
-  <div class="vhead"><span class="blob tint" style="background:var(--sky);color:var(--blue)" data-icon="money"></span><h1 id="checkH">Money you might be missing</h1></div>
-  <p class="lead">Tap the pictures that are true for you. Nothing is saved or sent.</p>
+  <div class="vhead"><span class="blob tint" style="background:var(--sky);color:var(--blue)" data-icon="money"></span><h1 id="checkH">Eligibility checker</h1></div>
+  <p class="lead">Tap everything that is true for you. We'll show help you may qualify for, and why. Nothing is saved or sent.</p>
   <fieldset class="qs" id="qs"><legend style="position:absolute;left:-9999px">Your situation</legend></fieldset>
-  <div class="prow"><button class="btn" id="checkBtn" type="button">Show what I might get</button></div>
+  <div class="prow"><button class="btn" id="checkBtn" type="button">Show what I may qualify for</button></div>
   <div id="checkTotal" aria-live="polite" style="margin-top:16px"></div>
   <div class="res" id="checkRes"></div>
   <p class="extra" style="font-size:14px;color:var(--mute);margin:14px 0 0">This is a guide, not a decision. Councils and advisors decide who gets what.</p>
@@ -718,7 +730,7 @@ function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 /* ---------- icons ---------- */
-const P={check2:'<path d="m5 12.5 4.5 4.5L19 7"/>',wallet:'<path d="M3 7a2 2 0 0 1 2-2h12v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><path d="M16 14h2"/>',
+const P={next:'<path d="M5 12h14M13 6l6 6-6 6"/>',doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',check2:'<path d="m5 12.5 4.5 4.5L19 7"/>',wallet:'<path d="M3 7a2 2 0 0 1 2-2h12v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><path d="M16 14h2"/>',
 fork:'<path d="M6 3v7a2 2 0 0 0 4 0V3M8 10v11M16 21V3c-2.5 1-3.5 4-3.5 7.5S14 14 16 14"/>',
 heartpulse:'<path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 0 1 12 6a5 5 0 0 1 7.5 6.6z"/><path d="M4 12h4l2-3 3 5 2-2h5"/>',
 handheart:'<path d="M2 15h3l4 3h6a2 2 0 0 0 0-4h-4"/><path d="m11 14 7.5-3a2 2 0 0 1 1.5 3.7L14 18"/><path d="M14 8.5c-1.4-1.3-3-2.4-3-3.8A1.8 1.8 0 0 1 14 4a1.8 1.8 0 0 1 3 .7c0 1.4-1.6 2.5-3 3.8z"/>',
@@ -815,21 +827,66 @@ addEventListener('hashchange',show);
 document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{location.hash='#home'});
 
 /* ---------- plan ---------- */
+/* ---------- My Support Plan: need, urgency, why and next step for each service ---------- */
+const NEEDS={safety:'Your safety',food:'Food',housing:'Home and rent',money:'Money and advice',health:'Health and wellbeing',care:'Care and support',family:'Children and young people',work:'Work and skills'};
+const WHEN=['Do now','Today','This week',"When you're ready"];
+const NOWIDS=new Set(['emergency','mh_crisis','streetlink']);
+const ADVICE=new Set(['council','citizens','my_council','benefits_check']);
+function needOf(d){if(!d)return'money';if(NOWIDS.has(d.id)||d.cat==='abuse')return'safety';
+  return{food:'food',housing:'housing',money:'money',scam:'money',local:'money',mind:'health',health:'health',older:'care',access:'care',youth:'family',skills:'work'}[d.cat]||(ADVICE.has(d.id)?'money':'health')}
+function priOf(d,need,text,urgent){if(need==='safety')return 0;if(urgent&&['health'].includes(need))return 0;
+  if(need==='food')return 1;if(need==='housing')return /evict|homeless|kicked out|sleep(ing)? rough|on the street|tonight|notice to (quit|leave)|nowhere to (go|stay|sleep)/i.test(text||'')?1:2;
+  if(need==='family'||need==='work')return 3;return 2}
+const NEXT={foodbank:"Ask Citizens Advice or your council for a food bank referral, then choose the nearest food bank on Trussell's map.",
+  council:"Search your council's website for \"crisis support\", or call them and ask about the Crisis and Resilience Fund.",
+  my_council:"Search the council's website for \"crisis support\", or call them and ask about the Crisis and Resilience Fund.",
+  citizens:"Call the Adviceline on 0800 144 8848 and ask for help with benefits, debt or housing.",
+  shelter:"Call 0808 800 4444 for free housing advice, especially if you are behind on rent or could lose your home.",
+  benefits_check:"Do the 10-minute online check. Have a rough idea of your income and rent.",
+  stepchange:"Call 0800 138 1111 or use their free online debt advice.",
+  emergency:"Call 999 if you or someone else is in danger now. Press 55 if you can't speak.",
+  streetlink:"Tell StreetLink where you or the person is sleeping, so an outreach team can come.",
+  talking:"Refer yourself online. You don't need to see your GP first.",
+  camhs:"Ask your GP or school to refer you.",
+  jobs_guarantee:"Ask your Jobcentre work coach about it."};
+function stepOf(d){if(!d)return'';if(NEXT[d.id])return NEXT[d.id];
+  const ph=d.phone&&/\d/.test(d.phone)?d.phone:'';let t=ph&&d.link?`Call ${ph}, or apply on their website.`:ph?`Call ${ph}.`:d.link?'Open their website to apply or find out more.':'';
+  if(d.bring)t+=` Have ready: ${d.bring.charAt(0).toLowerCase()+d.bring.slice(1)}.`;return t}
+function whyOf(need,text){const t=(text||'').toLowerCase();
+  return{safety:'Your safety comes first.',food:/food|eat|hungry|meal|grocer/.test(t)?"You said you're short of food.":'Help with food.',
+    housing:/rent|evict|landlord|home|homeless|housing/.test(t)?'You mentioned rent or your home.':'Help to keep a safe home.',
+    money:/money|bill|debt|rent|afford|pay|broke|skint/.test(t)?'Money is tight, so check what help and money you can claim.':'Free advice and money you may be able to claim.',
+    health:'For your health and how you are feeling.',care:'Support with care, disability or getting older.',family:'Free support and activities for young people.',work:'Longer-term help with work and skills.'}[need]}
+const WHYS={council:'Your council runs emergency money and support schemes.',my_council:'Your council runs emergency money and support schemes.',citizens:'Free, expert advice on benefits, debt and housing.',benefits_check:'Shows benefits you may be missing, in about 10 minutes.',stepchange:'Free help to deal with debts and lower repayments.'};
+function planMeta(d,text,why,urgent){const need=needOf(d);return{need,pri:priOf(d,need,text,urgent),why:why||WHYS[d&&d.id]||whyOf(need,text),step:stepOf(d)}}
+/* ---------- trust details ---------- */
+const FEE={railcard:'Small yearly fee',blue_badge:'May have a small fee',free_travel:'Small card fee'};
+const REF={foodbank:'Referral usually needed (Citizens Advice or your council can give one)',camhs:'Referral through your GP or school',talking:'No referral needed: you can refer yourself',jobs_guarantee:'Through your Jobcentre work coach',haf:'Usually for children on benefit-related free school meals'};
 let plan=store.get('lhf2-plan',[]);
 const planNotes=$('planNotes');planNotes.value=store.get('lhf2-notes','');planNotes.oninput=()=>store.set('lhf2-notes',planNotes.value);
 const inPlan=id=>plan.some(p=>p.id===id);
-function togglePlan(id){if(inPlan(id))plan=plan.filter(p=>p.id!==id);else plan.push({id,done:false,at:Date.now()});store.set('lhf2-plan',plan);drawPlan();document.querySelectorAll(`[data-save="${id}"]`).forEach(b=>{b.setAttribute('aria-pressed',inPlan(id));b.textContent=inPlan(id)?'Saved':'Save to my plan'})}
-function planText(){return`My help plan${borough?' ('+borough+')':''}\n${plan.map(p=>{const s=svc(p.id);return s?`${p.done?'[x]':'[ ]'} ${s.name}${s.phone?' | '+s.phone:''}${s.link?' | '+s.link:''}`:''}).filter(Boolean).join('\n')||'(empty)'}${planNotes.value.trim()?'\n\nNotes:\n'+planNotes.value.trim():''}\n\nMade with London Help Finder`}
+function togglePlan(id,meta){if(inPlan(id))plan=plan.filter(p=>p.id!==id);else plan.push({id,done:false,at:Date.now(),...(meta||planMeta(svc(id),'',''))});store.set('lhf2-plan',plan);drawPlan();document.querySelectorAll(`[data-save="${id}"]`).forEach(b=>{b.setAttribute('aria-pressed',inPlan(id));b.textContent=inPlan(id)?'Saved':'Save to my plan'})}
+function planText(){const order=[...plan].sort((a,b)=>(a.pri-b.pri)||(a.at-b.at));let last=-1;const lines=[];
+  order.forEach(p=>{const s=svc(p.id);if(!s)return;if(p.pri!==last){last=p.pri;lines.push('','== '+WHEN[p.pri]+' ==')}
+    lines.push(`${p.done?'[x]':'[ ]'} ${NEEDS[p.need]||''}: ${s.name}`);if(p.why)lines.push('    Why: '+p.why);if(p.step)lines.push('    Next: '+p.step);if(s.link)lines.push('    '+s.link)});
+  return`My Support Plan${borough?' ('+borough+')':''}\n${lines.join('\n')||'(empty)'}${planNotes.value.trim()?'\n\nNotes:\n'+planNotes.value.trim():''}\n\nMade with London Help Finder. Each provider confirms who can get help.`}
 function drawPlan(){const ul=$('plist');ul.innerHTML='';plan=plan.filter(p=>svc(p.id));
+  plan.forEach(p=>{if(p.need==null)Object.assign(p,planMeta(svc(p.id),'',''))});
   const pc=$('planCount');pc.textContent=plan.length;pc.hidden=!plan.length;
-  plan.forEach(p=>{const s=svc(p.id);const li=el('li','pitem c-'+s.cat+(p.done?' done':''));
+  const order=[...plan].sort((a,b)=>(a.pri-b.pri)||(a.at-b.at));let lastPri=-1;
+  order.forEach(p=>{const s=svc(p.id);
+    if(p.pri!==lastPri){lastPri=p.pri;const h=el('li','pgrp');h.appendChild(el('span','sp-when p'+p.pri,WHEN[p.pri]));ul.appendChild(h)}
+    const li=el('li','pitem c-'+s.cat+(p.done?' done':''));
     const cb=el('input');cb.type='checkbox';cb.checked=p.done;cb.setAttribute('aria-label','Done: '+s.name);cb.onchange=()=>{p.done=cb.checked;store.set('lhf2-plan',plan);drawPlan()};
-    const mid=el('div');mid.appendChild(el('h3','',s.name));if(s.phone)mid.appendChild(el('p','',s.phone));
+    const mid=el('div');mid.appendChild(el('div','tag',NEEDS[p.need]||''));mid.appendChild(el('h3','',s.name));
+    if(p.why)mid.appendChild(el('p','pwhy',p.why));
+    if(p.step){const n=el('p','pnext');n.appendChild(el('b','','Next: '));n.appendChild(document.createTextNode(p.step));mid.appendChild(n)}
     if(s.link){const a=el('a','','Open website');a.href=s.link;a.target='_blank';a.rel='noopener';a.style.cssText='font-weight:700;font-size:14px;color:var(--lk)';mid.appendChild(a)}
     const x=el('button','x','×');x.type='button';x.setAttribute('aria-label','Remove '+s.name);x.onclick=()=>togglePlan(p.id);li.append(cb,mid,x);ul.appendChild(li)});
+  if(plan.some(p=>['money','housing'].includes(p.need))&&!plan.some(p=>p.need==='work')){const h=el('li','phint');h.innerHTML='<b>When you\'re ready:</b> more income can help for the long term. <a href="#skills">See free training and job support</a>.';ul.appendChild(h)}
   const n=plan.filter(p=>p.done).length,f=plan.length?n/plan.length:0;$('ringArc').setAttribute('stroke-dasharray',`${(f*201).toFixed(1)} 201`);
   $('progText').textContent=plan.length?(n===plan.length?`All ${n} done!`:`${n} of ${plan.length} done`):'Nothing saved yet';
-  $('progSub').textContent=plan.length?(n===plan.length?'Well done. That took courage.':'One step at a time is enough.'):'Tap "Save to my plan" on any card.';
+  $('progSub').textContent=plan.length?(n===plan.length?'Well done. That took courage.':'Start at the top. One step at a time is enough.'):'Tell the assistant what is going on, or tap "Save to my plan" on any card.';
   $('planWa').href='https://wa.me/?text='+encodeURIComponent(planText());
   const rw=$('remWhat');rw.innerHTML='';plan.filter(p=>!p.done).forEach(p=>{const o=el('option','','Contact '+svc(p.id).name);o.value=p.id;rw.appendChild(o)});const o=el('option','','Something on my plan');o.value='';rw.appendChild(o)}
 drawPlan();
@@ -887,18 +944,21 @@ function openState(id){if(ALWAYS.includes(id))return{c:'a',t:'Open 24/7'};const 
   if(today&&n.h<today[0])return{c:'n',t:`Closed now · opens ${fmtH(today[0])} today`};
   for(let k=1;k<=7;k++){const d=(n.d+k)%7;if(H[d])return{c:'n',t:`Closed now · opens ${k===1?'tomorrow':DAYN[d]} ${fmtH(H[d][0])}`}}return null}
 const CHECKED='19 Dec 2026';
+
+
 function card(d,why){
   const c=el('article','card c-'+d.cat);const r1=el('div','row1');const ib=el('span','cb tint');ib.innerHTML=svg(CATICON[d.cat]||'info');
-  const t=el('div');t.append(el('div','tag',CAT[d.cat]||''),el('h3','',d.name));if(why)t.appendChild(el('p','why',why));const os=openState(d.id);if(os){const b=el('span','open '+os.c);b.appendChild(el('i'));b.appendChild(document.createTextNode(os.t));t.appendChild(b);if(os.c!=='a'){const ho=el('span','',' Holiday hours may differ');ho.className='extra';ho.style.cssText='display:block;font-size:12px;color:var(--mute)';t.appendChild(ho)}}
+  const t=el('div');t.append(el('div','tag',CAT[d.cat]||''),el('h3','',d.name));{const tr=el('div','trust');tr.appendChild(el('span','tb '+(FEE[d.id]?'fee':'free'),FEE[d.id]||'Free'));tr.appendChild(el('span','tb chk','Checked '+CHECKED));t.appendChild(tr)}if(why)t.appendChild(el('p','why',why));const os=openState(d.id);if(os){const b=el('span','open '+os.c);b.appendChild(el('i'));b.appendChild(document.createTextNode(os.t));t.appendChild(b);if(os.c!=='a'){const ho=el('span','',' Holiday hours may differ');ho.className='extra';ho.style.cssText='display:block;font-size:12px;color:var(--mute)';t.appendChild(ho)}}
   r1.append(ib,t);c.appendChild(r1);
   const ul=el('ul','facts');const f=(ic,v,cls)=>{if(!v)return;const li=el('li',cls||'');li.innerHTML=svg(ic);li.appendChild(el('span','',v));ul.appendChild(li)};
-  f('info',d.what);f('who',d.for,'extra');f('pin',d.where,'extra');f('clock',d.when);f('bag',d.bring,'extra');f('phone',d.phone);c.appendChild(ul);
+  const fl=(ic,label,v,cls)=>{if(!v)return;const li=el('li',cls||'');li.innerHTML=svg(ic);const sp=el('span');sp.appendChild(el('b','',label+': '));sp.appendChild(document.createTextNode(v));li.appendChild(sp);ul.appendChild(li)};
+  fl('info','What it is',d.what);fl('who',"Who it's for",d.for);fl('doc','Referral',REF[d.id]);fl('next','How to get it',stepOf(d));fl('pin','Where',d.where,'extra');fl('clock','When',d.when);fl('phone','Contact',d.phone);c.appendChild(ul);
   const r=el('div','acts2');
   if(d.link&&d.link.startsWith('https://')){const a=el('a','go','Open website');a.href=d.link;a.target='_blank';a.rel='noopener';r.appendChild(a)}
   if(d.id!=='emergency'){const s=el('button','btn sm',inPlan(d.id)?'Saved':'Save to my plan');s.type='button';s.dataset.save=d.id;s.setAttribute('aria-pressed',inPlan(d.id));s.onclick=()=>togglePlan(d.id);r.appendChild(s);
     const w=el('button','btn alt sm','What do I say?');w.type='button';w.setAttribute('aria-pressed','false');w.onclick=()=>showScript(d,c,w);r.appendChild(w);
     if(remote.luxor&&d.link&&d.link.startsWith('https://')){const lc=el('button','btn alt sm','Live check');lc.type='button';lc.onclick=()=>liveCheck(d,c,lc);r.appendChild(lc)}}
-  const host=(d.link||'').replace(/^https:\/\/(www\.)?/,'').split('/')[0];const src=el('p','src',(host?'Source: '+host+' · ':'')+'Last checked '+CHECKED+'. The provider decides who can get help.');c.appendChild(src);
+  const host=(d.link||'').replace(/^https:\/\/(www\.)?/,'').split('/')[0];const src=el('p','src',(host?'Provider website: '+host+' · ':'')+'Last checked '+CHECKED+'. The provider confirms who can get help and when they are open.');c.appendChild(src);
   c.appendChild(r);return c}
 
 /* ---------- chat ---------- */
@@ -991,6 +1051,14 @@ function findBorough(t){const low=' '+t.toLowerCase().replace(/[^a-z ]/g,' ')+' 
   for(const k in BALIAS){if(low.includes(' '+k+' '))return BALIAS[k]}
   for(const [n] of BOROUGHS){const first=n.toLowerCase().split(' ')[0];if(first.length>4&&!['city','barking','hammersmith','kensington','kingston','richmond'].includes(first)&&low.includes(' '+first+' '))return n}
   return null}
+function supportPlanBox(ids,metas){const box=el('section','splan');box.setAttribute('aria-label','Your support plan');
+  box.appendChild(el('h3','','Your support plan'));box.appendChild(el('p','sp-sub','Start at the top. Each step says why it helps and what to do next.'));
+  let last=-1,ol=null;ids.forEach(id=>{const m=metas[id],s=svc(id);if(m.pri!==last){last=m.pri;box.appendChild(el('span','sp-when p'+m.pri,WHEN[m.pri]));ol=el('ol','sp-list');box.appendChild(ol)}
+    const li=el('li');li.appendChild(el('div','tag',NEEDS[m.need]));li.appendChild(el('b','',s.name));li.appendChild(el('p','pwhy',m.why));
+    const n=el('p','pnext');n.appendChild(el('b','','Next: '));n.appendChild(document.createTextNode(m.step));li.appendChild(n);ol.appendChild(li)});
+  if(ids.some(i=>['money','housing'].includes(metas[i].need))&&!ids.some(i=>metas[i].need==='work')){const h=el('p','sp-hint');h.innerHTML='<b>When you\'re ready:</b> <a href="#skills">free training and job support</a> can help with income longer term.';box.appendChild(h)}
+  const sb=el('button','btn','Save my support plan');sb.type='button';sb.onclick=()=>{ids.forEach(i=>{if(!inPlan(i))togglePlan(i,metas[i])});sb.textContent='Saved. Open My Support Plan';sb.onclick=()=>{location.hash='#plan'}};box.appendChild(sb);
+  box.appendChild(el('p','sp-note','Details are checked, not promised. Each provider confirms who can get help.'));log.appendChild(box)}
 async function send(text){text=text.trim();if(!text||busy)return;busy=true;if(location.hash!=='#chat')location.hash='#chat';
   say('user',text);hist.push({r:'user',t:text});inp.value='';$('chips').hidden=true;
   const found=findBorough(text);if(found&&found!==borough){shown.delete('my_council');borough=found;boroSel.value=found;store.set('lhf2-boro',found);$('hloc').value=found;drawWinter();say('bot',`I've set your borough to ${found}, so you'll see ${found} Council's own help too. You can change it on the home page under "Where in London?".`)}
@@ -1004,14 +1072,17 @@ async function send(text){text=text.trim();if(!text||busy)return;busy=true;if(lo
   if(res.urgent&&!picks.some(p=>p.id==='emergency'||p.id==='streetlink'))picks.unshift({id:'emergency'});
   say('bot',res.reply||"Here's what I found.",res.urgent?'urgent':'');
   if(res.meta)log.appendChild(el('div','meta',`AI answer (${res.meta.provider||'AI'}) in ${(res.meta.ms/1000).toFixed(1)} s. Check details with each service.`));
+  const metas=Object.fromEntries(picks.map(p=>[p.id,planMeta(svc(p.id),text,p.why,res.urgent)]));
+  picks.sort((a,b)=>metas[a.id].pri-metas[b.id].pri);
+  const planIds=picks.map(p=>p.id).filter(i=>i!=='emergency');
+  if(planIds.length>1)supportPlanBox(planIds,metas);
   if(picks.length)cards(picks);if(ab)say('bot',safetyNote(ab.kind),'urgent');if(res.question)say('bot',res.question);
   const acts=el('div','acts');log.appendChild(acts);
   const link=(txt,h)=>{const b=el('a','btn alt sm',txt);b.href=h;acts.appendChild(b)};
-  const savable=picks.map(p=>p.id).filter(i=>i!=='emergency'&&svc(i));if(savable.length>1){const sa=el('button','btn sm','Save all to my plan');sa.type='button';sa.onclick=()=>{savable.forEach(i=>{if(!inPlan(i))togglePlan(i)});sa.textContent='Saved. Open my plan';sa.onclick=()=>{location.hash='#plan'}};acts.appendChild(sa)}
   if(!ab&&picks.some(p=>['mind','health'].includes(svc(p.id).cat))){const bb=el('button','btn alt sm','Feeling overwhelmed? Breathe with me for 1 minute');bb.type='button';bb.onclick=openB;acts.appendChild(bb)}
   if(picks.some(p=>svc(p.id).cat==='skills'))link('See the skills route map','#skills');
   if(picks.some(p=>svc(p.id).cat==='access'))link('More disability support','#access');
-  if(!ab&&picks.some(p=>svc(p.id).cat==='money'))link('Check for money I might be missing','#check');
+  if(!ab&&picks.some(p=>svc(p.id).cat==='money'))link('Check what I may qualify for','#check');
   log.scrollTop=Math.max(0,startAt-90);
   hist.push({r:'bot',t:(res.reply||'')+' [shown: '+picks.map(p=>p.id).join(', ')+']'});busy=false}
 form.addEventListener('submit',e=>{e.preventDefault();send(inp.value)});
@@ -1040,7 +1111,7 @@ const TILES=[["Money", "var(--panel)", "wallet", "Bills, benefits and debt", "I'
 TILES.forEach(([l,c,ic,lm,t],ti)=>{const mk=()=>{const b=el('button','tile tint'+(ti>5?' xt':''));b.type='button';b.style.setProperty('--t',c);b.innerHTML=svg(ic);b.appendChild(el('span','',l));b.appendChild(el('small','tlm',lm));b.onclick=()=>send(t);return b};$('grid').appendChild(mk());$('grid2').appendChild(mk());
   const ch=el('button','tint');ch.type='button';ch.style.setProperty('--t',c);ch.innerHTML=svg(ic);ch.appendChild(el('span','',l));ch.onclick=()=>send(t);$('chips').appendChild(ch)});
 $('moreT').onclick=()=>{const g=$('grid'),on=!g.classList.contains('all');g.classList.toggle('all',on);$('moreT').setAttribute('aria-expanded',on);$('moreT').innerHTML=on?'Show fewer topics <span aria-hidden="true">&#8963;</span>':'Show more topics <span aria-hidden="true">&#8964;</span>'};
-const EXPLORE2=[["urgent","Need urgent help?","999, helplines open now","#D62839","alert"],["check","Money check","Help you might be missing","#2563A6","wallet"],["skills","Learn a trade or skill","Route map by age","#2563A6","briefcase"],["access","Disability and conditions","Autism, ADHD, mental health and more","#2563A6","access"],["who","Who helps in London","Government, councils, charities, companies","#2563A6","who"],["winter","Winter help","Warmth, food and Christmas","#2563A6","snow"],["free","Free things to do","For kids and teens","#2563A6","star"],["words","Jargon buster","Hard words made simple","#2563A6","book"],["give","Help others","Give, volunteer, feedback","#2563A6","heart"],["about","About, privacy and safety","How it works and where the information comes from","#2563A6","info"]];
+const EXPLORE2=[["urgent","Need urgent help?","999, helplines open now","#D62839","alert"],["check","Eligibility checker","See what you may qualify for, and why","#2563A6","wallet"],["skills","Learn a trade or skill","Route map by age","#2563A6","briefcase"],["access","Disability and conditions","Autism, ADHD, mental health and more","#2563A6","access"],["who","Who helps in London","Government, councils, charities, companies","#2563A6","who"],["winter","Winter help","Warmth, food and Christmas","#2563A6","snow"],["free","Free things to do","For kids and teens","#2563A6","star"],["words","Jargon buster","Hard words made simple","#2563A6","book"],["give","Help others","Give, volunteer, feedback","#2563A6","heart"],["about","About, privacy and safety","How it works and where the information comes from","#2563A6","info"]];
 EXPLORE2.forEach(([v,t,sb,c,ic])=>{const a=el('a','xcard');a.href='#'+v;a.style.setProperty('--c',c);const b=el('span','blob tint');b.style.background=c==='#D62839'?'light-dark(#fdecee,#3a1a22)':'var(--sky)';b.style.color=c;b.innerHTML=svg(ic);const tx=el('div');tx.append(el('b','',t),el('span','extra',sb));a.append(b,tx);$('explore2').appendChild(a)});
 let urgDone=false;function drawUrgent(){if(urgDone)return;urgDone=true;['emergency','nhs111','mh_crisis','samaritans','shout','da_helpline','childline','streetlink'].forEach(id=>{const d=svc(id);if(d)$('urgCards').appendChild(card(d))})}
 const EXPLORE=[["check","Money check","Help you might be missing","#1e4269","#d0e5fb","money"],["skills","Learn a trade","Route map by age","#2e72ba","#fff6d9","tools"],["who","Who helps","Government, councils, charities, companies","#4589d1","#e0eefc","who"],["access","Disability and conditions","Autism, ADHD, mental health and more","#27609c","#ddecfc","access"],["plan","My help plan","Saved help and reminders","#1b3c5f","#fff1c7","plan"],["winter","Winter help","Warmth, food and Christmas","#2c6baf","#e6f1fd","cold"],["free","Free things to do","For kids and teens","#27609d","#e1effd","star"],["words","Jargon buster","Hard words made simple","#498bd1","#e5f1fd","book"],["give","Help others","Give, volunteer, feedback","#245991","#d0e5fb","heart"]];
@@ -1048,14 +1119,17 @@ const EXPLORE=[["check","Money check","Help you might be missing","#1e4269","#d0
 boroSel.onchange=()=>{borough=boroSel.value;store.set('lhf2-boro',borough);drawWinter();if(borough&&hist.length)say('bot',`Got it, you're in ${borough}. I'll include ${borough} Council's own help.`)};
 
 /* ---------- money check ---------- */
-const QS=[["uc","I get Universal Credit or a low-income benefit","money"],["kids","I have children at school","book"],["little","Pregnant, or a child under 4","heart"],["pension","Over State Pension age","older"],["disab","Disability or long-term condition","access"],["carer","I care for someone 35+ hours a week","care"],["ctax","Council tax is hard to pay","home"],["bills","Broadband, phone or water bills are hard","plug"],["energy","Behind on gas or electricity","cold"],["young","Children aged 11 to 15","bus"],["work","Want training or a better job (19+)","tools"]];
+const QS=[["uc","I get Universal Credit or a low-income benefit","money"],["kids","I have children at school","book"],["little","Pregnant, or a child under 4","heart"],["pension","Over State Pension age","older"],["disab","Disability or long-term condition","access"],["carer","I care for someone 35+ hours a week","care"],["ctax","Council tax is hard to pay","home"],["bills","Broadband, phone or water bills are hard","plug"],["energy","Behind on gas or electricity","cold"],["young","Children aged 11 to 15","bus"],["work","Want training or a better job (19+)","tools"],["food","Struggling to afford food","food"],["rent","Behind on rent or could lose my home","home"],["y1624","Aged 16 to 24 and want work or training","briefcase"]];
 QS.forEach(([k,l,ic])=>{const lb=el('label');const i=el('input');i.type='checkbox';i.id='q_'+k;i.value=k;lb.innerHTML=svg(ic);lb.prepend(i);lb.appendChild(el('span','',l));$('qs').appendChild(lb)});
-const RULES=[["uc",["benefits_check","social_tariff","ctr","warm_home","prescriptions"]],["kids",["fsm"]],["little",["healthy_start","child_benefit"]],["pension",["pension_credit","attendance","freedom_pass","warm_home"]],["disab",["pip","scope","access_to_work","railcard","blue_badge"]],["carer",["carers_allowance","carers"]],["ctax",["ctr","benefits_check"]],["bills",["social_tariff","water"]],["energy",["energy_funds","warm_home"]],["young",["free_travel"]],["work",["bootcamps","fcfj"]]];
-$('checkBtn').onclick=()=>{const on=new Set([...$('qs').querySelectorAll('input:checked')].map(i=>i.value));let ids=[];RULES.forEach(([k,l])=>{if(on.has(k))ids.push(...l)});
-  if(on.has('pension'))ids=ids.filter(i=>i!=='pip');ids=[...new Set(ids)].filter(i=>byId[i]);const box=$('checkRes'),tot=$('checkTotal');box.innerHTML='';tot.innerHTML='';
+const RULES=[["uc",["benefits_check","social_tariff","ctr","warm_home","prescriptions"]],["kids",["fsm"]],["little",["healthy_start","child_benefit"]],["pension",["pension_credit","attendance","freedom_pass","warm_home"]],["disab",["pip","scope","access_to_work","railcard","blue_badge"]],["carer",["carers_allowance","carers"]],["ctax",["ctr","benefits_check"]],["bills",["social_tariff","water"]],["energy",["energy_funds","warm_home"]],["young",["free_travel"]],["work",["bootcamps","fcfj"]],["food",["foodbank","council"]],["rent",["shelter","council","benefits_check"]],["y1624",["apprentice","foundation_app","kings_trust","jobs_guarantee"]]];
+$('checkBtn').onclick=()=>{const on=new Set([...$('qs').querySelectorAll('input:checked')].map(i=>i.value));const why={};
+  RULES.forEach(([k,l])=>{if(on.has(k))l.forEach(i=>{const id=(i==='council'&&borough)?'my_council':i;(why[id]=why[id]||[]).push(QS.find(q=>q[0]===k)[1])})});
+  if(on.has('pension'))delete why.pip;let ids=Object.keys(why).filter(i=>svc(i));const box=$('checkRes'),tot=$('checkTotal');box.innerHTML='';tot.innerHTML='';
   if(!ids.length){tot.textContent=on.size?'Nothing extra matched, but a full benefits check may find something.':'Tap at least one picture above.';if(on.size)box.appendChild(card(byId.benefits_check));return}
-  const big=el('div','big',String(ids.length));tot.append(big,el('p','',`things you may be able to get`));tot.querySelector('p').style.cssText='margin:4px 0 0;font-weight:700';
-  ids.forEach(i=>box.appendChild(card(byId[i])));if(borough)box.appendChild(card(councilCard()));speak(`${ids.length} things you may be able to get.`);box.scrollIntoView({behavior:'smooth',block:'start'})};
+  const metas=Object.fromEntries(ids.map(i=>[i,planMeta(svc(i),'',"You told us: "+why[i].map(x=>x.startsWith('I ')?x:x.charAt(0).toLowerCase()+x.slice(1)).join('; ')+'.')]));ids.sort((a,b)=>metas[a].pri-metas[b].pri);
+  const big=el('div','big',String(ids.length));tot.append(big,el('p','',`things you may qualify for`));tot.querySelector('p').style.cssText='margin:4px 0 0;font-weight:700';
+  const add=el('button','btn','Add these to my support plan');add.type='button';add.style.marginTop='10px';add.onclick=()=>{ids.forEach(i=>{if(!inPlan(i))togglePlan(i,metas[i])});add.textContent='Added. Open My Support Plan';add.onclick=()=>{location.hash='#plan'}};tot.appendChild(add);
+  ids.forEach(i=>box.appendChild(card(svc(i),'Why: '+metas[i].why)));speak(`${ids.length} things you may qualify for.`);box.scrollIntoView({behavior:'smooth',block:'start'})};
 
 /* ---------- skills ---------- */
 const ROUTE=[
