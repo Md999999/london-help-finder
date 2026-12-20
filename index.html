@@ -25,7 +25,7 @@ h1[tabindex]:focus{outline:none}
 /* comfort modes */
 html.big body{font-size:20px}
 html.dys body{letter-spacing:.05em;word-spacing:.14em;line-height:1.85}html.dys em,html.dys i{font-style:normal}
-html.calm *{animation:none!important;transition:none!important}html.calm .tint{filter:saturate(.45)}html.calm .deco{display:none}
+html.calm *{animation:none!important;transition:none!important}html.calm .tint{filter:saturate(.45)}
 html.easy .extra{display:none!important}html.easy body{font-size:19px;line-height:1.75}
 html.hc{--bg:#fff;--panel:#fff;--ink:#000;--mute:#000;--line:#000;--soft:#fff;--sky:#fff;--peach:#fff;--hd:#000;--lk:#0000d6;color-scheme:light}
 html.hc .tint{background:#fff!important;border:2px solid #000!important}
@@ -46,15 +46,17 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 .status{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--sun)}
 .bar2{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
-.bar2 select{border:2px solid var(--line);border-radius:14px;padding:6px 10px;min-height:44px;background:var(--panel);color:var(--ink);font-size:16px;max-width:100%}
+.boro{flex:1 1 100%;display:flex;flex-direction:column;gap:4px;background:color-mix(in srgb,var(--panel) 85%,transparent);border:2px solid #0f766e;border-radius:18px;padding:10px 12px}
+.boro label{display:flex;align-items:center;gap:6px;font-weight:900;font-size:18px;color:var(--hd)}.boro label svg{width:22px;height:22px;color:#d9480f}
+.boro select{border:2px solid var(--line);border-radius:14px;padding:10px 12px;min-height:54px;background:var(--panel);color:var(--ink);font-size:19px;font-weight:700;width:100%}
 </style>
 <header class="top"><div class="wrap">
   <div class="bar1">
     <a class="logo" href="#home" aria-label="London Help Finder home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="16" width="26" height="18" rx="5" fill="#fff8f2" stroke="#165c57" stroke-width="2.5"/><path d="M4 18 20 5l16 13" fill="#f27b5f" stroke="#165c57" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 30c-4-3-7-5-7-8a3.5 3.5 0 0 1 7-1 3.5 3.5 0 0 1 7 1c0 3-3 5-7 8z" fill="#ff6b6b"/></svg>London Help Finder</a>
   </div>
   <div class="bar2">
-    <label for="boroSel" class="status" style="font-weight:700;color:var(--ink)">My borough</label>
-    <select id="boroSel"><option value="">Choose (optional)</option></select>
+    <div class="boro"><label for="boroSel"><span data-icon="pin"></span>My borough</label>
+    <select id="boroSel"><option value="">Choose your area (optional)</option></select></div>
     <button class="btn sm easybtn" id="easierBtn" type="button" aria-expanded="false" aria-controls="easier"><span class="aa" aria-hidden="true">Aa</span>Make it easier</button>
     <span class="status"><span class="dot" id="modeDot"></span><span id="modeText">Getting ready</span></span>
   </div>
@@ -93,7 +95,19 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 <!-- HOME -->
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:center;margin-top:10px}
-@media(max-width:620px){.hero{grid-template-columns:1fr}.hero .deco{max-height:120px}}
+@media(max-width:620px){.hero{grid-template-columns:1fr}}
+.map3d{margin:0}.map3d svg{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 18px rgba(20,60,90,.18))}
+.marks{list-style:none;counter-reset:m;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:6px 10px}
+.marks li{counter-increment:m;display:grid;grid-template-columns:28px 1fr;column-gap:8px;align-items:center;font-size:14px;color:var(--mute);line-height:1.25}.marks li b,.marks li span{grid-column:2}
+.marks li::before{content:counter(m);grid-row:1/3;grid-column:1;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font-weight:900;font-size:14px;display:grid;place-items:center}
+.marks b{color:var(--ink);font-size:15px}
+.map3d figcaption{margin-top:8px;font-weight:800;color:var(--hd);font-size:15px;text-align:center}
+.eye{transform-origin:100px 118px;animation:spin 80s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.bus{animation:drive 22s linear infinite}@keyframes drive{from{transform:translate(-50px,197px)}to{transform:translate(420px,197px)}}
+.boat{animation:sail 30s linear infinite}@keyframes sail{from{transform:translate(400px,186px)}to{transform:translate(-40px,186px)}}
+.cloud{animation:bob 6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.bus{transform:translate(60px,197px)}.boat{transform:translate(250px,186px)}}
+html.calm .bus{transform:translate(60px,197px)}html.calm .boat{transform:translate(250px,186px)}
 .hero h1{font-size:clamp(30px,6.4vw,46px);color:var(--hd)}
 .hero p{margin:8px 0 14px;font-size:1.08em}
 .hero .deco{width:100%;height:auto;max-height:210px}
@@ -139,19 +153,72 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
       <p>Tap a picture or tell me what's going on, in any language. No forms. No wrong answers.</p>
       <a class="btn" href="#chat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Talk to me</a>
     </div>
-    <svg class="deco" viewBox="0 0 320 220" role="img" aria-label="A smiling little house with a heart by the river">
-      <circle cx="262" cy="48" r="28" fill="#ffbf47"/><circle cx="262" cy="48" r="40" fill="#ffbf47" opacity=".25"/>
-      <g fill="#fff" opacity=".9"><ellipse cx="70" cy="44" rx="32" ry="13"/><ellipse cx="92" cy="36" rx="20" ry="13"/></g>
-      <path d="M0 160 Q80 136 160 156 T320 150 V220 H0Z" fill="#9fd8b8"/>
-      <g class="bob"><ellipse cx="160" cy="166" rx="74" ry="7" fill="#000" opacity=".1"/>
-      <rect x="104" y="92" width="112" height="74" rx="12" fill="#fff8f2" stroke="#165c57" stroke-width="4"/>
-      <path d="M94 98 L160 46 L226 98" fill="#f27b5f" stroke="#165c57" stroke-width="4" stroke-linejoin="round"/>
-      <rect x="144" y="122" width="32" height="44" rx="10" fill="#1f7a74"/>
-      <circle cx="126" cy="120" r="4" fill="#165c57"/><circle cx="194" cy="120" r="4" fill="#165c57"/>
-      <path d="M116 134 q10 7 20 0M184 134 q10 7 20 0" fill="none" stroke="#165c57" stroke-width="3" stroke-linecap="round"/>
-      <path d="M160 86 c-6-9-20-4-14 7 l14 12 14-12 c6-11-8-16-14-7z" fill="#ff6b6b"/></g>
-      <path class="wv" d="M-20 200 q15-10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="#5bb4c9" stroke-width="5" stroke-linecap="round"/>
+    <figure class="map3d">
+    <svg viewBox="0 0 400 250" role="img" aria-labelledby="mapT">
+      <title id="mapT">A 3D picture of London: Big Ben, the London Eye, St Paul's Cathedral, the Shard, the Gherkin and Tower Bridge beside the River Thames, with a red bus</title>
+      <defs><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdeeff"/><stop offset="1" stop-color="#fff1dc"/></linearGradient>
+      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d6f1ff"/><stop offset="1" stop-color="#8fcdf0"/></linearGradient></defs>
+      <rect width="400" height="250" rx="24" fill="url(#skyG)"/>
+      <circle cx="352" cy="42" r="20" fill="#ffc93c"/><circle cx="352" cy="42" r="30" fill="#ffc93c" opacity=".25"/>
+      <g fill="#fff" class="cloud"><ellipse cx="150" cy="40" rx="26" ry="10"/><ellipse cx="168" cy="33" rx="16" ry="10"/><ellipse cx="290" cy="62" rx="20" ry="8"/></g>
+      <!-- ground slab -->
+      <polygon points="8,198 372,198 392,182 28,182" fill="#a8e6c1"/>
+      <polygon points="8,198 372,198 372,222 8,222" fill="#6cc195"/>
+      <polygon points="372,198 392,182 392,206 372,222" fill="#4fa57a"/>
+      <polygon points="24,185 389,185 382,191 17,191" fill="#4dabf7"/>
+      <path class="wv2" d="M20 188h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+      <polygon points="16,192 381,192 375,197 10,197" fill="#c9d3dc"/>
+      <!-- 1 Big Ben -->
+      <polygon points="44,84 52,79 52,179 44,184" fill="#c49a4f"/>
+      <rect x="30" y="84" width="14" height="100" fill="#ecc781"/>
+      <g stroke="#c49a4f" stroke-width="1"><line x1="33" y1="112" x2="33" y2="180"/><line x1="37" y1="112" x2="37" y2="180"/><line x1="41" y1="112" x2="41" y2="180"/></g>
+      <polygon points="46,86 54,81 54,101 46,106" fill="#c49a4f"/><rect x="28" y="86" width="18" height="20" fill="#f2d391"/>
+      <circle cx="37" cy="96" r="6.5" fill="#fff" stroke="#8a6a2c" stroke-width="1.5"/><path d="M37 96V91.5M37 96l3 2" stroke="#2f4858" stroke-width="1.4" stroke-linecap="round"/>
+      <polygon points="28,86 37,58 46,86" fill="#3b5b75"/><polygon points="46,86 37,58 54,81" fill="#2a4459"/><line x1="37" y1="58" x2="37" y2="50" stroke="#e0a400" stroke-width="2"/>
+      <!-- 2 London Eye -->
+      <path d="M100 118 84 184M100 118 116 184" stroke="#8aa0b4" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="104" cy="115" r="48" fill="none" stroke="#b8c7d6" stroke-width="2.5"/>
+      <g class="eye"><circle cx="100" cy="118" r="48" fill="none" stroke="#f8fbff" stroke-width="3.5"/><circle cx="100" cy="118" r="42" fill="none" stroke="#e3ecf5" stroke-width="1.2"/>
+      <g stroke="#e3ecf5" stroke-width="1"><line x1="100" y1="118" x2="148.0" y2="118.0"/><line x1="100" y1="118" x2="141.6" y2="142.0"/><line x1="100" y1="118" x2="124.0" y2="159.6"/><line x1="100" y1="118" x2="100.0" y2="166.0"/><line x1="100" y1="118" x2="76.0" y2="159.6"/><line x1="100" y1="118" x2="58.4" y2="142.0"/><line x1="100" y1="118" x2="52.0" y2="118.0"/><line x1="100" y1="118" x2="58.4" y2="94.0"/><line x1="100" y1="118" x2="76.0" y2="76.4"/><line x1="100" y1="118" x2="100.0" y2="70.0"/><line x1="100" y1="118" x2="124.0" y2="76.4"/><line x1="100" y1="118" x2="141.6" y2="94.0"/></g><circle cx="148.0" cy="118.0" r="3.6" fill="#ff6b6b" stroke="#fff" stroke-width="1"/><circle cx="144.3" cy="136.4" r="3.6" fill="#ffc93c" stroke="#fff" stroke-width="1"/><circle cx="133.9" cy="151.9" r="3.6" fill="#4dabf7" stroke="#fff" stroke-width="1"/><circle cx="118.4" cy="162.3" r="3.6" fill="#69db7c" stroke="#fff" stroke-width="1"/><circle cx="100.0" cy="166.0" r="3.6" fill="#ff6b6b" stroke="#fff" stroke-width="1"/><circle cx="81.6" cy="162.3" r="3.6" fill="#ffc93c" stroke="#fff" stroke-width="1"/><circle cx="66.1" cy="151.9" r="3.6" fill="#4dabf7" stroke="#fff" stroke-width="1"/><circle cx="55.7" cy="136.4" r="3.6" fill="#69db7c" stroke="#fff" stroke-width="1"/><circle cx="52.0" cy="118.0" r="3.6" fill="#ff6b6b" stroke="#fff" stroke-width="1"/><circle cx="55.7" cy="99.6" r="3.6" fill="#ffc93c" stroke="#fff" stroke-width="1"/><circle cx="66.1" cy="84.1" r="3.6" fill="#4dabf7" stroke="#fff" stroke-width="1"/><circle cx="81.6" cy="73.7" r="3.6" fill="#69db7c" stroke="#fff" stroke-width="1"/><circle cx="100.0" cy="70.0" r="3.6" fill="#ff6b6b" stroke="#fff" stroke-width="1"/><circle cx="118.4" cy="73.7" r="3.6" fill="#ffc93c" stroke="#fff" stroke-width="1"/><circle cx="133.9" cy="84.1" r="3.6" fill="#4dabf7" stroke="#fff" stroke-width="1"/><circle cx="144.3" cy="99.6" r="3.6" fill="#69db7c" stroke="#fff" stroke-width="1"/></g>
+      <circle cx="100" cy="118" r="5" fill="#8aa0b4"/>
+      <!-- 3 St Paul's -->
+      <polygon points="200,152 208,147 208,179 200,184" fill="#d6c9ad"/><rect x="148" y="152" width="52" height="32" fill="#f6eedd"/>
+      <g fill="#d6c9ad"><rect x="153" y="160" width="4" height="20"/><rect x="161" y="160" width="4" height="20"/><rect x="183" y="160" width="4" height="20"/><rect x="191" y="160" width="4" height="20"/></g>
+      <rect x="168" y="164" width="12" height="20" rx="6" fill="#c9b994"/>
+      <rect x="160" y="136" width="28" height="16" fill="#efe5cf"/><polygon points="188,136 194,132 194,148 188,152" fill="#d6c9ad"/>
+      <path d="M156 136 Q174 94 192 136Z" fill="#9fb9c8"/><path d="M174 99 Q190 112 192 136 L184 136 Q182 114 174 99Z" fill="#7e9cae"/><ellipse cx="166" cy="120" rx="3" ry="7" fill="#fff" opacity=".5"/>
+      <rect x="171.5" y="92" width="5" height="10" fill="#efe5cf"/><circle cx="174" cy="89" r="2.5" fill="#e0a400"/>
+      <!-- 4 The Shard -->
+      <polygon points="240,184 229,38 252,179" fill="#6fb2d6"/><polygon points="214,184 229,38 240,184" fill="url(#glass)"/>
+      <g stroke="#fff" stroke-width=".8" opacity=".7"><line x1="219" y1="150" x2="238" y2="150"/><line x1="222" y1="120" x2="236" y2="120"/><line x1="224" y1="90" x2="234" y2="90"/><line x1="227" y1="62" x2="231" y2="62"/></g>
+      <!-- 5 The Gherkin -->
+      <path d="M262 184C258 142 266 112 276 100C286 112 294 142 290 184Z" fill="#4fb08f"/>
+      <path d="M276 100C286 112 294 142 290 184H280C283 150 282 122 276 100Z" fill="#2f8a6c"/>
+      <g stroke="#bff0dc" stroke-width="1.1" opacity=".8" fill="none"><path d="M264 170 288 150M262 152 288 128M264 134 284 112M270 116 280 106"/></g>
+      <!-- 6 Tower Bridge -->
+      <rect x="296" y="160" width="92" height="6" fill="#339af0"/><rect x="328" y="126" width="24" height="7" fill="#339af0"/>
+      <g><polygon points="326,118 332,114 332,180 326,184" fill="#b8a27e"/><rect x="308" y="118" width="18" height="66" fill="#e2d0ae"/>
+      <path d="M312 184v-16a5 5 0 0 1 10 0v16" fill="#4dabf7"/><rect x="313" y="130" width="8" height="10" rx="4" fill="#8a7650"/>
+      <polygon points="306,118 317,100 328,118" fill="#3b5b75"/><polygon points="328,118 317,100 334,114" fill="#2a4459"/></g>
+      <g><polygon points="370,118 376,114 376,180 370,184" fill="#b8a27e"/><rect x="352" y="118" width="18" height="66" fill="#e2d0ae"/>
+      <path d="M356 184v-16a5 5 0 0 1 10 0v16" fill="#4dabf7"/><rect x="357" y="130" width="8" height="10" rx="4" fill="#8a7650"/>
+      <polygon points="350,118 361,100 372,118" fill="#3b5b75"/><polygon points="372,118 361,100 378,114" fill="#2a4459"/></g>
+      <path d="M296 166Q300 140 308 128M372 128Q382 140 388 166" stroke="#8aa0b4" stroke-width="2" fill="none"/>
+      <!-- boat and bus -->
+      <g class="boat"><path d="M0 0h22l-4 5H4z" fill="#fff" stroke="#1864ab" stroke-width="1"/><rect x="6" y="-5" width="10" height="5" rx="1" fill="#ff6b6b"/></g>
+      <g class="bus"><rect x="0" y="-17" width="38" height="17" rx="3" fill="#e03131"/><rect x="2" y="-15" width="34" height="5" rx="1" fill="#d0ebff"/><rect x="2" y="-8" width="26" height="4" rx="1" fill="#d0ebff"/><rect x="30" y="-8" width="6" height="6" fill="#ffe8a3"/><circle cx="8" cy="0" r="3" fill="#212529"/><circle cx="30" cy="0" r="3" fill="#212529"/></g>
+      <g class="pin"><circle cx="37" cy="38" r="11" fill="#fff" stroke="#d9480f" stroke-width="3"/><text x="37" y="42.5" text-anchor="middle" font-size="13" font-weight="900" fill="#d9480f" font-family="Nunito,system-ui,sans-serif">1</text></g><g class="pin"><circle cx="100" cy="56" r="11" fill="#fff" stroke="#1864ab" stroke-width="3"/><text x="100" y="60.5" text-anchor="middle" font-size="13" font-weight="900" fill="#1864ab" font-family="Nunito,system-ui,sans-serif">2</text></g><g class="pin"><circle cx="174" cy="68" r="11" fill="#fff" stroke="#6741d9" stroke-width="3"/><text x="174" y="72.5" text-anchor="middle" font-size="13" font-weight="900" fill="#6741d9" font-family="Nunito,system-ui,sans-serif">3</text></g><g class="pin"><circle cx="229" cy="22" r="11" fill="#fff" stroke="#0f766e" stroke-width="3"/><text x="229" y="26.5" text-anchor="middle" font-size="13" font-weight="900" fill="#0f766e" font-family="Nunito,system-ui,sans-serif">4</text></g><g class="pin"><circle cx="276" cy="86" r="11" fill="#fff" stroke="#2b8a3e" stroke-width="3"/><text x="276" y="90.5" text-anchor="middle" font-size="13" font-weight="900" fill="#2b8a3e" font-family="Nunito,system-ui,sans-serif">5</text></g><g class="pin"><circle cx="340" cy="92" r="11" fill="#fff" stroke="#c2255c" stroke-width="3"/><text x="340" y="96.5" text-anchor="middle" font-size="13" font-weight="900" fill="#c2255c" font-family="Nunito,system-ui,sans-serif">6</text></g>
     </svg>
+    <ol class="marks">
+      <li style="--c:#d9480f"><b>Big Ben</b><span>Westminster</span></li>
+      <li style="--c:#1864ab"><b>London Eye</b><span>South Bank</span></li>
+      <li style="--c:#6741d9"><b>St Paul's</b><span>The City</span></li>
+      <li style="--c:#0f766e"><b>The Shard</b><span>London Bridge</span></li>
+      <li style="--c:#2b8a3e"><b>The Gherkin</b><span>The City</span></li>
+      <li style="--c:#c2255c"><b>Tower Bridge</b><span>Tower Hill</span></li>
+    </ol>
+    <figcaption>Help is near you, in all 33 London areas.</figcaption>
+    </figure>
   </div>
   <ol class="steps" aria-label="How it works"><li style="--c:#d9480f">Tell me<small>tap or type</small></li><li style="--c:#0f766e">See help<small>picked for you</small></li><li style="--c:#6741d9">Make a plan<small>save and tick off</small></li></ol>
   <h2 class="sech" id="toolsH">Things that can help right now</h2>
