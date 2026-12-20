@@ -9,8 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 /* Calm riverside picture book. One thing at a time. Big pictures, few words. */
-/* Two colours only. Navy blue = calm, trust and safety (help you can rely on). Sunshine yellow = hope and action (your next step). Everything else is neutral. */
-:root{color-scheme:light dark;--navy:light-dark(#1e2f67,#c9d4ff);--bg:light-dark(#fffcf2,#101835);--panel:light-dark(#ffffff,#16224a);--ink:light-dark(#131e43,#fff7df);--mute:light-dark(#4a5578,#b9c3e6);--teal:#1e2f67;--hd:light-dark(#1e2f67,#99abe6);--lk:light-dark(#283f8a,#b2c0ec);--soft:light-dark(#e4eafd,#1c2d62);--sky:light-dark(#fff0c4,#1a295b);--peach:light-dark(#fff6dc,#16234d);--sun:#ffce3c;--line:light-dark(#dbe3fb,#24387b);--red:light-dark(#2a47a7,#ffe8a3)}
+/* Two colours only. Blue = calm, trust and safety (help you can rely on). Sunshine yellow = hope and action (your next step). Everything else is neutral. */
+:root{color-scheme:light dark;--navy:light-dark(#2f55d4,#c9d4ff);--bg:light-dark(#fffcf2,#101835);--panel:light-dark(#ffffff,#16224a);--ink:light-dark(#131e43,#fff7df);--mute:light-dark(#4a5578,#b9c3e6);--teal:#2f55d4;--hd:light-dark(#2f55d4,#99abe6);--lk:light-dark(#283f8a,#b2c0ec);--soft:light-dark(#e4eafd,#1c2d62);--sky:light-dark(#fff0c4,#1a295b);--peach:light-dark(#fff6dc,#16234d);--sun:#ffce3c;--line:light-dark(#dbe3fb,#24387b);--red:light-dark(#2a47a7,#ffe8a3)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);background-image:radial-gradient(70vw 50vh at 100% 0,light-dark(#fff4d4,#182552),transparent);background-repeat:no-repeat;color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;padding-bottom:86px}
@@ -21,7 +21,7 @@ h1[tabindex]:focus{outline:none}
 .wrap{max-width:860px;margin-inline:auto;padding-inline:max(4vw,14px)}
 .btn{border:0;border-radius:16px;min-height:46px;padding:0 18px;font-weight:700;cursor:pointer;background:var(--sun);color:#0d142d;box-shadow:0 3px 0 #e0a800;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 .btn.alt{background:var(--soft);color:var(--ink);box-shadow:none}.btn.sm{min-height:40px;font-size:15px;padding:0 12px}
-.btn[aria-pressed=true]{background:#1e2f67;color:#fff;box-shadow:none}.btn.rec{background:var(--red)}
+.btn[aria-pressed=true]{background:#2f55d4;color:#fff;box-shadow:none}.btn.rec{background:var(--red)}
 .ic{width:1em;height:1em;flex:none}
 /* comfort modes */
 html.big body{font-size:20px}
@@ -47,13 +47,13 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 .status{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--sun)}
 .bar2{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
-.boro{flex:1 1 100%;display:flex;flex-direction:column;gap:4px;background:color-mix(in srgb,var(--panel) 85%,transparent);border:2px solid #1e2f67;border-radius:18px;padding:10px 12px}
+.boro{flex:1 1 100%;display:flex;flex-direction:column;gap:4px;background:color-mix(in srgb,var(--panel) 85%,transparent);border:2px solid #2f55d4;border-radius:18px;padding:10px 12px}
 .boro label{display:flex;align-items:center;gap:6px;font-weight:900;font-size:18px;color:var(--hd)}.boro label svg{width:22px;height:22px;color:#2e4fba}
 .boro select{border:2px solid var(--line);border-radius:14px;padding:10px 12px;min-height:54px;background:var(--panel);color:var(--ink);font-size:19px;font-weight:700;width:100%}
 </style>
 <header class="top"><div class="wrap">
   <div class="bar1">
-    <a class="logo" href="#home" aria-label="London Help Finder home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1e2f67"/><path d="M16 33V16h8v17M14.5 16h11M16 16l4-9 4 9M12 33h16" fill="none" stroke="#ffce3c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="20" cy="21" r="2.6" fill="none" stroke="#ffce3c" stroke-width="2"/></svg>London Help Finder</a>
+    <a class="logo" href="#home" aria-label="London Help Finder home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#2f55d4"/><path d="M16 33V16h8v17M14.5 16h11M16 16l4-9 4 9M12 33h16" fill="none" stroke="#ffce3c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="20" cy="21" r="2.6" fill="none" stroke="#ffce3c" stroke-width="2"/></svg>London Help Finder</a>
   </div>
   <div class="bar2">
     <div class="boro"><label for="boroSel"><span data-icon="pin"></span>My borough</label>
@@ -115,7 +115,7 @@ html.calm .bus{transform:translate(60px,197px)}html.calm .boat{transform:transla
 .hero .deco{width:100%;height:auto;max-height:210px}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 6px;padding:0;list-style:none;counter-reset:s}
 .steps li{position:relative;text-align:center;font-weight:700;font-size:15px}
-.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:46px;height:46px;margin:0 auto 6px;border-radius:50%;background:var(--c,#1e2f67);color:#fff;font:900 20px "Plus Jakarta Sans",sans-serif;position:relative;z-index:1}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:46px;height:46px;margin:0 auto 6px;border-radius:50%;background:var(--c,#2f55d4);color:#fff;font:900 20px "Plus Jakarta Sans",sans-serif;position:relative;z-index:1}
 .steps li:not(:last-child)::after{content:"";position:absolute;top:23px;left:calc(50% + 26px);right:calc(-50% + 26px);height:4px;border-radius:4px;background:var(--line)}
 .steps small{display:block;font-weight:400;color:var(--mute);font-size:13px}
 .sech{font-size:22px;margin:24px 0 10px}
@@ -136,11 +136,11 @@ html.calm .bus{transform:translate(60px,197px)}html.calm .boat{transform:transla
 .tool b{font-size:17px;line-height:1.2;margin-top:6px}.tool small{font-size:14px;color:var(--mute)}
 .tool .tic{width:44px;height:44px;border-radius:14px;background:var(--panel);color:var(--navy);display:grid;place-items:center}.tool .tic svg{width:26px;height:26px}
 .tool .aa2{font-weight:900;font-size:20px;color:var(--navy)}
-.tool[aria-pressed=true]{border-color:#1e2f67;box-shadow:0 0 0 3px #1e2f67 inset}
-.tool[aria-pressed=true]::after{content:"On";position:absolute;top:10px;right:10px;background:#1e2f67;color:#fff;border-radius:99px;padding:1px 9px;font-size:13px;font-weight:800}
+.tool[aria-pressed=true]{border-color:#2f55d4;box-shadow:0 0 0 3px #2f55d4 inset}
+.tool[aria-pressed=true]::after{content:"On";position:absolute;top:10px;right:10px;background:#2f55d4;color:#fff;border-radius:99px;padding:1px 9px;font-size:13px;font-weight:800}
 .tbreath{position:relative}.tbreath::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--navy);animation:pulse 4s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(.6);opacity:.7}50%{transform:scale(1.15);opacity:1}}
-.fab{position:fixed;right:14px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:35;display:inline-flex;align-items:center;gap:10px;background:#1e2f67;color:#fff;border:0;border-radius:99px;padding:10px 18px 10px 12px;min-height:52px;font:800 16px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 24px -8px rgba(15,118,110,.7)}
+.fab{position:fixed;right:14px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:35;display:inline-flex;align-items:center;gap:10px;background:#2f55d4;color:#fff;border:0;border-radius:99px;padding:10px 18px 10px 12px;min-height:52px;font:800 16px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 24px -8px rgba(15,118,110,.7)}
 .fab .fd{width:26px;height:26px;border-radius:50%;background:#bbc9f9;animation:pulse 4s ease-in-out infinite}
 .fab[hidden]{display:none}
 .calmbox{margin-top:22px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--soft);border-radius:20px;padding:14px 16px}
@@ -209,24 +209,20 @@ html.calm .bus{transform:translate(60px,197px)}html.calm .boat{transform:transla
       <!-- boat and bus -->
       <g class="boat"><path d="M0 0h22l-4 5H4z" fill="#fff" stroke="#27429c" stroke-width="1"/><rect x="6" y="-5" width="10" height="5" rx="1" fill="#ffda6b"/></g>
       <g class="bus"><rect x="0" y="-17" width="38" height="17" rx="3" fill="#4163d0"/><rect x="2" y="-15" width="34" height="5" rx="1" fill="#d4ddfb"/><rect x="2" y="-8" width="26" height="4" rx="1" fill="#d4ddfb"/><rect x="30" y="-8" width="6" height="6" fill="#ffe8a3"/><circle cx="8" cy="0" r="3" fill="#212529"/><circle cx="30" cy="0" r="3" fill="#212529"/></g>
-      <g class="pin"><circle cx="37" cy="38" r="11" fill="#1e2f67" stroke="#ffce3c" stroke-width="2.5"/><text x="37" y="42.5" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Plus Jakarta Sans,system-ui,sans-serif">1</text></g><g class="pin"><circle cx="100" cy="56" r="11" fill="#1e2f67" stroke="#ffce3c" stroke-width="2.5"/><text x="100" y="60.5" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Plus Jakarta Sans,system-ui,sans-serif">2</text></g><g class="pin"><circle cx="174" cy="68" r="11" fill="#1e2f67" stroke="#ffce3c" stroke-width="2.5"/><text x="174" y="72.5" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Plus Jakarta Sans,system-ui,sans-serif">3</text></g><g class="pin"><circle cx="229" cy="22" r="11" fill="#1e2f67" stroke="#ffce3c" stroke-width="2.5"/><text x="229" y="26.5" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Plus Jakarta Sans,system-ui,sans-serif">4</text></g><g class="pin"><circle cx="276" cy="86" r="11" fill="#1e2f67" stroke="#ffce3c" stroke-width="2.5"/><text x="276" y="90.5" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Plus Jakarta Sans,system-ui,sans-serif">5</text></g><g class="pin"><circle cx="340" cy="92" r="11" fill="#1e2f67" stroke="#ffce3c" stroke-width="2.5"/><text x="340" y="96.5" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Plus Jakarta Sans,system-ui,sans-serif">6</text></g>
+      <g class="pin"><circle cx="37" cy="38" r="11" fill="#2f55d4" stroke="#ffce3c" stroke-width="2.5"/><text x="37" y="42.5" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Plus Jakarta Sans,system-ui,sans-serif">1</text></g><g class="pin"><circle cx="100" cy="56" r="11" fill="#2f55d4" stroke="#ffce3c" stroke-width="2.5"/><text x="100" y="60.5" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Plus Jakarta Sans,system-ui,sans-serif">2</text></g><g class="pin"><circle cx="174" cy="68" r="11" fill="#2f55d4" stroke="#ffce3c" stroke-width="2.5"/><text x="174" y="72.5" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Plus Jakarta Sans,system-ui,sans-serif">3</text></g><g class="pin"><circle cx="229" cy="22" r="11" fill="#2f55d4" stroke="#ffce3c" stroke-width="2.5"/><text x="229" y="26.5" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Plus Jakarta Sans,system-ui,sans-serif">4</text></g><g class="pin"><circle cx="276" cy="86" r="11" fill="#2f55d4" stroke="#ffce3c" stroke-width="2.5"/><text x="276" y="90.5" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Plus Jakarta Sans,system-ui,sans-serif">5</text></g><g class="pin"><circle cx="340" cy="92" r="11" fill="#2f55d4" stroke="#ffce3c" stroke-width="2.5"/><text x="340" y="96.5" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Plus Jakarta Sans,system-ui,sans-serif">6</text></g>
     </svg>
     <ol class="marks">
-      <li style="--c:#1e2f67"><b>Big Ben</b><span>Westminster</span></li>
-      <li style="--c:#1e2f67"><b>London Eye</b><span>South Bank</span></li>
-      <li style="--c:#1e2f67"><b>St Paul's</b><span>The City</span></li>
-      <li style="--c:#1e2f67"><b>The Shard</b><span>London Bridge</span></li>
-      <li style="--c:#1e2f67"><b>The Gherkin</b><span>The City</span></li>
-      <li style="--c:#1e2f67"><b>Tower Bridge</b><span>Tower Hill</span></li>
+      <li style="--c:#2f55d4"><b>Big Ben</b><span>Westminster</span></li>
+      <li style="--c:#2f55d4"><b>London Eye</b><span>South Bank</span></li>
+      <li style="--c:#2f55d4"><b>St Paul's</b><span>The City</span></li>
+      <li style="--c:#2f55d4"><b>The Shard</b><span>London Bridge</span></li>
+      <li style="--c:#2f55d4"><b>The Gherkin</b><span>The City</span></li>
+      <li style="--c:#2f55d4"><b>Tower Bridge</b><span>Tower Hill</span></li>
     </ol>
     <figcaption>Help is near you, in all 33 London areas.</figcaption>
     </figure>
   </div>
-  <div class="ckey" aria-label="What our two colours mean">
-    <p><span class="sw" style="background:#1e2f67"></span><span><b>Blue means calm and safe.</b> Like the Thames at night: steady information you can trust.</span></p>
-    <p><span class="sw" style="background:#ffce3c"></span><span><b>Yellow means hope and action.</b> It marks your next step: talk, call or get help.</span></p>
-  </div>
-  <ol class="steps" aria-label="How it works"><li style="--c:#1e2f67">Tell me<small>tap or type</small></li><li style="--c:#1e2f67">See help<small>picked for you</small></li><li style="--c:#1e2f67">Make a plan<small>save and tick off</small></li></ol>
+  <ol class="steps" aria-label="How it works"><li style="--c:#2f55d4">Tell me<small>tap or type</small></li><li style="--c:#2f55d4">See help<small>picked for you</small></li><li style="--c:#2f55d4">Make a plan<small>save and tick off</small></li></ol>
   <h2 class="sech" id="toolsH">Things that can help right now</h2>
   <div class="qtools" role="group" aria-labelledby="toolsH">
     <button type="button" class="tool" data-tool="breathe" style="--t:light-dark(#e2e9ff,#1c2d62)"><span class="tic tbreath" aria-hidden="true"></span><b>Breathe with me</b><small>1 minute, calms you down</small></button>
@@ -252,7 +248,7 @@ html.calm .bus{transform:translate(60px,197px)}html.calm .boat{transform:transla
 .log{padding:16px;display:flex;flex-direction:column;gap:14px;min-height:220px;max-height:64vh;overflow-y:auto}
 .msg{max-width:88%;padding:12px 16px;border-radius:22px;white-space:pre-wrap}
 .bot{background:light-dark(#fff5d6,#1d2d63);border-bottom-left-radius:6px;align-self:flex-start}
-.me{background:linear-gradient(135deg,#1e2f67,#27429c);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.me{background:linear-gradient(135deg,#2f55d4,#27429c);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
 .urgent{background:var(--peach);border:2px solid var(--red)}
 .think{display:flex;gap:6px;padding:16px 18px}.think i{width:9px;height:9px;border-radius:50%;background:var(--teal);animation:dt 1.2s infinite}
 .think i:nth-child(2){animation-delay:.2s}.think i:nth-child(3){animation-delay:.4s}@keyframes dt{0%,80%,100%{opacity:.25}40%{opacity:1}}
@@ -532,13 +528,13 @@ html.calm .bus{transform:translate(60px,197px)}html.calm .boat{transform:transla
 .breathe.on{display:grid}.bbox{text-align:center;display:grid;justify-items:center;gap:18px}
 .bstep{margin:0;font-weight:800;color:var(--mute);font-size:17px}
 .ballwrap{position:relative;width:260px;height:260px;display:grid;place-items:center}
-.ring{position:absolute;inset:0;border-radius:50%;border:4px dashed color-mix(in srgb,#1e2f67 45%,transparent)}
-.ball{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d9e1fc,#1e2f67);transform:scale(.75);transition:transform 4s ease-in-out;display:grid;place-items:center;box-shadow:0 0 0 14px color-mix(in srgb,#1e2f67 18%,transparent)}
+.ring{position:absolute;inset:0;border-radius:50%;border:4px dashed color-mix(in srgb,#2f55d4 45%,transparent)}
+.ball{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d9e1fc,#2f55d4);transform:scale(.75);transition:transform 4s ease-in-out;display:grid;place-items:center;box-shadow:0 0 0 14px color-mix(in srgb,#2f55d4 18%,transparent)}
 .ball span{font:900 44px "Plus Jakarta Sans",sans-serif;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.25)}
 .ball.in span{transform:scale(.6)}.ball span{transition:transform 4s ease-in-out;display:block}
 .ball.out{transition-duration:6s}
 .bhint{margin:0;max-width:22em;font-size:18px}
-.bdots{display:flex;gap:10px}.bdots i{width:16px;height:16px;border-radius:50%;background:color-mix(in srgb,#1e2f67 22%,transparent)}.bdots i.done{background:#1e2f67}
+.bdots{display:flex;gap:10px}.bdots i{width:16px;height:16px;border-radius:50%;background:color-mix(in srgb,#2f55d4 22%,transparent)}.bdots i.done{background:#2f55d4}
 .brow [hidden]{display:none}.brow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.ball.in{transform:scale(1.5)}
 .bword{font:900 clamp(34px,9vw,52px) "Plus Jakarta Sans",sans-serif;color:var(--hd)}
 @keyframes bob{50%{transform:translateY(-5px)}}.bob{animation:bob 4s ease-in-out infinite}
