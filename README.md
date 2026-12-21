@@ -120,6 +120,21 @@ The app shows **one thing at a time**: a picture-led home screen, then one focus
 - **Read aloud** speaks page titles, replies and scripts.
 - **Large touch targets** (44px+), visible focus, keyboard and screen reader labels, no timers, and a one-minute breathing exercise offered with wellbeing and health answers.
 
+## Tested on iPhone and Android
+
+Checked in light and dark mode, at normal and large text sizes, on every page:
+
+| Phone size | Examples | Result |
+|---|---|---|
+| 360px | Samsung Galaxy S and A series | Header, 999 button, toolbar and chat box all fit; no sideways scrolling |
+| 375px and 393px | iPhone SE, mini and standard | Same |
+| 384px and 412px | Mid-size Android, Google Pixel | Same |
+
+- The chat window measures the screen, so the message box always sits above the bottom tabs.
+- With large phone text, the toolbar moves onto a second line instead of being cut off, and "Call 999" never breaks.
+- Dark mode works on older phones too: browsers that don't support the CSS `light-dark()` colour feature (older Samsung Internet and Android WebView, iOS before 17.5) get a small script that picks the right light or dark colours, and switches if the phone changes mode.
+- The page tells Android browsers it has its own dark mode, so Samsung Internet doesn't darken it a second time, and it colours the browser bar to match.
+
 ## Safety by design
 
 - **Quick exit** on every screen, plus Esc twice: clears the page, opens BBC Weather and replaces this page with a search page. It can't remove the site from browser history, so the About page suggests a private window.

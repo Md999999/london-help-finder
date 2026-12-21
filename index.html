@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#172336">
 <title>London Help Finder</title>
 <meta name="claude:search" content="A calm, picture-led London help finder. People tap a picture or type their situation and get matched to free support for money, food, housing, health, safety, disability and mental health. It has a saved help plan, phone scripts, a money checker, a route map for young people to learn a trade or skill, a picture guide to how government, councils, charities and companies help, and Easy Read, calm and dyslexia-friendly modes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,7 +13,7 @@
 <style>
 /* Calm riverside picture book. One thing at a time. Big pictures, few words. */
 /* Palette. London blue #2563A6: buttons and headings. London red #D62839: urgent help and landmark accents. Sunshine yellow #FFD05A: hope and seasonal highlights. Sky blue #E5F2FC: hero and icon backgrounds. Warm ivory #FAF7F0: page. White: cards and search. */
-:root{color-scheme:light dark;--blue:light-dark(#2563A6,#9cc4ef);--navy:light-dark(#2563A6,#9cc4ef);--bg:light-dark(#FAF7F0,#0f1826);--panel:light-dark(#FFFFFF,#172336);--ink:light-dark(#1b2536,#f2efe8);--mute:light-dark(#556070,#b3bdcb);--teal:light-dark(#2563A6,#9cc4ef);--hd:light-dark(#2563A6,#cfe3f7);--lk:light-dark(#1f5a98,#9cc4ef);--soft:light-dark(#E5F2FC,#1b2c45);--sky:light-dark(#E5F2FC,#14233a);--peach:light-dark(#fdeef0,#3a1a22);--sun:#FFD05A;--line:light-dark(#e6e1d6,#2a3a55);--red:light-dark(#D62839,#ff8a96)}
+:root{color-scheme:light dark;--blue:light-dark(#2563A6,#9cc4ef);--navy:light-dark(#2563A6,#9cc4ef);--bg:light-dark(#FAF7F0,#0f1826);--panel:light-dark(#FFFFFF,#172336);--ink:light-dark(#1b2536,#f2efe8);--mute:light-dark(#556070,#b3bdcb);--teal:light-dark(#2563A6,#9cc4ef);--hd:light-dark(#2563A6,#cfe3f7);--lk:light-dark(#1f5a98,#9cc4ef);--soft:light-dark(#E5F2FC,#1b2c45);--sky:light-dark(#E5F2FC,#14233a);--peach:light-dark(#fdeef0,#3a1a22);--sun:#FFD05A;--line:light-dark(#e6e1d6,#2a3a55);--red:light-dark(#D62839,#ff8a96);--redsoft:light-dark(#fdecee,#3a1a22)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;padding-bottom:86px}
@@ -32,6 +35,23 @@ html.hc{--bg:#fff;--panel:#fff;--ink:#000;--mute:#000;--line:#000;--soft:#fff;--
 html.hc .tint{background:#fff!important;border:2px solid #000!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>
+/* Older browsers don't understand CSS light-dark(). Rewrite those values to the light or dark colour
+   to match the phone's setting, and again if the setting changes. Newer browsers skip this. */
+(function(){var force=/[?&]legacycss/.test(location.search);
+  if(!force&&window.CSS&&CSS.supports&&CSS.supports('color','light-dark(#000, #fff)'))return;
+  var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+  function pick(src,dark){var out='',i=0,key='light-dark(';
+    while(true){var j=src.indexOf(key,i);if(j<0){out+=src.slice(i);break}out+=src.slice(i,j);
+      var k=j+key.length,depth=1,comma=-1;for(;k<src.length&&depth;k++){var ch=src[k];if(ch==='(')depth++;else if(ch===')')depth--;else if(ch===','&&depth===1&&comma<0)comma=k}
+      var a=src.slice(j+key.length,comma).trim(),b=src.slice(comma+1,k-1).trim();out+=dark?b:a;i=k}
+    return out}
+  function apply(){var dark=!!(mq&&mq.matches);
+    [].forEach.call(document.querySelectorAll('style'),function(st){if(st._ld==null)st._ld=st.textContent;if(st._ld.indexOf('light-dark(')>-1)st.textContent=pick(st._ld,dark)});
+    [].forEach.call(document.querySelectorAll('[style*="light-dark("]'),function(e){if(e._ld==null)e._ld=e.getAttribute('style');e.setAttribute('style',pick(e._ld,dark))})}
+  document.addEventListener('DOMContentLoaded',apply);if(mq){if(mq.addEventListener)mq.addEventListener('change',apply);else if(mq.addListener)mq.addListener(apply)}
+})();
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -123,7 +143,7 @@ html.hc .tint{background:#fff!important;border:2px solid #000!important}
 
 .abox{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-top:12px}.abox h2{font-size:19px;margin:0 0 6px}.abox p{margin:0 0 8px}.caps{margin:0;padding-left:1.2em;display:grid;gap:6px}
 .src{margin:10px 0 0;font-size:13px;color:var(--mute)}
-.hero2{background:var(--sky);border-radius:0 0 28px 28px;margin:0 -16px;padding:22px 16px 24px;display:block}
+.hero2{background:var(--sky);border-radius:0 0 28px 28px;margin:0 calc(-1 * max(4vw,14px));padding:22px 16px 24px;display:block}
 @media(min-width:700px){.hero2{border-radius:28px;margin:14px 0 0;padding:30px 36px}}
 .hero2 h1{font-size:clamp(32px,9vw,52px);line-height:1.05;letter-spacing:-.02em;color:var(--hd);margin:0 0 10px}
 .lead{font-size:19px;margin:0 0 12px}
@@ -206,6 +226,10 @@ html.hc .fab{background:#000;border:2px solid #fff}
 .xcard b{display:block;font:900 18px "Plus Jakarta Sans",sans-serif}.xcard span{font-size:14px;color:var(--mute)}
 .xcard:hover{border-color:var(--c)}
 @media(max-width:400px){.a11y .ab{font-size:13.5px;padding:0 3px}.ab svg{margin-right:3px}.lang select{font-size:14px;width:76px;max-width:76px}}
+@media(max-width:400px){#v-chat .back{display:none}#v-chat .vhead{margin-top:10px}#v-chat .vhead .blob{width:44px;height:44px;border-radius:14px}#v-chat h1{font-size:25px}#v-chat .botnote{font-size:14px;margin-bottom:8px}}
+@media(max-width:370px){.logo{font-size:17px}.logo svg{width:34px;height:34px}
+  .d999{flex-basis:170px;font-size:15.5px;padding:0 10px;gap:6px}.d999 b{font-size:17px}.durg{padding:0 10px;font-size:14px}
+  .a11y .ab:not(.more) svg{display:none}.a11y .ab{padding:0 5px}}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .lang{flex:none;display:flex;align-items:center;gap:4px;color:var(--blue)}.lang svg{width:22px;height:22px}.lang select{border:0;background:transparent;color:var(--blue);font:700 15px "Atkinson Hyperlegible",sans-serif;min-height:40px;max-width:80px;padding:0;cursor:pointer}
 .ab svg{width:18px;height:18px;margin-right:5px;vertical-align:-3px;color:var(--blue)}.ab[aria-pressed=true] svg{color:#fff}
@@ -819,10 +843,16 @@ function svc(id){return id==='my_council'?councilCard():byId[id]}
 
 /* ---------- routing: one thing at a time ---------- */
 const VIEWS=['home','chat','plan','check','skills','who','access','winter','free','words','give','about','browse','urgent'];
+function sizeLog(){const log=document.getElementById('log'),tools=document.querySelector('#v-chat .tools'),tabs=document.querySelector('.tabs');
+  if(!log||!tools||document.getElementById('v-chat').hidden)return;
+  const top=log.getBoundingClientRect().top+window.scrollY,below=tools.getBoundingClientRect().bottom-log.getBoundingClientRect().bottom;
+  const room=(tabs?tabs.getBoundingClientRect().top:innerHeight)-top-below-10;
+  log.style.height=Math.max(170,Math.min(room,innerHeight*.7))+'px'}
+addEventListener('resize',()=>requestAnimationFrame(sizeLog));
 function show(){let v=(location.hash||'#home').slice(1);if(!VIEWS.includes(v))v='home';{const f=document.getElementById('chatFab');if(f)f.hidden=(v==='chat'||v==='urgent')}if(v==='urgent')drawUrgent();
   document.querySelectorAll('.view').forEach(s=>s.hidden=s.dataset.view!==v);
   document.querySelectorAll('.tabs [data-tab]').forEach(a=>{if(a.dataset.tab===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  window.scrollTo(0,0);const h=document.querySelector(`#v-${v} h1`);if(h){h.tabIndex=-1;h.focus({preventScroll:true});speak(h.textContent)}}
+  window.scrollTo(0,0);if(v==='chat')requestAnimationFrame(sizeLog);const h=document.querySelector(`#v-${v} h1`);if(h){h.tabIndex=-1;h.focus({preventScroll:true});speak(h.textContent)}}
 addEventListener('hashchange',show);
 document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{location.hash='#home'});
 
@@ -1060,7 +1090,7 @@ function supportPlanBox(ids,metas){const box=el('section','splan');box.setAttrib
   const sb=el('button','btn','Save my support plan');sb.type='button';sb.onclick=()=>{ids.forEach(i=>{if(!inPlan(i))togglePlan(i,metas[i])});sb.textContent='Saved. Open My Support Plan';sb.onclick=()=>{location.hash='#plan'}};box.appendChild(sb);
   box.appendChild(el('p','sp-note','Details are checked, not promised. Each provider confirms who can get help.'));log.appendChild(box)}
 async function send(text){text=text.trim();if(!text||busy)return;busy=true;if(location.hash!=='#chat')location.hash='#chat';
-  say('user',text);hist.push({r:'user',t:text});inp.value='';$('chips').hidden=true;
+  say('user',text);hist.push({r:'user',t:text});inp.value='';$('chips').hidden=true;requestAnimationFrame(sizeLog);
   const found=findBorough(text);if(found&&found!==borough){shown.delete('my_council');borough=found;boroSel.value=found;store.set('lhf2-boro',found);$('hloc').value=found;drawWinter();say('bot',`I've set your borough to ${found}, so you'll see ${found} Council's own help too. You can change it on the home page under "Where in London?".`)}
   let res;const think=()=>{const t=el('div','msg bot think');t.setAttribute('aria-label','Finding help');t.innerHTML='<i></i><i></i><i></i>';log.appendChild(t);scroll();return t};
   if(sample){const t=think();try{res=parse((await sample(prompt(),{cache:false})).text)}catch(e){if(e&&e.code==='not_granted'){sample=null;setMode(false)}res=offline(text)}t.remove()}
@@ -1112,7 +1142,7 @@ TILES.forEach(([l,c,ic,lm,t],ti)=>{const mk=()=>{const b=el('button','tile tint'
   const ch=el('button','tint');ch.type='button';ch.style.setProperty('--t',c);ch.innerHTML=svg(ic);ch.appendChild(el('span','',l));ch.onclick=()=>send(t);$('chips').appendChild(ch)});
 $('moreT').onclick=()=>{const g=$('grid'),on=!g.classList.contains('all');g.classList.toggle('all',on);$('moreT').setAttribute('aria-expanded',on);$('moreT').innerHTML=on?'Show fewer topics <span aria-hidden="true">&#8963;</span>':'Show more topics <span aria-hidden="true">&#8964;</span>'};
 const EXPLORE2=[["urgent","Need urgent help?","999, helplines open now","#D62839","alert"],["check","Eligibility checker","See what you may qualify for, and why","#2563A6","wallet"],["skills","Learn a trade or skill","Route map by age","#2563A6","briefcase"],["access","Disability and conditions","Autism, ADHD, mental health and more","#2563A6","access"],["who","Who helps in London","Government, councils, charities, companies","#2563A6","who"],["winter","Winter help","Warmth, food and Christmas","#2563A6","snow"],["free","Free things to do","For kids and teens","#2563A6","star"],["words","Jargon buster","Hard words made simple","#2563A6","book"],["give","Help others","Give, volunteer, feedback","#2563A6","heart"],["about","About, privacy and safety","How it works and where the information comes from","#2563A6","info"]];
-EXPLORE2.forEach(([v,t,sb,c,ic])=>{const a=el('a','xcard');a.href='#'+v;a.style.setProperty('--c',c);const b=el('span','blob tint');b.style.background=c==='#D62839'?'light-dark(#fdecee,#3a1a22)':'var(--sky)';b.style.color=c;b.innerHTML=svg(ic);const tx=el('div');tx.append(el('b','',t),el('span','extra',sb));a.append(b,tx);$('explore2').appendChild(a)});
+EXPLORE2.forEach(([v,t,sb,c,ic])=>{const a=el('a','xcard');a.href='#'+v;a.style.setProperty('--c',c);const b=el('span','blob tint');b.style.background=c==='#D62839'?'var(--redsoft)':'var(--sky)';b.style.color=c;b.innerHTML=svg(ic);const tx=el('div');tx.append(el('b','',t),el('span','extra',sb));a.append(b,tx);$('explore2').appendChild(a)});
 let urgDone=false;function drawUrgent(){if(urgDone)return;urgDone=true;['emergency','nhs111','mh_crisis','samaritans','shout','da_helpline','childline','streetlink'].forEach(id=>{const d=svc(id);if(d)$('urgCards').appendChild(card(d))})}
 const EXPLORE=[["check","Money check","Help you might be missing","#1e4269","#d0e5fb","money"],["skills","Learn a trade","Route map by age","#2e72ba","#fff6d9","tools"],["who","Who helps","Government, councils, charities, companies","#4589d1","#e0eefc","who"],["access","Disability and conditions","Autism, ADHD, mental health and more","#27609c","#ddecfc","access"],["plan","My help plan","Saved help and reminders","#1b3c5f","#fff1c7","plan"],["winter","Winter help","Warmth, food and Christmas","#2c6baf","#e6f1fd","cold"],["free","Free things to do","For kids and teens","#27609d","#e1effd","star"],["words","Jargon buster","Hard words made simple","#498bd1","#e5f1fd","book"],["give","Help others","Give, volunteer, feedback","#245991","#d0e5fb","heart"]];
 
