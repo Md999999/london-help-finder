@@ -18,6 +18,14 @@
    "link": "https://www.citizensadvice.org.uk"
   },
   {
+   "id": "col_hub",
+   "cat": "money",
+   "name": "Mayor of London's Cost of Living Hub",
+   "for": "Anyone in London who is struggling with money",
+   "what": "City Hall's guide to benefits, grants and discounts in London, with a free benefits calculator to check what you could claim.",
+   "link": "https://www.london.gov.uk/programmes-strategies/communities-and-social-justice/help-cost-living"
+  },
+  {
    "id": "benefits_check",
    "cat": "money",
    "name": "Free benefits check",

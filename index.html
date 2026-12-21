@@ -670,6 +670,7 @@ const BOROUGHS=[["Barking and Dagenham","lbbd.gov.uk"],["Barnet","barnet.gov.uk"
 const D=[
 {id:"council",cat:"help",name:"Your borough council's crisis and support schemes",for:"Anyone in London: every borough runs its own help",what:"Councils run the Crisis and Resilience Fund (emergency money for food, bills or furniture), help with rent, council tax support, warm spaces and free holiday clubs. Search your council's site for 'crisis support'.",link:"https://www.gov.uk/find-local-council"},
 {id:"citizens",cat:"help",name:"Citizens Advice",for:"Anyone, free and confidential",what:"Help with benefits, debt, housing, work problems and more, by phone, online or face to face.",phone:"Adviceline 0800 144 8848",link:"https://www.citizensadvice.org.uk"},
+{id:"col_hub",cat:"money",name:"Mayor of London's Cost of Living Hub",for:"Anyone in London who is struggling with money",what:"City Hall's guide to benefits, grants and discounts in London, with a free benefits calculator to check what you could claim.",bring:"Your income, rent and any benefits you already get",checked:"21 Dec 2026",link:"https://www.london.gov.uk/programmes-strategies/communities-and-social-justice/help-cost-living"},
 {id:"benefits_check",cat:"money",name:"Free benefits check",for:"Anyone on a low income or whose income just changed",what:"Shows which benefits and help you may be able to get in about 10 minutes.",bring:"Rough income, rent and household details",link:"https://www.gov.uk/check-benefits-financial-support"},
 {id:"uc",cat:"money",name:"Universal Credit",for:"Working-age people on low income, out of work, or with hours cut",what:"Monthly payment that can include help with rent and children.",bring:"ID, bank details, tenancy agreement, payslips",link:"https://www.gov.uk/universal-credit"},
 {id:"pension_credit",cat:"money",name:"Pension Credit",for:"People over State Pension age on a low income",what:"Tops up weekly income and unlocks other help, such as with heating and council tax.",link:"https://www.gov.uk/pension-credit"},
@@ -861,7 +862,7 @@ document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{location.hash
 const NEEDS={safety:'Your safety',food:'Food',housing:'Home and rent',money:'Money and advice',health:'Health and wellbeing',care:'Care and support',family:'Children and young people',work:'Work and skills'};
 const WHEN=['Do now','Today','This week',"When you're ready"];
 const NOWIDS=new Set(['emergency','mh_crisis','streetlink']);
-const ADVICE=new Set(['council','citizens','my_council','benefits_check']);
+const ADVICE=new Set(['council','citizens','my_council','benefits_check','col_hub']);
 function needOf(d){if(!d)return'money';if(NOWIDS.has(d.id)||d.cat==='abuse')return'safety';
   return{food:'food',housing:'housing',money:'money',scam:'money',local:'money',mind:'health',health:'health',older:'care',access:'care',youth:'family',skills:'work'}[d.cat]||(ADVICE.has(d.id)?'money':'health')}
 function priOf(d,need,text,urgent){if(need==='safety')return 0;if(urgent&&['health'].includes(need))return 0;
@@ -873,6 +874,7 @@ const NEXT={foodbank:"Ask Citizens Advice or your council for a food bank referr
   citizens:"Call the Adviceline on 0800 144 8848 and ask for help with benefits, debt or housing.",
   shelter:"Call 0808 800 4444 for free housing advice, especially if you are behind on rent or could lose your home.",
   benefits_check:"Do the 10-minute online check. Have a rough idea of your income and rent.",
+  col_hub:"Open the Hub and use its free benefits calculator, then follow its links for grants and discounts in London.",
   stepchange:"Call 0800 138 1111 or use their free online debt advice.",
   emergency:"Call 999 if you or someone else is in danger now. Press 55 if you can't speak.",
   streetlink:"Tell StreetLink where you or the person is sleeping, so an outreach team can come.",
@@ -887,7 +889,7 @@ function whyOf(need,text){const t=(text||'').toLowerCase();
     housing:/rent|evict|landlord|home|homeless|housing/.test(t)?'You mentioned rent or your home.':'Help to keep a safe home.',
     money:/money|bill|debt|rent|afford|pay|broke|skint/.test(t)?'Money is tight, so check what help and money you can claim.':'Free advice and money you may be able to claim.',
     health:'For your health and how you are feeling.',care:'Support with care, disability or getting older.',family:'Free support and activities for young people.',work:'Longer-term help with work and skills.'}[need]}
-const WHYS={council:'Your council runs emergency money and support schemes.',my_council:'Your council runs emergency money and support schemes.',citizens:'Free, expert advice on benefits, debt and housing.',benefits_check:'Shows benefits you may be missing, in about 10 minutes.',stepchange:'Free help to deal with debts and lower repayments.'};
+const WHYS={col_hub:"City Hall's own guide and benefits calculator for Londoners.",council:'Your council runs emergency money and support schemes.',my_council:'Your council runs emergency money and support schemes.',citizens:'Free, expert advice on benefits, debt and housing.',benefits_check:'Shows benefits you may be missing, in about 10 minutes.',stepchange:'Free help to deal with debts and lower repayments.'};
 function planMeta(d,text,why,urgent){const need=needOf(d);return{need,pri:priOf(d,need,text,urgent),why:why||WHYS[d&&d.id]||whyOf(need,text),step:stepOf(d)}}
 /* ---------- trust details ---------- */
 const FEE={railcard:'Small yearly fee',blue_badge:'May have a small fee',free_travel:'Small card fee'};
@@ -978,7 +980,7 @@ const CHECKED='19 Dec 2026';
 
 function card(d,why){
   const c=el('article','card c-'+d.cat);const r1=el('div','row1');const ib=el('span','cb tint');ib.innerHTML=svg(CATICON[d.cat]||'info');
-  const t=el('div');t.append(el('div','tag',CAT[d.cat]||''),el('h3','',d.name));{const tr=el('div','trust');tr.appendChild(el('span','tb '+(FEE[d.id]?'fee':'free'),FEE[d.id]||'Free'));tr.appendChild(el('span','tb chk','Checked '+CHECKED));t.appendChild(tr)}if(why)t.appendChild(el('p','why',why));const os=openState(d.id);if(os){const b=el('span','open '+os.c);b.appendChild(el('i'));b.appendChild(document.createTextNode(os.t));t.appendChild(b);if(os.c!=='a'){const ho=el('span','',' Holiday hours may differ');ho.className='extra';ho.style.cssText='display:block;font-size:12px;color:var(--mute)';t.appendChild(ho)}}
+  const t=el('div');t.append(el('div','tag',CAT[d.cat]||''),el('h3','',d.name));{const tr=el('div','trust');tr.appendChild(el('span','tb '+(FEE[d.id]?'fee':'free'),FEE[d.id]||'Free'));tr.appendChild(el('span','tb chk','Checked '+(d.checked||CHECKED)));t.appendChild(tr)}if(why)t.appendChild(el('p','why',why));const os=openState(d.id);if(os){const b=el('span','open '+os.c);b.appendChild(el('i'));b.appendChild(document.createTextNode(os.t));t.appendChild(b);if(os.c!=='a'){const ho=el('span','',' Holiday hours may differ');ho.className='extra';ho.style.cssText='display:block;font-size:12px;color:var(--mute)';t.appendChild(ho)}}
   r1.append(ib,t);c.appendChild(r1);
   const ul=el('ul','facts');const f=(ic,v,cls)=>{if(!v)return;const li=el('li',cls||'');li.innerHTML=svg(ic);li.appendChild(el('span','',v));ul.appendChild(li)};
   const fl=(ic,label,v,cls)=>{if(!v)return;const li=el('li',cls||'');li.innerHTML=svg(ic);const sp=el('span');sp.appendChild(el('b','',label+': '));sp.appendChild(document.createTextNode(v));li.appendChild(sp);ul.appendChild(li)};
@@ -988,7 +990,7 @@ function card(d,why){
   if(d.id!=='emergency'){const s=el('button','btn sm',inPlan(d.id)?'Saved':'Save to my plan');s.type='button';s.dataset.save=d.id;s.setAttribute('aria-pressed',inPlan(d.id));s.onclick=()=>togglePlan(d.id);r.appendChild(s);
     const w=el('button','btn alt sm','What do I say?');w.type='button';w.setAttribute('aria-pressed','false');w.onclick=()=>showScript(d,c,w);r.appendChild(w);
     if(remote.luxor&&d.link&&d.link.startsWith('https://')){const lc=el('button','btn alt sm','Live check');lc.type='button';lc.onclick=()=>liveCheck(d,c,lc);r.appendChild(lc)}}
-  const host=(d.link||'').replace(/^https:\/\/(www\.)?/,'').split('/')[0];const src=el('p','src',(host?'Provider website: '+host+' · ':'')+'Last checked '+CHECKED+'. The provider confirms who can get help and when they are open.');c.appendChild(src);
+  const host=(d.link||'').replace(/^https:\/\/(www\.)?/,'').split('/')[0];const src=el('p','src',(host?'Provider website: '+host+' · ':'')+'Last checked '+(d.checked||CHECKED)+'. The provider confirms who can get help and when they are open.');c.appendChild(src);
   c.appendChild(r);return c}
 
 /* ---------- chat ---------- */
@@ -1017,7 +1019,7 @@ const KW=[
 [/debt|loan|credit card|bailiff/i,['stepchange','moneyhelper']],
 [/broadband|internet|wifi|phone bill/i,['social_tariff']],
 [/water bill/i,['water']],
-[/bill|money|council tax|hours (got )?cut|lost (my )?job|income|broke|universal credit|owo/i,['benefits_check','ctr','council','citizens']],
+[/bill|money|council tax|hours (got )?cut|lost (my )?job|income|broke|universal credit|owo/i,['col_hub','benefits_check','ctr','council','citizens']],
 [/pension|retired|state pension/i,['pension_credit','ageuk']],
 [/heating|cold (home|house|flat)|can'?t (afford|pay) (to heat|the heating|gas|electric)|energy|freezing|boiler/i,['energy_funds','warm_home','council']],
 [/baby|pregnan|toddler|kids|children|school|omo/i,['fsm','child_benefit','healthy_start','haf']],
@@ -1151,7 +1153,7 @@ boroSel.onchange=()=>{borough=boroSel.value;store.set('lhf2-boro',borough);drawW
 /* ---------- money check ---------- */
 const QS=[["uc","I get Universal Credit or a low-income benefit","money"],["kids","I have children at school","book"],["little","Pregnant, or a child under 4","heart"],["pension","Over State Pension age","older"],["disab","Disability or long-term condition","access"],["carer","I care for someone 35+ hours a week","care"],["ctax","Council tax is hard to pay","home"],["bills","Broadband, phone or water bills are hard","plug"],["energy","Behind on gas or electricity","cold"],["young","Children aged 11 to 15","bus"],["work","Want training or a better job (19+)","tools"],["food","Struggling to afford food","food"],["rent","Behind on rent or could lose my home","home"],["y1624","Aged 16 to 24 and want work or training","briefcase"]];
 QS.forEach(([k,l,ic])=>{const lb=el('label');const i=el('input');i.type='checkbox';i.id='q_'+k;i.value=k;lb.innerHTML=svg(ic);lb.prepend(i);lb.appendChild(el('span','',l));$('qs').appendChild(lb)});
-const RULES=[["uc",["benefits_check","social_tariff","ctr","warm_home","prescriptions"]],["kids",["fsm"]],["little",["healthy_start","child_benefit"]],["pension",["pension_credit","attendance","freedom_pass","warm_home"]],["disab",["pip","scope","access_to_work","railcard","blue_badge"]],["carer",["carers_allowance","carers"]],["ctax",["ctr","benefits_check"]],["bills",["social_tariff","water"]],["energy",["energy_funds","warm_home"]],["young",["free_travel"]],["work",["bootcamps","fcfj"]],["food",["foodbank","council"]],["rent",["shelter","council","benefits_check"]],["y1624",["apprentice","foundation_app","kings_trust","jobs_guarantee"]]];
+const RULES=[["uc",["col_hub","benefits_check","social_tariff","ctr","warm_home","prescriptions"]],["kids",["fsm"]],["little",["healthy_start","child_benefit"]],["pension",["pension_credit","attendance","freedom_pass","warm_home"]],["disab",["pip","scope","access_to_work","railcard","blue_badge"]],["carer",["carers_allowance","carers"]],["ctax",["ctr","benefits_check"]],["bills",["social_tariff","water"]],["energy",["energy_funds","warm_home"]],["young",["free_travel"]],["work",["bootcamps","fcfj"]],["food",["foodbank","council"]],["rent",["shelter","council","benefits_check"]],["y1624",["apprentice","foundation_app","kings_trust","jobs_guarantee"]]];
 $('checkBtn').onclick=()=>{const on=new Set([...$('qs').querySelectorAll('input:checked')].map(i=>i.value));const why={};
   RULES.forEach(([k,l])=>{if(on.has(k))l.forEach(i=>{const id=(i==='council'&&borough)?'my_council':i;(why[id]=why[id]||[]).push(QS.find(q=>q[0]===k)[1])})});
   if(on.has('pension'))delete why.pip;let ids=Object.keys(why).filter(i=>svc(i));const box=$('checkRes'),tot=$('checkTotal');box.innerHTML='';tot.innerHTML='';
@@ -1185,7 +1187,7 @@ $('trades').firstChild.click();
 /* ---------- who helps ---------- */
 const WHO=[
 ["UK Government","Sets the rules and pays for most help","gov","#4589d1",[["money","Universal Credit and Pension Credit","Money each month on a low income","uc"],["food","Free school meals","All Universal Credit families, from Sept 2026","fsm"],["access","Access to Work and PIP","Disability support, at work and at home","access_to_work"],["tools","Foundation apprenticeships","Paid training for 16 to 21 year olds","foundation_app"],["bag","Jobs Guarantee","Paid job for 18 to 24s on Universal Credit 18 months","jobs_guarantee"]]],
-["Mayor and councils","Run local help and spend the government's money","city","#224b77",[["money","Crisis and Resilience Fund","Emergency money from your council (replaced Household Support Fund)","council"],["bus","Free travel for young people","Zip Oyster from TfL","free_travel"],["mind","Good Thinking","London's free NHS mental wellbeing service","goodthinking"],["tools","Skills Bootcamps for Londoners","Free courses for 19+","bootcamps"],["cold","Warm spaces and holiday clubs","Run by your borough","haf"]]],
+["Mayor and councils","Run local help and spend the government's money","city","#224b77",[["money","Cost of Living Hub","City Hall's benefits calculator and guide","col_hub"],["money","Crisis and Resilience Fund","Emergency money from your council (replaced Household Support Fund)","council"],["bus","Free travel for young people","Zip Oyster from TfL","free_travel"],["mind","Good Thinking","London's free NHS mental wellbeing service","goodthinking"],["tools","Skills Bootcamps for Londoners","Free courses for 19+","bootcamps"],["cold","Warm spaces and holiday clubs","Run by your borough","haf"]]],
 ["Charities","Free advice, food and someone to talk to","heart","#2e71b9",[["phone","Citizens Advice","Benefits, debt, housing, work","citizens"],["food","Trussell food banks","Emergency food with a referral","foodbank"],["home","Shelter","Housing help","shelter"],["access","Scope","Disability helpline","scope"],["star","King's Trust","Free courses for 16 to 30s","kings_trust"]]],
 ["Companies","Discounts, hardship funds and free skills","building","#e6ac00",[["plug","Broadband and phone social tariffs","Cheaper deals if you get benefits","social_tariff"],["cold","Energy supplier hardship funds","Grants for energy debt, some open to all","energy_funds"],["money","Water company schemes","Cheaper tariffs and payment plans","water"],["book","Barclays LifeSkills","Free work skills and virtual work experience","lifeskills"],["lock","Banks: call 159","Safely reach your bank if you think it's a scam","scam_bank"]]]];
 WHO.forEach(([h,s,ic,c,items])=>{const col=el('section','wcol');col.style.setProperty('--c',c);const top=el('div','wtop');const b=el('span','blob tint');b.innerHTML=svg(ic);const tx=el('div');tx.append(el('h2','',h),el('span','',s));top.append(b,tx);col.appendChild(top);

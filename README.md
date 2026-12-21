@@ -120,6 +120,12 @@ The app shows **one thing at a time**: a picture-led home screen, then one focus
 - **Read aloud** speaks page titles, replies and scripts.
 - **Large touch targets** (44px+), visible focus, keyboard and screen reader labels, no timers, and a one-minute breathing exercise offered with wellbeing and health answers.
 
+## Works with City Hall, not against it
+
+London Help Finder points people to the **Mayor of London's Cost of Living Hub** and its benefits calculator. It is recommended for money worries, appears first in the eligibility checker for people on Universal Credit or a low-income benefit, has its own step in the support plan, and sits in the "Mayor and councils" column of Who helps.
+
+The aim is to be the front door for people who don't know what to search for, have several problems at once, or find forms hard, and then hand them on to the Hub, their council and advice services.
+
 ## Tested on iPhone and Android
 
 Checked in light and dark mode, at normal and large text sizes, on every page:
