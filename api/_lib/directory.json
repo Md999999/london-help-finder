@@ -659,135 +659,272 @@
  "boroughs": [
   {
    "name": "Barking and Dagenham",
-   "domain": "lbbd.gov.uk"
+   "domain": "lbbd.gov.uk",
+   "money": {
+    "name": "BD Money",
+    "link": "https://www.bdmoney.co.uk"
+   }
   },
   {
    "name": "Barnet",
-   "domain": "barnet.gov.uk"
+   "domain": "barnet.gov.uk",
+   "money": {
+    "name": "Cost of living support",
+    "link": "https://www.barnet.gov.uk/benefits-grants-and-financial-advice/cost-living-support"
+   }
   },
   {
    "name": "Bexley",
-   "domain": "bexley.gov.uk"
+   "domain": "bexley.gov.uk",
+   "money": {
+    "name": "Help with the cost of living",
+    "link": "https://www.bexley.gov.uk/services/cost-living/help-cost-living"
+   }
   },
   {
    "name": "Brent",
-   "domain": "brent.gov.uk"
+   "domain": "brent.gov.uk",
+   "money": {
+    "name": "Cost of living help and advice",
+    "link": "https://www.brent.gov.uk/cost-of-living-help-and-advice"
+   }
   },
   {
    "name": "Bromley",
-   "domain": "bromley.gov.uk"
+   "domain": "bromley.gov.uk",
+   "money": {
+    "name": "Cost of living support",
+    "link": "https://www.bromley.gov.uk/CostOfLivingSupport"
+   }
   },
   {
    "name": "Camden",
-   "domain": "camden.gov.uk"
+   "domain": "camden.gov.uk",
+   "money": {
+    "name": "Cost of living support",
+    "link": "https://www.camden.gov.uk/cost-of-living-support"
+   }
   },
   {
    "name": "City of London",
-   "domain": "cityoflondon.gov.uk"
+   "domain": "cityoflondon.gov.uk",
+   "money": {
+    "name": "Help with the cost of living",
+    "link": "https://www.cityoflondon.gov.uk/services/getting-help-with-the-cost-of-living",
+    "phone": "020 7392 2919"
+   }
   },
   {
    "name": "Croydon",
-   "domain": "croydon.gov.uk"
+   "domain": "croydon.gov.uk",
+   "money": {
+    "name": "Help with the rising cost of living",
+    "link": "https://www.croydon.gov.uk/get-help-rising-cost-living/help-households"
+   }
   },
   {
    "name": "Ealing",
-   "domain": "ealing.gov.uk"
+   "domain": "ealing.gov.uk",
+   "money": {
+    "name": "Coping with the rising cost of living",
+    "link": "https://www.ealing.gov.uk/info/201103/benefits_and_financial_support/3044/coping_with_the_rising_cost_of_living",
+    "phone": "020 8825 6237"
+   }
   },
   {
    "name": "Enfield",
-   "domain": "enfield.gov.uk"
+   "domain": "enfield.gov.uk",
+   "money": {
+    "name": "Cost of living support",
+    "link": "https://mylife.enfield.gov.uk/cost-of-living-support"
+   }
   },
   {
    "name": "Greenwich",
-   "domain": "royalgreenwich.gov.uk"
+   "domain": "royalgreenwich.gov.uk",
+   "money": {
+    "name": "Greenwich Supports",
+    "link": "https://www.royalgreenwich.gov.uk/help-money"
+   }
   },
   {
    "name": "Hackney",
-   "domain": "hackney.gov.uk"
+   "domain": "hackney.gov.uk",
+   "money": {
+    "name": "Hackney Here to Help",
+    "link": "https://hackney.gov.uk/hackney-money-hub/"
+   }
   },
   {
    "name": "Hammersmith and Fulham",
-   "domain": "lbhf.gov.uk"
+   "domain": "lbhf.gov.uk",
+   "money": {
+    "name": "Benefits and money advice",
+    "link": "https://www.lbhf.gov.uk/cost-living-support/benefits-and-money-advice"
+   }
   },
   {
    "name": "Haringey",
-   "domain": "haringey.gov.uk"
+   "domain": "haringey.gov.uk",
+   "money": {
+    "name": "Haringey Here to Help",
+    "link": "https://www.haringey.gov.uk/HereToHelp"
+   }
   },
   {
    "name": "Harrow",
-   "domain": "harrow.gov.uk"
+   "domain": "harrow.gov.uk",
+   "money": {
+    "name": "Help with the cost of living",
+    "link": "https://www.harrow.gov.uk/benefits/help-cost-living"
+   }
   },
   {
    "name": "Havering",
-   "domain": "havering.gov.uk"
+   "domain": "havering.gov.uk",
+   "money": {
+    "name": "Havering Helps",
+    "link": "https://www.havering.gov.uk/community-1/financial-advice",
+    "phone": "01708 432280"
+   }
   },
   {
    "name": "Hillingdon",
-   "domain": "hillingdon.gov.uk"
+   "domain": "hillingdon.gov.uk",
+   "money": {
+    "name": "Support with the cost of living",
+    "link": "https://www.hillingdon.gov.uk/article/9418/Support-with-the-cost-of-living"
+   }
   },
   {
    "name": "Hounslow",
-   "domain": "hounslow.gov.uk"
+   "domain": "hounslow.gov.uk",
+   "money": {
+    "name": "Cost of living support",
+    "link": "https://www.hounslow.gov.uk/homepage/1059/cost-of-living-support"
+   }
   },
   {
    "name": "Islington",
-   "domain": "islington.gov.uk"
+   "domain": "islington.gov.uk",
+   "money": {
+    "name": "Islington Here to Help",
+    "link": "https://www.islington.gov.uk/benefits-and-support/cost-of-living-support",
+    "phone": "020 7527 8222"
+   }
   },
   {
    "name": "Kensington and Chelsea",
-   "domain": "rbkc.gov.uk"
+   "domain": "rbkc.gov.uk",
+   "money": {
+    "name": "Cost of living support hub",
+    "link": "https://www.rbkc.gov.uk/cost-living-support-hub"
+   }
   },
   {
    "name": "Kingston upon Thames",
-   "domain": "kingston.gov.uk"
+   "domain": "kingston.gov.uk",
+   "money": {
+    "name": "Cost of living support and advice",
+    "link": "https://www.kingston.gov.uk/benefits-and-support/cost-living-support-and-advice"
+   }
   },
   {
    "name": "Lambeth",
-   "domain": "lambeth.gov.uk"
+   "domain": "lambeth.gov.uk",
+   "money": {
+    "name": "Cost of living, money and debt",
+    "link": "https://www.lambeth.gov.uk/community-solutions/cost-living-money-debt"
+   }
   },
   {
    "name": "Lewisham",
-   "domain": "lewisham.gov.uk"
+   "domain": "lewisham.gov.uk",
+   "money": {
+    "name": "Cost of living support",
+    "link": "https://lewisham.gov.uk/support"
+   }
   },
   {
    "name": "Merton",
-   "domain": "merton.gov.uk"
+   "domain": "merton.gov.uk",
+   "money": {
+    "name": "Cost of living support",
+    "link": "https://www.merton.gov.uk/communities-and-neighbourhoods/money-advice/cost-of-living"
+   }
   },
   {
    "name": "Newham",
-   "domain": "newham.gov.uk"
+   "domain": "newham.gov.uk",
+   "money": {
+    "name": "Our Newham Money",
+    "link": "https://www.newham.gov.uk/advice-support-benefits/newham-money",
+    "phone": "020 8430 2041"
+   }
   },
   {
    "name": "Redbridge",
-   "domain": "redbridge.gov.uk"
+   "domain": "redbridge.gov.uk",
+   "money": {
+    "name": "Helping you in tough times",
+    "link": "https://costofliving.redbridge.gov.uk"
+   }
   },
   {
    "name": "Richmond upon Thames",
-   "domain": "richmond.gov.uk"
+   "domain": "richmond.gov.uk",
+   "money": {
+    "name": "Richmond Cost of Living Hub",
+    "link": "https://www.richmond.gov.uk/services/cost_of_living_hub/what_you_are_entitled_to"
+   }
   },
   {
    "name": "Southwark",
-   "domain": "southwark.gov.uk"
+   "domain": "southwark.gov.uk",
+   "money": {
+    "name": "Cost of living support",
+    "link": "https://www.southwark.gov.uk/cost-of-living"
+   }
   },
   {
    "name": "Sutton",
-   "domain": "sutton.gov.uk"
+   "domain": "sutton.gov.uk",
+   "money": {
+    "name": "Cost of living support",
+    "link": "https://www.sutton.gov.uk/benefits-and-support/cost-living-support"
+   }
   },
   {
    "name": "Tower Hamlets",
-   "domain": "towerhamlets.gov.uk"
+   "domain": "towerhamlets.gov.uk",
+   "money": {
+    "name": "Cost of living support",
+    "link": "https://www.towerhamlets.gov.uk/lgnl/advice_and_benefits/cost-of-living/Benefits-calculator-and-other-services.aspx"
+   }
   },
   {
    "name": "Waltham Forest",
-   "domain": "walthamforest.gov.uk"
+   "domain": "walthamforest.gov.uk",
+   "money": {
+    "name": "Cost of living support",
+    "link": "https://www.walthamforest.gov.uk/benefits-and-money-advice/cost-living-support/get-support-you-need-during-cost-living-crisis"
+   }
   },
   {
    "name": "Wandsworth",
-   "domain": "wandsworth.gov.uk"
+   "domain": "wandsworth.gov.uk",
+   "money": {
+    "name": "Wandsworth Cost of Living Hub",
+    "link": "https://wandsworth.gov.uk/cost-of-living-hub/what-you-are-entitled-to"
+   }
   },
   {
    "name": "Westminster",
-   "domain": "westminster.gov.uk"
+   "domain": "westminster.gov.uk",
+   "money": {
+    "name": "Cost of Living Support hub",
+    "link": "https://www.westminster.gov.uk/cost-of-living-support"
+   }
   }
  ]
 }

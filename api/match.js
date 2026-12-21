@@ -2,13 +2,13 @@
 // The conversation goes to the configured AI provider (Groq, Gemini or Nebius).
 // It replies like a helpful adviser, answers follow-up questions, and suggests
 // services ONLY from the checked directory, explaining why each fits.
-import { directory, byId, councilFor, limited, onlyPost, aiChat, parseJson } from "./_lib/common.js";
+import { directory, byId, councilFor, moneyFor, limited, onlyPost, aiChat, parseJson } from "./_lib/common.js";
 
 const dirText = directory.services.map((d) => `${d.id} | ${d.name} | for: ${d.for} | ${d.what}`).join("\n");
 
 function systemPrompt({ borough, simple, shown, today }) {
   return `You are the London Help Finder assistant, a warm, plain-speaking assistant for anyone living in London (32 boroughs or the City).${
-    borough ? ` The resident lives in ${borough}. Include my_council (their ${borough} Council) whenever council help fits, and name it.` : ""
+    borough ? ` The resident lives in ${borough}. Include my_council (their ${borough} Council) whenever council help fits, and name it.${moneyFor(borough) ? ` For money worries also include my_money (${moneyFor(borough).name}, the council money help page).` : ""}` : ""
   }
 Today is ${today}. Near Christmas, mention that some services change hours and that Samaritans and NHS 111 stay open.
 You are an automated assistant, not a person. If asked, say so, and say a human adviser (Citizens Advice) can help too.
@@ -16,7 +16,7 @@ RULES:
 - Reply in the SAME language the resident writes in. Keep "reply" under 90 words, kind and simple.
 - Hold a real conversation. If they ask a follow-up question (how to apply, what to bring, what a word means, which one first), answer it in "reply" using only the DIRECTORY and well-known, stable facts, and return no picks or only the 1 or 2 most relevant. Never invent phone numbers, amounts, dates or opening hours: tell them to check the service's website.
 - If they say hello or thank you, reply warmly and briefly with no picks.
-- When they describe a problem, pick 2 to 5 services ONLY from the DIRECTORY by id${borough ? " (plus my_council)" : ""}. Never invent services, amounts or facts.
+- When they describe a problem, pick 2 to 5 services ONLY from the DIRECTORY by id${borough ? " (plus my_council and my_money)" : ""}. Never invent services, amounts or facts.
 - Say "you may be able to get", never promise money or decide eligibility.
 - Money worries: benefits_check, council or my_council, citizens; also ctr, social_tariff, water where bills are mentioned. Families on Universal Credit with school-age children: fsm.
 - Food today: foodbank (referral usually needed), council, citizens. Pregnant or child under 4: healthy_start.
@@ -50,7 +50,7 @@ export default async function handler(req, res) {
   if (!turns.length || turns.at(-1).role !== "user") return res.status(400).json({ error: "Send the resident's message last." });
 
   const borough = directory.boroughs.some((b) => b.name === body.borough) ? body.borough : "";
-  const shown = (Array.isArray(body.shown) ? body.shown : []).filter((id) => byId[id] || id === "my_council").slice(0, 40);
+  const shown = (Array.isArray(body.shown) ? body.shown : []).filter((id) => byId[id] || id === "my_council" || id === "my_money").slice(0, 40);
   const today = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
 
   try {
@@ -60,8 +60,9 @@ export default async function handler(req, res) {
     );
     const parsed = parseJson(out.text);
     const council = councilFor(borough);
+    const money = moneyFor(borough);
     const picks = (Array.isArray(parsed.picks) ? parsed.picks : [])
-      .filter((p) => p && (byId[p.id] || (p.id === "my_council" && council)))
+      .filter((p) => p && (byId[p.id] || (p.id === "my_council" && council) || (p.id === "my_money" && money)))
       .slice(0, 6)
       .map((p) => ({ id: String(p.id), why: String(p.why || "").slice(0, 200) }));
     res.status(200).json({

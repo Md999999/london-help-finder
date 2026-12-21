@@ -124,6 +124,10 @@ The app shows **one thing at a time**: a picture-led home screen, then one focus
 
 London Help Finder points people to the **Mayor of London's Cost of Living Hub** and its benefits calculator. It is recommended for money worries, appears first in the eligibility checker for people on Universal Credit or a low-income benefit, has its own step in the support plan, and sits in the "Mayor and councils" column of Who helps.
 
+### Your council's own money help, for all 33 areas
+
+When someone sets their borough, money answers, the support plan and the eligibility checker also show that council's own money help page, next to the Hub. Barking and Dagenham gets **BD Money**, Newham gets **Our Newham Money**, Greenwich gets **Greenwich Supports**, Havering gets **Havering Helps**, Hackney, Haringey and Islington get their **Here to Help** teams, and every other borough gets its council's cost of living page. Each link was found on the council's own website and is marked "Checked 21 Dec 2026". A phone number is shown only where the council publishes one for money help. The list lives in `MONEY` in `index.html` and is copied to the API by `node scripts/build-directory.mjs`.
+
 The aim is to be the front door for people who don't know what to search for, have several problems at once, or find forms hard, and then hand them on to the Hub, their council and advice services.
 
 ## Tested on iPhone and Android

@@ -26,6 +26,13 @@ export function councilFor(borough) {
   return { id: "my_council", cat: "local", name: `${b.name} Council`, link: `https://www.${b.domain}` };
 }
 
+// The borough council's own money help page (for example BD Money in Barking and Dagenham).
+export function moneyFor(borough) {
+  const b = directory.boroughs.find((x) => x.name === borough);
+  if (!b || !b.money) return null;
+  return { id: "my_money", cat: "money", name: `${b.money.name} (${b.name} Council)`, link: b.money.link, phone: b.money.phone };
+}
+
 // Best-effort limit per visitor, so a public demo can't run up the token bill.
 const hits = new Map();
 export function limited(req, perMinute) {

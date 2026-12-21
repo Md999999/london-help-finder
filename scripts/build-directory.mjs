@@ -11,6 +11,12 @@ const grab = (name) => {
   return vm.runInNewContext(m[1]);
 };
 const services = grab("D").map(({ id, cat, name, for: who, what, phone, link }) => ({ id, cat, name, for: who, what, phone, link }));
-const boroughs = grab("BOROUGHS").map(([name, domain]) => ({ name, domain }));
+const moneyM = html.match(/const MONEY=(\{[\s\S]*?\});\n/);
+if (!moneyM) throw new Error("Could not find MONEY in index.html");
+const money = vm.runInNewContext("(" + moneyM[1] + ")");
+const boroughs = grab("BOROUGHS").map(([name, domain]) => {
+  const [moneyName, moneyLink, moneyPhone] = money[name] || [];
+  return { name, domain, ...(moneyLink ? { money: { name: moneyName, link: moneyLink, ...(moneyPhone ? { phone: moneyPhone } : {}) } } : {}) };
+});
 writeFileSync(new URL("../api/_lib/directory.json", import.meta.url), JSON.stringify({ services, boroughs }, null, 1) + "\n");
-console.log(`Wrote ${services.length} services and ${boroughs.length} boroughs`);
+console.log(`Wrote ${services.length} services and ${boroughs.length} boroughs (${boroughs.filter((b) => b.money).length} with a council money help page)`);

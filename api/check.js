@@ -7,7 +7,7 @@
 // Safety: only websites already in the checked directory can be visited, and the
 // sandbox's network is locked to that one website's domain.
 import { LuxorSandbox } from "@luxorai/sandbox";
-import { byId, councilFor, limited, onlyPost, nebiusChat } from "./_lib/common.js";
+import { byId, councilFor, moneyFor, limited, onlyPost, nebiusChat } from "./_lib/common.js";
 
 // Runs inside the sandbox. Uses only the Python standard library.
 const AGENT_SCRIPT = String.raw`
@@ -53,7 +53,7 @@ export default async function handler(req, res) {
   if (!(process.env.LUXOR_API_KEY || process.env.LUXOR_AUTH_TOKEN)) return res.status(503).json({ error: "Live checks are switched off." });
 
   const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
-  const svc = body.id === "my_council" ? councilFor(body.borough) : byId[body.id];
+  const svc = body.id === "my_council" ? councilFor(body.borough) : body.id === "my_money" ? moneyFor(body.borough) : byId[body.id];
   if (!svc || !svc.link || !svc.link.startsWith("https://")) return res.status(400).json({ error: "This service has no website to check." });
 
   const started = performance.now();
